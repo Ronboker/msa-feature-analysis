@@ -1,7 +1,7 @@
 # References
 
 ## Background
-- Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. *A deep-learning-based score to evaluate multiple sequence alignments.* Manuscript. Code: [sp_alternative](https://github.com/nimrodSerokTAU/sp_alternative), [sp_alternative_cpp](https://github.com/nimrodSerokTAU/sp_alternative_cpp).
+- Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. (2026) A deep learning–based score to evaluate multiple sequence alignments. *Mol. Biol. Evol.* 43:msag173. https://doi.org/10.1093/molbev/msag173 Code: [sp_alternative](https://github.com/nimrodSerokTAU/sp_alternative), [sp_alternative_cpp](https://github.com/nimrodSerokTAU/sp_alternative_cpp).
 - Ranwez V., Chantret N. (2020) Strengths and limits of multiple sequence alignment and filtering methods. In Scornavacca C., Delsuc F., Galtier N. (eds), *Phylogenetics in the Genomic Era*, chapter 2.2. https://hal.inria.fr/PGE
 
 ## Further reading

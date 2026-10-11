@@ -3,7 +3,7 @@
 Code, result tables and figures for the lab project **"Feature importance and pair-count features for deep-learning-based scoring of multiple sequence alignments"** (Ron Boker, Tel Aviv University, 2026).
 
 The project analyses the 153 hand-crafted features used by the deep-learning MSA-quality models of
-Serok *et al.* (*A deep-learning-based score to evaluate multiple sequence alignments*), built on the lab pipelines
+Serok *et al.* (2026, *Mol. Biol. Evol.*; [doi:10.1093/molbev/msag173](https://doi.org/10.1093/molbev/msag173)), built on the lab pipelines
 [`sp_alternative`](https://github.com/nimrodSerokTAU/sp_alternative) (Python: feature extraction, Model 1/Model 2 training and prediction)
 and [`sp_alternative_cpp`](https://github.com/nimrodSerokTAU/sp_alternative_cpp) (C++ implementation of the feature extraction and d_seq).
 It has four parts:
@@ -106,8 +106,9 @@ The MSA-quality model, its feature extraction and the datasets are **not** the w
 developed by **Nimrod Serok and Ksenia Polonsky** (equal contribution), Haim Ashkenazy, Itay Mayrose,
 Jeffrey L. Thorne and **Tal Pupko** (Tel Aviv University), and are described in:
 
-> Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T.
-> *A deep-learning-based score to evaluate multiple sequence alignments.*
+> Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. (2026)
+> A deep learning–based score to evaluate multiple sequence alignments.
+> *Mol. Biol. Evol.* 43:msag173. https://doi.org/10.1093/molbev/msag173
 
 Their code is included in `model/` as git submodules that point to the original repositories,
 [`sp_alternative`](https://github.com/nimrodSerokTAU/sp_alternative) (Python) and
@@ -124,7 +125,7 @@ See [REFERENCES.md](REFERENCES.md) for the background papers.
 ## Citation
 
 If you use this code, please cite the original method:
-Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. *A deep-learning-based score to evaluate multiple sequence alignments.*
+Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. (2026) A deep learning–based score to evaluate multiple sequence alignments. *Mol. Biol. Evol.* 43:msag173. https://doi.org/10.1093/molbev/msag173
 
 ## License
 
