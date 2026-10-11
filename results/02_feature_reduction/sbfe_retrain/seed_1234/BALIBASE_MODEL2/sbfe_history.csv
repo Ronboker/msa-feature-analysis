@@ -1,0 +1,4 @@
+round,n_features,metric,feature_removed,is_best,stop_reason
+0,155,0.9157018648880756,sp_HENIKOFF_with_gaps_PAM250_GO_-6_GE_-1,True,
+1,154,0.9144157745618243,av_gap_segment_length,False,
+2,153,0.9129837495712977,,False,tolerance

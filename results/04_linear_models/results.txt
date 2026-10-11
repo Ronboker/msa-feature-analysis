@@ -1,0 +1,12 @@
+pairs (210 aa + 21 gap) + go/ge                       alpha=0.01  CV R2=0.7424  within-family Spearman=0.8609
+BLOSUM62 SoP (match+mismatch) + gap pairs + go/ge     alpha=0.1  CV R2=0.7418  within-family Spearman=0.8623
+PAM250 SoP (match+mismatch) + gap pairs + go/ge       alpha=0.1  CV R2=0.7411  within-family Spearman=0.8624
+identity (same-aa / diff-aa only) + gap pairs + go/ge  alpha=0.1  CV R2=0.7359  within-family Spearman=0.8484
+gap pairs + go/ge only (no substitution info)         alpha=0.1  CV R2=0.5881  within-family Spearman=0.7953
+raw BLOSUM62 SoP score alone (no fitting)             within-family Spearman=-0.1403
+learned matrix vs BLOSUM62: Pearson=0.333  Spearman=0.142  (210 entries)
+learned matrix vs PAM250: Pearson=0.265  Spearman=0.215  (210 entries)
+learned matrix: mean diagonal (same aa) = 1.795, mean off-diagonal = -0.094
+bootstrap (50x over families) Pearson vs BLOSUM62: mean=0.292  2.5-97.5%=[0.199, 0.367]
+gap-pair scores (higher = better): -_p=4.08, -_e=2.59, -_y=1.72, -_-=1.57, -_m=0.82, -_r=0.75, -_g=0.66, -_k=0.55, -_l=0.20, -_q=0.14, -_i=0.10, -_n=0.08, -_h=0.03, -_w=0.02, -_f=-0.59, -_s=-0.72, -_t=-1.45, -_a=-1.67, -_v=-1.71, -_c=-2.00, -_d=-2.03
+go/ge scores (higher = better): sp_go=-8.858, sp_ge=1.590

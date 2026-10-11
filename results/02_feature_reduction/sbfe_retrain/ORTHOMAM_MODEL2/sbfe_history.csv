@@ -1,0 +1,8 @@
+round,n_features,metric,feature_removed,is_best,stop_reason
+0,153,0.9560937717154905,sp_norm_PAM250_GO_-6_GE_-1,True,
+1,152,0.9579691019177217,sp_match_norm_PAM250,True,
+2,151,0.9582664187592537,parsimony_25_pct,True,
+3,150,0.9577170148439977,bl_mean,False,
+4,149,0.9578696530936177,k_mer_average_K10,False,
+5,148,0.9604708355225142,k_mer_95_pct_K20,True,
+6,147,0.957433867275204,,False,tolerance

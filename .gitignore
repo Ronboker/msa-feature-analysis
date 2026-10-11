@@ -1,0 +1,19 @@
+# data (large, not redistributed; see README > Data)
+csv/
+*.csv.gz
+# except the small result tables kept in results/
+!results/**/*.csv
+# trained models and predictions
+*.keras
+*.h5
+*.pkl
+models/
+# environment / OS
+external/
+build/
+model/my_new_feature.py
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,637 @@
+diff --git a/classes/msa.py b/classes/msa.py
+index 9c7dfb9..025db39 100644
+--- a/classes/msa.py
++++ b/classes/msa.py
+@@ -13,6 +13,7 @@ from classes.kmer_stats import KMerStats
+ from classes.msa_basic_stats import BasicStats
+ from classes.neighbor_joining import NeighborJoining
+ from classes.node import Node
++from classes.pair_stats import PairStats
+ from classes.sop_stats import SopStats
+ from classes.sp_score import SPScore
+ from classes.tree_stats import TreeStats
+@@ -226,6 +227,16 @@ class MSA:
+             elapsed_time = end_time - start_time
+             print(f"Elapsed time for Kmer: {elapsed_time:.4f} seconds")
+ 
++        if len({StatsOutput.ALL, StatsOutput.PAIR_COUNTS}.intersection(config.stats_output)) > 0:
++            start_time = time.time()
++            pair_stats = PairStats(self.dataset_name, self.get_taxa_num(), self.get_msa_len())
++            pair_stats.calc_pair_counts(self.sequences)
++            self.print_stats_file(pair_stats.get_my_features_as_list(), output_dir_path, StatsOutput.PAIR_COUNTS.value,
++                                  is_init_file, pair_stats.get_ordered_col_names())
++            end_time = time.time()
++            elapsed_time = end_time - start_time
++            print(f"Elapsed time for Pair counts: {elapsed_time:.4f} seconds")
++
+         if len({StatsOutput.ALL, StatsOutput.TREE}.intersection(config.stats_output)) > 0:
+             start_time = time.time()
+             self.build_nj_tree()
+diff --git a/create_alt_service.py b/create_alt_service.py
+deleted file mode 100644
+index 3a6f2c2..0000000
+--- a/create_alt_service.py
++++ /dev/null
+@@ -1,28 +0,0 @@
+-import sys
+-from pathlib import Path
+-from classes.msa import MSA
+-
+-def create_multiple_msa_alt(msa_file_path: Path, msa_name: str, output_dir_path: Path):
+-    msa = MSA(msa_name)
+-    msa.read_me_from_fasta(msa_file_path)
+-    alternatives: list[list[str]] = msa.create_alternative_msas_by_moving_one_part()
+-    for i, m in enumerate(alternatives):
+-        inf_alt_msa = MSA(f'{msa_name}_alt_{i}')
+-        inf_alt_msa.set_sequences_to_me(m, msa.seq_names)
+-        inf_alt_msa.print_me_to_fasta_file(output_dir_path)
+-    print('done')
+-
+-
+-if __name__ == '__main__':
+-    if len(sys.argv) > 3:
+-        msa_file_path = sys.argv[1]
+-        msa_name = sys.argv[2]
+-        output_dir_path = sys.argv[3]
+-    else:
+-        print(f"Less than 3 parameters given to the script: {sys.argv[1]}\n")
+-    create_multiple_msa_alt(msa_file_path,
+-                        msa_name,
+-                        output_dir_path)
+-
+-
+-
+diff --git a/dl_model/batching/batch_generator.py b/dl_model/batching/batch_generator.py
+index 5c1d23d..fa0a549 100644
+--- a/dl_model/batching/batch_generator.py
++++ b/dl_model/batching/batch_generator.py
+@@ -1,4 +1,4 @@
+-from tensorflow.keras.utils import Sequence
++from keras.api.utils import Sequence
+ import numpy as np
+ import pandas as pd
+ from typing import Literal, List, Any, Iterator, Tuple, Optional
+diff --git a/dl_model/config/config.py b/dl_model/config/config.py
+index 28f3c67..c709a20 100644
+--- a/dl_model/config/config.py
++++ b/dl_model/config/config.py
+@@ -36,6 +36,11 @@ class DataConfig:
+     number_of_msas_threshold_simulated: int = 1
+     number_of_msas_threshold_empirical: int = 1
+ 
++    # When True, rows are sorted by family (code1) before splitting, so the test and
++    # validation families depend only on the family ids + random_state, not on the
++    # row order of the features file. Default False keeps the original behavior.
++    split_by_family_id: bool = False
++
+ 
+ @dataclass(frozen=True)
+ class FeatureConfig:
+diff --git a/dl_model/data_processing/group_aware_scaler.py b/dl_model/data_processing/group_aware_scaler.py
+deleted file mode 100644
+index 49ac004..0000000
+--- a/dl_model/data_processing/group_aware_scaler.py
++++ /dev/null
+@@ -1,78 +0,0 @@
+-from sklearn.preprocessing import StandardScaler, RobustScaler
+-import numpy as np
+-import pandas as pd
+-from scipy.stats import rankdata
+-import pickle
+-class GroupAwareScaler:
+-    def __init__(self, global_scaler=None):
+-        self.global_scaler = global_scaler or StandardScaler()
+-        self.feature_names = None
+-        self.group_col = None
+-        self.fitted = False
+-
+-    def fit(self, df: pd.DataFrame, group_col: str, feature_cols: list):
+-        self.feature_names = feature_cols
+-        self.group_col = group_col
+-        self.global_scaler.fit(df[feature_cols])
+-        self.fitted = True
+-        return self
+-
+-    def transform(self, df: pd.DataFrame) -> np.ndarray:
+-        if not self.fitted:
+-            raise RuntimeError("Scaler has not been fitted.")
+-
+-        df = df.copy()
+-
+-        # drop index level if group_col is both in index and columns
+-        if self.group_col in df.index.names and self.group_col in df.columns:
+-            df.index = df.index.droplevel(self.group_col)
+-        elif self.group_col in df.index.names:
+-            df = df.reset_index()
+-
+-        global_scaled = self.global_scaler.transform(df[self.feature_names])
+-
+-        rank_scaled = np.zeros_like(global_scaled)
+-
+-        for i, feature in enumerate(self.feature_names):
+-            percentiles = np.zeros(len(df))
+-            for group_value, group_df in df.groupby(self.group_col):
+-                group_idx = df.index.get_indexer(group_df.index)
+-                vals = group_df[feature].values
+-                if len(vals) == 1:
+-                    p = np.array([0.0])
+-                else:
+-                    ranks = rankdata(vals, method="average")
+-                    p = (ranks - 1) / (len(vals) - 1)
+-                percentiles[group_idx] = p
+-            rank_scaled[:, i] = percentiles
+-
+-        # combined = np.concatenate([global_scaled, rank_scaled], axis=1) # Combine global_scaled and rank_scaled
+-        # return combined
+-        return rank_scaled #only ranked features are used
+-
+-    def fit_transform(self, df: pd.DataFrame, group_col: str, feature_cols: list) -> np.ndarray:
+-        self.fit(df, group_col, feature_cols)
+-        return self.transform(df)
+-
+-    def save(self, path: str):
+-        with open(path, "wb") as f:
+-            pickle.dump({
+-                "global_scaler": self.global_scaler,
+-                "feature_names": self.feature_names,
+-                "group_col": self.group_col,
+-                "fitted": self.fitted
+-            }, f)
+-
+-    def load(self, path: str):
+-        with open(path, "rb") as f:
+-            data = pickle.load(f)
+-            self.global_scaler = data["global_scaler"]
+-            self.feature_names = data["feature_names"]
+-            self.group_col = data["group_col"]
+-            self.fitted = data["fitted"]
+-
+-    def get_feature_names_out(self) -> list:
+-        scaled = [f"{f}_scaled" for f in self.feature_names]
+-        ranked = [f"{f}_rank" for f in self.feature_names]
+-        # return scaled + ranked
+-        return ranked #only ranked features are used
+\ No newline at end of file
+diff --git a/dl_model/data_processing/prostt5_embeddings.py b/dl_model/data_processing/prostt5_embeddings.py
+deleted file mode 100644
+index 85b17ad..0000000
+--- a/dl_model/data_processing/prostt5_embeddings.py
++++ /dev/null
+@@ -1,23 +0,0 @@
+-from transformers import T5EncoderModel, T5Tokenizer
+-import torch
+-import numpy as np
+-
+-# Load model
+-tokenizer = T5Tokenizer.from_pretrained("Rostlab/prot_t5_xl_uniref50")
+-model = T5EncoderModel.from_pretrained("Rostlab/prot_t5_xl_uniref50").eval()
+-
+-
+-def get_prostt5_embedding(sequence: str) -> np.ndarray:
+-    sequence = " ".join(list(sequence))
+-    ids = tokenizer(sequence, return_tensors="pt", add_special_tokens=True)
+-    with torch.no_grad():
+-        embedding = model(**ids).last_hidden_state.squeeze(0)
+-    return embedding.mean(dim=0).numpy() # alternatives: max, min, etc.
+-
+-
+-def aggregate_msa_embeddings(msa_sequences):
+-    seq_embeds = np.stack([get_prostt5_embedding(seq) for seq in msa_sequences])
+-    return np.concatenate([
+-        seq_embeds.mean(axis=0),
+-        seq_embeds.std(axis=0)
+-    ])
+diff --git a/dl_model/evaluation/shap_explain.py b/dl_model/evaluation/shap_explain.py
+index 0493d97..f0b21bb 100644
+--- a/dl_model/evaluation/shap_explain.py
++++ b/dl_model/evaluation/shap_explain.py
+@@ -14,7 +14,13 @@ def run_shap_keras(model, X_test: pd.DataFrame, out_dir: str, sample_n: int = 50
+     X_subset = X_test.sample(n=min(sample_n, len(X_test)), random_state=42)
+ 
+     explainer = shap.Explainer(model, X_subset)
+-    shap_values = explainer(X_subset)
++    # PermutationExplainer needs max_evals >= 2 * num_features + 1; the SHAP
++    # default (500) is too low once there are more than ~249 features, which
++    # crashed here for the 384/296-feature runs. Compute it from the actual
++    # feature count instead of relying on the library default.
++    n_features = X_subset.shape[1]
++    max_evals = max(500, 2 * n_features + 1)
++    shap_values = explainer(X_subset, max_evals=max_evals)
+ 
+     joblib.dump(explainer, f"{out_dir}/explainer_{run_id}.pkl")
+     joblib.dump(shap_values, f"{out_dir}/shap_values_{run_id}.pkl")
+diff --git a/dl_model/modeling/ranking_metrics_callback.py b/dl_model/modeling/ranking_metrics_callback.py
+deleted file mode 100644
+index 91d3fc1..0000000
+--- a/dl_model/modeling/ranking_metrics_callback.py
++++ /dev/null
+@@ -1,43 +0,0 @@
+-import numpy as np
+-import tensorflow as tf
+-from scipy.stats import kendalltau, spearmanr
+-from tensorflow.keras.callbacks import Callback
+-
+-class PerBatchRankingMetrics(Callback):
+-    def __init__(self, val_generator, metric: str = "kendall", verbose: int = 1):
+-        """
+-        val_generator: custom validation BatchGenerator (must yield (X, y))
+-        metric: 'kendall' or 'spearman'
+-        """
+-        super().__init__()
+-        self.val_generator = val_generator
+-        self.metric = metric
+-        self.verbose = verbose
+-
+-    def on_epoch_end(self, epoch, logs=None):
+-        logs = logs or {}
+-        correlations = []
+-
+-        for X_batch, y_batch in self.val_generator:
+-            y_pred = self.model.predict(X_batch, verbose=0).flatten()
+-            y_true = y_batch.flatten()
+-
+-            if np.std(y_true) == 0 or len(np.unique(y_true)) < 2:  # compute correlation only if > 1 unique labels
+-                continue
+-
+-            if self.metric == "kendall":
+-                corr, _ = kendalltau(y_true, y_pred)
+-            elif self.metric == "spearman":
+-                corr, _ = spearmanr(y_true, y_pred)
+-            else:
+-                raise ValueError(f"Unknown metric: {self.metric}")
+-
+-            if not np.isnan(corr):
+-                correlations.append(corr)
+-
+-        mean_corr = np.mean(correlations) if correlations else np.nan
+-
+-        logs[f"val_{self.metric}"] = mean_corr
+-
+-        self.model.history.history[f"val_{self.metric}"] = \
+-            self.model.history.history.get(f"val_{self.metric}", []) + [mean_corr]
+diff --git a/dl_model/pipeline/experiment.py b/dl_model/pipeline/experiment.py
+index e3d58a8..18bead0 100644
+--- a/dl_model/pipeline/experiment.py
++++ b/dl_model/pipeline/experiment.py
+@@ -46,6 +46,11 @@ class RegressionExperiment:
+         if self.out_cfg.save_features_csv:
+             self.writer.save_features_csv(df, filename=f"features_w_aligner_{self.feat_cfg.mode}_{self.data_cfg.true_score_name}.csv")
+ 
++        if self.data_cfg.split_by_family_id:
++            # stable sort: rows inside a family keep their order; also makes the
++            # validation split in model_train (groups_train.unique()) order-independent
++            df = df.sort_values(GROUP_COL, kind="stable").reset_index(drop=True)
++
+         codes = df[GROUP_COL].unique()
+         train_codes, test_codes = train_test_split(
+             codes, test_size=self.data_cfg.test_size, random_state=self.data_cfg.random_state
+diff --git a/dl_model/pipeline/pretrained_predictor.py b/dl_model/pipeline/pretrained_predictor.py
+index 3dc3d84..144f809 100644
+--- a/dl_model/pipeline/pretrained_predictor.py
++++ b/dl_model/pipeline/pretrained_predictor.py
+@@ -9,7 +9,8 @@ import tensorflow as tf
+ from scipy.stats import pearsonr
+ from sklearn.metrics import mean_squared_error
+ 
+-from dl_model.config.config import DataConfig, FeatureConfig, OutputConfig
++from dl_model.config.config import DataConfig, FeatureConfig, OutputConfig, ShapExplainConfig
++from dl_model.evaluation.shap_explain import run_shap_keras
+ from dl_model.data_processing.io import read_features
+ from dl_model.data_processing.preprocess import DatasetPreprocessor
+ from dl_model.data_processing.features_selector import FeatureSelector
+@@ -47,6 +48,10 @@ class PretrainedPredictConfig:
+     # optional evaluation
+     compute_metrics_if_possible: bool = True
+ 
++    # SHAP
++    shap_enabled: bool = False
++    shap_sample_n: int = 500
++
+ 
+ def _load_scaler(path: str, scaler_type_features: str):
+     p = Path(path)
+@@ -163,6 +168,20 @@ class PretrainedPredictor:
+             if self.cfg.verbose:
+                 print(f"[pretrained] metrics: mse={mse:.6f}, pearson_r={r:.4f}")
+ 
++        if self.cfg.shap_enabled:
++            if self.cfg.verbose:
++                print(f"[pretrained] running SHAP (sample_n={self.cfg.shap_sample_n})...")
++            X_named = pd.DataFrame(X_scaled, columns=feature_names_out, index=df.index)
++            run_shap_keras(
++                model, X_named,
++                out_dir=self.cfg.out_dir,
++                sample_n=self.cfg.shap_sample_n,
++                run_id=self.cfg.run_id,
++                test_df=df,
++            )
++            if self.cfg.verbose:
++                print(f"[pretrained] SHAP saved to: {self.cfg.out_dir}")
++
+         return {
+             "predictions_csv": str(Path(self.cfg.out_dir) / pred_filename),
+             "n_rows": int(len(df)),
+diff --git a/dl_model/scripts/predict_pretrained_main.py b/dl_model/scripts/predict_pretrained_main.py
+index 65fae22..d99d537 100644
+--- a/dl_model/scripts/predict_pretrained_main.py
++++ b/dl_model/scripts/predict_pretrained_main.py
+@@ -38,6 +38,8 @@ def build_parser() -> argparse.ArgumentParser:
+     p.add_argument("--run-id", default="0")
+     p.add_argument("--no-metrics", action="store_true")
+     p.add_argument("--quiet", action="store_true")
++    p.add_argument("--shap", action="store_true", help="Run SHAP explainability")
++    p.add_argument("--shap-sample-n", type=int, default=500, help="SHAP sample size (default 500)")
+     return p
+ 
+ 
+@@ -58,6 +60,8 @@ def main(argv=None) -> int:
+         run_id=args.run_id,
+         compute_metrics_if_possible=(not args.no_metrics),
+         verbose=(not args.quiet),
++        shap_enabled=args.shap,
++        shap_sample_n=args.shap_sample_n,
+     )
+ 
+     out = PretrainedPredictor(cfg).run(custom_objects=None)
+diff --git a/enums.py b/enums.py
+index a258042..3a81ca1 100644
+--- a/enums.py
++++ b/enums.py
+@@ -2,30 +2,25 @@ from enum import Enum
+ 
+ NEWICK_DIGITS = 6
+ 
+-
+ class SopCalcTypes:
+     NAIVE = 0
+     EFFICIENT = 1
+ 
+-
+ class RootingMethods(Enum):
+     LONGEST_PATH_MID = 'longest_path_mid'
+     MIN_DIFFERENTIAL_SUM = 'min_differential_sum'
+ 
+-
+ class WeightMethods(Enum):
+     HENIKOFF_WG = 'henikoff_with_gaps'
+     HENIKOFF_WOG = 'henikoff_without_gaps'
+     CLUSTAL_MID_ROOT = 'clustal_mid_root'
+     CLUSTAL_DIFFERENTIAL_SUM = 'clustal_differential_sum'
+ 
+-
+ class AffineGapMatrixTypes(Enum):
+     M = 'm'
+     X = 'x'
+     Y = 'y'
+ 
+-
+ class StatsOutput(Enum):
+     SP = 'sop'
+     GAPS = 'gaps'
+@@ -35,10 +30,10 @@ class StatsOutput(Enum):
+     W_SP = 'w_sop'
+     DISTANCE_LABELS = 'distances'
+     RF_LABEL = 'rf'
++    PAIR_COUNTS = 'pair_counts'  # my new_feature(Ron)
+     ALL = 'all_stats'
+     ALL_FEATURES = 'all_features'
+ 
+-
+ class DistanceType(Enum):
+     D_SSP = 'd_ssp'
+     D_SEQ = 'd_seq'
+diff --git a/main.py b/main.py
+index e69de29..0e28e16 100644
+--- a/main.py
++++ b/main.py
+@@ -0,0 +1,142 @@
++"""
++Full pipeline: feature extraction → merge → prediction.
++
++Run with sp_env (which has ete3 and bio tools):
++    conda run -n sp_env python main.py [FAMILY_ID]
++
++FAMILY_ID is optional. If provided, runs only that family subdirectory:
++    conda run -n sp_env python main.py 23410
++    conda run -n sp_env python main.py 348262
++If omitted, runs on the full alternative_msas_test directory.
++"""
++import sys
++import os
++import subprocess
++import pandas as pd
++from pathlib import Path
++
++# Must run from a subdirectory so '../input_config_files/' resolves correctly.
++# We change into 'tests/' and adjust paths accordingly.
++PROJECT_ROOT = Path(__file__).resolve().parent
++os.chdir(PROJECT_ROOT / "tests")
++sys.path.insert(0, str(PROJECT_ROOT))
++
++from classes.config import Configuration
++from classes.evo_model import EvoModel
++from enums import SopCalcTypes, WeightMethods, StatsOutput
++from multi_msa_service import multiple_msa_calc_features_and_labels
++
++# ── Config ────────────────────────────────────────────────────────────────────
++
++FAMILY_ID = sys.argv[1] if len(sys.argv) > 1 else None
++
++if FAMILY_ID:
++    MSA_BATCH_DIR = f"example_data/msas_{FAMILY_ID}"
++    RUN_ID        = FAMILY_ID
++else:
++    MSA_BATCH_DIR = "example_data/alternative_msas_test"
++    RUN_ID        = "all"
++
++OUTPUT_DIR      = PROJECT_ROOT / "output"
++FEATURES_CSV    = PROJECT_ROOT / "example_data" / "features" / f"computed_features_{RUN_ID}.csv"
++PREDICTIONS_DIR = PROJECT_ROOT / "example_data" / "predictions"
++
++MODEL_PATH  = PROJECT_ROOT / "dl_model/input/orthomam_model2/regressor_model_0_mode1_dseq_from_true.keras"
++SCALER_PATH = PROJECT_ROOT / "dl_model/input/orthomam_model2/scaler_0_mode1_dseq_from_true.pkl"
++PREDICT_SCRIPT = PROJECT_ROOT / "dl_model/scripts/predict_pretrained_main.py"
++
++# ── Step 1: Feature extraction ────────────────────────────────────────────────
++
++def run_feature_extraction():
++    OUTPUT_DIR.mkdir(exist_ok=True)
++    configuration = Configuration(
++        models_list=[
++            EvoModel(-10, -0.5, 'BLOSUM62'), EvoModel(-6, -0.5, 'BLOSUM62'),
++            EvoModel(-10, -1,   'BLOSUM62'), EvoModel(-6, -1,   'BLOSUM62'),
++            EvoModel(-10, -0.2, 'BLOSUM62'), EvoModel(-6, -0.2, 'BLOSUM62'),
++            EvoModel(-10, -0.5, 'PAM250'),   EvoModel(-6, -0.5, 'PAM250'),
++            EvoModel(-10, -1,   'PAM250'),   EvoModel(-6, -1,   'PAM250'),
++            EvoModel(-10, -0.2, 'PAM250'),   EvoModel(-6, -0.2, 'PAM250'),
++        ],
++        sop_clac_type=SopCalcTypes.EFFICIENT,
++        input_files_dir_name=MSA_BATCH_DIR,
++        additional_weights={
++            WeightMethods.HENIKOFF_WG,
++            WeightMethods.HENIKOFF_WOG,
++            WeightMethods.CLUSTAL_MID_ROOT,
++            WeightMethods.CLUSTAL_DIFFERENTIAL_SUM,
++        },
++        k_values=[5, 10, 20],
++        stats_output={StatsOutput.ALL},
++    )
++    print("Step 1: extracting features...")
++    multiple_msa_calc_features_and_labels(configuration)
++    print(f"  done → {OUTPUT_DIR}")
++
++# ── Step 2: Merge output CSVs into one features file ─────────────────────────
++
++def merge_features():
++    print("Step 2: merging feature files...")
++    dfs = {}
++    for csv_file in sorted(OUTPUT_DIR.glob("*.csv")):
++        df = pd.read_csv(csv_file)
++        # use 'code' as join key; drop it from non-first files to avoid duplication
++        dfs[csv_file.stem] = df
++
++    if not dfs:
++        raise RuntimeError(f"No CSV files found in {OUTPUT_DIR}")
++
++    merged = None
++    for name, df in dfs.items():
++        # normalize: some CSVs use code_<suffix> instead of code
++        if "code" not in df.columns:
++            alt = [c for c in df.columns if c.startswith("code_")]
++            if alt:
++                df = df.rename(columns={alt[0]: "code"})
++
++        if merged is None:
++            merged = df
++        else:
++            # join on 'code', keeping all columns (drop duplicate 'code' from right)
++            on_cols = [c for c in df.columns if c in merged.columns and c != "code"]
++            right = df.drop(columns=on_cols, errors="ignore")
++            merged = merged.merge(right, on="code", how="inner")
++
++    # add code1 (batch id) and drop all-NaN columns
++    batch_id = Path(MSA_BATCH_DIR).parts[-1] if "/" not in MSA_BATCH_DIR else MSA_BATCH_DIR.split("/")[-1]
++    merged["code1"] = RUN_ID
++    merged = merged.dropna(axis=1, how="all")
++
++    FEATURES_CSV.parent.mkdir(parents=True, exist_ok=True)
++    merged.to_csv(FEATURES_CSV, index=False)
++    print(f"  done → {FEATURES_CSV}  ({len(merged)} rows, {len(merged.columns)} columns)")
++
++# ── Step 3: Run prediction model ──────────────────────────────────────────────
++
++def run_prediction(shap: bool = False, shap_sample_n: int = 500):
++    print("Step 3: running prediction model...")
++    PREDICTIONS_DIR.mkdir(exist_ok=True)
++    cmd = [
++        "conda", "run", "-n", "dl_model_env", "python", str(PREDICT_SCRIPT),
++        "--features-file",       str(FEATURES_CSV),
++        "--true-score-name",     "dseq_from_true",
++        "--scaler-type-features","rank",
++        "--scaler-type-labels",  "rank",
++        "--model-path",          str(MODEL_PATH),
++        "--scaler-path",         str(SCALER_PATH),
++        "--out-dir",             str(PREDICTIONS_DIR),
++        "--run-id",              RUN_ID,
++    ]
++    if shap:
++        cmd += ["--shap", "--shap-sample-n", str(shap_sample_n)]
++    result = subprocess.run(cmd, cwd=str(PROJECT_ROOT / "dl_model" / "scripts"))
++    if result.returncode != 0:
++        raise RuntimeError("Prediction script failed.")
++    print(f"  done → {PREDICTIONS_DIR}")
++
++# ── Main ──────────────────────────────────────────────────────────────────────
++
++if __name__ == "__main__":
++    run_feature_extraction()
++    merge_features()
++    run_prediction(shap=True, shap_sample_n=500)
+diff --git a/mean_alt_dpos_per_aligner.py b/mean_alt_dpos_per_aligner.py
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/merge_files.py b/merge_files.py
+index 879981f..0828c16 100644
+--- a/merge_files.py
++++ b/merge_files.py
+@@ -26,5 +26,4 @@ def merge_large_csv_files(input_folder: str, output_file: str) -> None:
+ 
+         first = False
+ 
+-merge_large_csv_files(input_folder='<use your path here>',
+-                      output_file='<use your path here>')
++merge_large_csv_files(input_folder='<use your path here>', output_file='<use your path here>')
+diff --git a/multi_msa_service.py b/multi_msa_service.py
+index f4a2ce4..1c608e2 100644
+--- a/multi_msa_service.py
++++ b/multi_msa_service.py
+@@ -2,15 +2,12 @@ from datetime import timedelta
+ import time
+ from pathlib import Path
+ import os
+-
+-
+ from classes.msa import MSA
+ from classes.config import Configuration
+ from classes.sp_score import SPScore
+ from classes.unrooted_tree import UnrootedTree
+ from enums import StatsOutput
+ 
+-
+ def get_file_names_ordered(file_names: list[str]) -> tuple[str | None, str | None, list[str]]:
+     true_file_name: str | None = None
+     true_tree_file_name: str | None = None
+@@ -24,7 +21,6 @@ def get_file_names_ordered(file_names: list[str]) -> tuple[str | None, str | Non
+             other_file_names.append(file_name)
+     return true_file_name, true_tree_file_name, other_file_names
+ 
+-
+ def multiple_msa_calc_features_and_labels(config: Configuration):
+     start = time.monotonic()
+     all_msa_stats: dict[str, dict] = {}
+diff --git a/requirements.txt b/requirements.txt
+index 5b20877..8154635 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -5,7 +5,7 @@ biothings_client==0.4.1
+ certifi==2026.2.25
+ charset-normalizer==3.4.4
+ colorama==0.4.6
+-contourpy==1.3.3
++contourpy==1.3.2
+ cycler==0.12.1
+ DendroPy==5.0.8
+ ete3==3.1.3
+@@ -19,9 +19,9 @@ iniconfig==2.3.0
+ kiwisolver==1.4.9
+ matplotlib==3.10.8
+ mygene==3.2.2
+-numpy==2.4.2
++numpy==2.2.6
+ packaging==26.0
+-pandas==3.0.1
++pandas==2.2.3
+ pillow==12.1.1
+ platformdirs==4.9.2
+ pluggy==1.6.0
+@@ -31,7 +31,7 @@ pyparsing==3.3.2
+ pytest==9.0.2
+ python-dateutil==2.9.0.post0
+ requests==2.32.5
+-scipy==1.17.1
++scipy==1.15.3
+ seaborn==0.13.2
+ setuptools==82.0.0
+ six==1.17.0
+diff --git a/sampe_seqs_msa_service.py b/sampe_seqs_msa_service.py
+index 08744b0..5109f9d 100644
+--- a/sampe_seqs_msa_service.py
++++ b/sampe_seqs_msa_service.py
+@@ -64,7 +64,6 @@ def sample_seqs_and_clean_msas(input_files_dir_name: str, k: int):
+         inferred_msa.read_me_from_fasta(Path(os.path.join(str(input_files_dir_name), inferred_file_name)))
+         sample_and_clean_msa(inferred_msa, sample_seq_names)
+         inferred_msa.print_me_to_fasta_file(output_dir_path)
+-
+     print(f"Done")
+ 
+ 

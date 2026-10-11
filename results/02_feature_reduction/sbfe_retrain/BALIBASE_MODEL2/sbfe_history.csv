@@ -1,0 +1,9 @@
+round,n_features,metric,feature_removed,is_best,stop_reason
+0,155,0.9360400948443133,entropy_75_pct,True,
+1,154,0.9419127263638506,num_cols_2_gaps,True,
+2,153,0.9417702598727292,gaps_all_except_1_len2,False,
+3,152,0.941824894658299,k_mer_average_K10,False,
+4,151,0.9424640010007366,constant_sites_pct,True,
+5,150,0.9419356032381675,sp_mismatch_count_norm,False,
+6,149,0.9430505150125362,gaps_1seq_len2,True,
+7,148,0.9340311164301213,,False,tolerance

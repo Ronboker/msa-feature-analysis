@@ -1,0 +1,6 @@
+Total families after preprocessing: 94
+Train families: 75
+Test families:  19
+Train MSAs: 120300
+Test MSAs:  30476
+random_state: 12345

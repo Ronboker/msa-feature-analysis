@@ -1,0 +1,4 @@
+round,n_features,metric,feature_removed,is_best,stop_reason
+0,153,0.9453419678661703,num_cols_no_gaps,True,
+1,152,0.9465671952650405,sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-0.2,True,
+2,151,0.9442805439424129,,False,tolerance

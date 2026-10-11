@@ -1,0 +1,154 @@
+feature_name,group,keep_A,keep_B,unified_score,reason
+sp_mismatch_count,consensus_important,True,True,0.9847494553376906,All 3 methods agree: important
+sp_match_count_norm,consensus_important,True,True,0.9172113289760347,All 3 methods agree: important
+num_cols_all_gaps_except1,consensus_important,True,True,0.9063180827886712,All 3 methods agree: important
+sp_mismatch_count_norm,consensus_important,True,True,0.8997821350762528,All 3 methods agree: important
+sp_match_norm_BLOSUM62,consensus_important,True,True,0.8932461873638343,All 3 methods agree: important
+sp_match_norm_PAM250,consensus_important,True,True,0.8474945533769063,All 3 methods agree: important
+parsimony_mean,consensus_important,True,True,0.8431372549019608,All 3 methods agree: important
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-6_GE_-1,consensus_important,True,True,0.8344226579520697,All 3 methods agree: important
+num_cols_2_gaps,consensus_important,True,True,0.8300653594771242,All 3 methods agree: important
+num_cols_no_gaps,consensus_important,True,True,0.8300653594771242,All 3 methods agree: important
+gaps_2seq_len2,consensus_important,True,True,0.8104575163398694,All 3 methods agree: important
+sp_BLOSUM62_GO_-6_GE_-1,consensus_important,True,True,0.7908496732026143,All 3 methods agree: important
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-1,consensus_important,True,True,0.7799564270152506,All 3 methods agree: important
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-6_GE_-0.5,consensus_important,True,True,0.7777777777777778,All 3 methods agree: important
+sp_HENIKOFF_with_gaps_PAM250_GO_-6_GE_-1,consensus_important,True,True,0.7712418300653594,All 3 methods agree: important
+single_char_count,consensus_important,True,True,0.7647058823529412,All 3 methods agree: important
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-6_GE_-1,consensus_important,True,True,0.7625272331154683,All 3 methods agree: important
+sp_norm_PAM250_GO_-6_GE_-1,split,True,False,0.7429193899782135,Unclear cluster representative (best unified score in cluster)
+sp_PAM250_GO_-6_GE_-0.5,contradiction,False,False,0.7298474945533769,Unclear — redundant with cluster representative
+num_cols_1_gap,consensus_important,True,True,0.7233115468409586,All 3 methods agree: important
+entropy_25_pct,consensus_important,True,True,0.7189542483660132,All 3 methods agree: important
+sp_norm_PAM250_GO_-10_GE_-1,split,False,False,0.7145969498910675,Unclear — redundant with cluster representative
+sp_HENIKOFF_with_gaps_PAM250_GO_-6_GE_-0.5,consensus_important,True,True,0.710239651416122,All 3 methods agree: important
+k_mer_95_pct_K20,split,True,False,0.7058823529411765,Unclear cluster representative (best unified score in cluster)
+entropy_75_pct,consensus_important,True,True,0.690631808278867,All 3 methods agree: important
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-6_GE_-1,consensus_important,True,True,0.6884531590413943,All 3 methods agree: important
+sp_ge_norm,split,True,False,0.6840958605664488,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-1,split,False,False,0.6840958605664488,Unclear — redundant with cluster representative
+parsimony_25_pct,split,True,False,0.681917211328976,Unclear cluster representative (best unified score in cluster)
+sp_BLOSUM62_GO_-6_GE_-0.5,contradiction,False,False,0.6688453159041394,Unclear — redundant with cluster representative
+sp_norm_BLOSUM62_GO_-6_GE_-1,split,False,False,0.6579520697167757,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-1,contradiction,False,False,0.6579520697167756,Unclear — redundant with cluster representative
+bl_sum,split,True,False,0.6535947712418301,Unclear cluster representative (best unified score in cluster)
+sp_norm_BLOSUM62_GO_-10_GE_-1,split,False,False,0.6514161220043573,Unclear — redundant with cluster representative
+k_mer_90_pct_K5,split,True,False,0.6514161220043573,Unclear cluster representative (best unified score in cluster)
+bl_mean,contradiction,False,False,0.6470588235294118,Unclear — redundant with cluster representative
+gaps_len_four_plus,split,True,False,0.644880174291939,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-0.5,split,False,False,0.6318082788671024,Unclear — redundant with cluster representative
+parsimony_min,split,True,False,0.6274509803921569,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_with_gaps_PAM250_GO_-6_GE_-0.2,contradiction,False,False,0.6143790849673203,Unclear — redundant with cluster representative
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-6_GE_-0.2,contradiction,False,False,0.6143790849673203,Unclear — redundant with cluster representative
+sp_PAM250_GO_-6_GE_-0.2,contradiction,False,False,0.6122004357298475,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-6_GE_-0.2,split,False,False,0.6056644880174291,Unclear — redundant with cluster representative
+gaps_len_three,split,True,False,0.5991285403050108,Unclear cluster representative (best unified score in cluster)
+sp_BLOSUM62_GO_-6_GE_-0.2,contradiction,False,False,0.5947712418300654,Unclear — redundant with cluster representative
+sp_mismatch_norm_PAM250,contradiction,True,False,0.5925925925925926,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-10_GE_-0.5,contradiction,False,False,0.5925925925925926,Unclear — redundant with cluster representative
+avg_unique_gap_length,contradiction,True,False,0.5860566448801743,Unclear cluster representative (best unified score in cluster)
+k_mer_average_K10,split,False,False,0.5838779956427015,Unclear — redundant with cluster representative
+kmer_sum_of_top_10_K20,contradiction,False,False,0.5773420479302832,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-10_GE_-0.2,contradiction,False,False,0.5773420479302832,Unclear — redundant with cluster representative
+sp_go,contradiction,True,False,0.5729847494553376,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-6_GE_-0.5,contradiction,False,False,0.5642701525054467,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-6_GE_-0.2,contradiction,False,False,0.5642701525054467,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-0.5,split,False,False,0.5533769063180828,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-6_GE_-1,contradiction,False,False,0.5511982570806101,Unclear — redundant with cluster representative
+sp_PAM250_GO_-6_GE_-1,split,False,False,0.55119825708061,Unclear — redundant with cluster representative
+sp_norm_BLOSUM62_GO_-10_GE_-0.2,contradiction,False,False,0.5490196078431372,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-6_GE_-0.2,contradiction,False,False,0.5490196078431372,Unclear — redundant with cluster representative
+sp_norm_PAM250_GO_-6_GE_-0.5,contradiction,False,False,0.5446623093681917,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-10_GE_-0.5,contradiction,False,False,0.5424836601307189,Unclear — redundant with cluster representative
+entropy_sum,contradiction,True,False,0.533769063180828,Unclear cluster representative (best unified score in cluster)
+sp_mismatch_BLOSUM62,contradiction,False,False,0.5294117647058824,Unclear — redundant with cluster representative
+gaps_2seq_len1,split,True,False,0.5272331154684096,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-10_GE_-1,contradiction,False,False,0.5272331154684096,Unclear — redundant with cluster representative
+k_mer_90_pct_K10,split,True,False,0.5250544662309368,Unclear cluster representative (best unified score in cluster)
+gaps_2seq_len3,contradiction,True,False,0.5185185185185185,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-10_GE_-0.5,contradiction,False,False,0.5163398692810458,Unclear — redundant with cluster representative
+k_mer_average_K20,split,False,False,0.5141612200435729,Unclear — redundant with cluster representative
+sp_match_BLOSUM62,contradiction,False,False,0.5119825708061002,Unclear — redundant with cluster representative
+sp_ge,contradiction,False,False,0.5098039215686274,Unclear — redundant with cluster representative
+gaps_len_two,contradiction,True,False,0.5076252723311547,Unclear cluster representative (best unified score in cluster)
+k_mer_95_pct_K10,contradiction,True,False,0.5076252723311547,Unclear cluster representative (best unified score in cluster)
+sp_BLOSUM62_GO_-10_GE_-0.5,split,False,False,0.5054466230936819,Unclear — redundant with cluster representative
+seq_max_len,split,True,False,0.5043572984749455,Unclear cluster representative (best unified score in cluster)
+bl_25_pct,contradiction,True,False,0.5032679738562091,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-6_GE_-0.5,contradiction,False,False,0.4989106753812636,Unclear — redundant with cluster representative
+gaps_all_except_1_len4plus,contradiction,True,False,0.4967320261437908,Unclear cluster representative (best unified score in cluster)
+k_mer_90_pct_K20,contradiction,True,False,0.4967320261437908,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-6_GE_-0.5,contradiction,False,False,0.4880174291938998,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-10_GE_-1,contradiction,False,False,0.4836601307189542,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-6_GE_-0.5,split,False,False,0.4814814814814814,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-10_GE_-0.2,contradiction,False,False,0.4793028322440087,Unclear — redundant with cluster representative
+sp_HENIKOFF_with_gaps_PAM250_GO_-10_GE_-0.2,contradiction,False,False,0.4749455337690632,Unclear — redundant with cluster representative
+k_mer_max_K5,split,False,False,0.4749455337690631,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-6_GE_-0.2,contradiction,False,False,0.4749455337690631,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_PAM250_GO_-6_GE_-1,contradiction,False,False,0.4705882352941177,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-6_GE_-1,contradiction,False,False,0.4705882352941176,Unclear — redundant with cluster representative
+seq_min_len,split,True,False,0.4694989106753812,Unclear cluster representative (best unified score in cluster)
+sp_PAM250_GO_-10_GE_-1,split,False,False,0.4640522875816993,Unclear — redundant with cluster representative
+bl_75_pct,consensus_noisy,False,False,0.4618736383442265,All 3 methods agree: noisy/harmful
+parsimony_75_pct,split,False,False,0.457516339869281,Unclear — redundant with cluster representative
+sp_HENIKOFF_with_gaps_PAM250_GO_-10_GE_-1,split,False,False,0.4553376906318083,Unclear — redundant with cluster representative
+num_gap_segments_norm,contradiction,True,False,0.4553376906318083,Unclear cluster representative (best unified score in cluster)
+sp_norm_PAM250_GO_-10_GE_-0.5,contradiction,False,False,0.4509803921568627,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-0.2,contradiction,False,False,0.4509803921568627,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-6_GE_-0.5,contradiction,False,False,0.4444444444444444,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-6_GE_-1,split,False,False,0.4379084967320261,Unclear — redundant with cluster representative
+sp_BLOSUM62_GO_-10_GE_-0.2,split,False,False,0.4335511982570806,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_mid_root_PAM250_GO_-6_GE_-0.2,contradiction,False,False,0.4313725490196078,Unclear — redundant with cluster representative
+parsimony_max,split,True,False,0.4313725490196078,Unclear cluster representative (best unified score in cluster)
+sp_norm_BLOSUM62_GO_-10_GE_-0.5,contradiction,False,False,0.4270152505446623,Unclear — redundant with cluster representative
+gaps_all_except_1_len2,split,True,False,0.4270152505446623,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-0.2,contradiction,False,False,0.4226579520697167,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-0.5,contradiction,False,False,0.4226579520697167,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-10_GE_-0.2,split,False,False,0.420479302832244,Unclear — redundant with cluster representative
+entropy_max,split,True,False,0.4183006535947712,Unclear cluster representative (best unified score in cluster)
+k_mer_max_K10,split,False,False,0.3986928104575163,Unclear — redundant with cluster representative
+gaps_1seq_len4plus,contradiction,True,False,0.392156862745098,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-10_GE_-1,consensus_noisy,False,False,0.3877995642701524,All 3 methods agree: noisy/harmful
+sp_HENIKOFF_with_gaps_PAM250_GO_-10_GE_-0.5,split,False,False,0.3877995642701524,Unclear — redundant with cluster representative
+sp_PAM250_GO_-10_GE_-0.2,split,False,False,0.3812636165577341,Unclear — redundant with cluster representative
+k_mer_average_K5,contradiction,False,False,0.3769063180827887,Unclear — redundant with cluster representative
+sp_norm_BLOSUM62_GO_-6_GE_-0.5,split,False,False,0.3725490196078431,Unclear — redundant with cluster representative
+gaps_2seq_len4plus,split,True,False,0.3681917211328976,Unclear cluster representative (best unified score in cluster)
+sp_HENIKOFF_without_gaps_PAM250_GO_-6_GE_-0.5,consensus_noisy,False,False,0.355119825708061,All 3 methods agree: noisy/harmful
+double_char_count,split,False,False,0.3507625272331154,Unclear — redundant with cluster representative
+k_mer_95_pct_K5,split,False,False,0.3485838779956426,Unclear — redundant with cluster representative
+taxa_num,split,True,False,0.3464052287581698,Unclear cluster representative (best unified score in cluster)
+gaps_all_except_1_len3,split,True,False,0.3442265795206971,Unclear cluster representative (best unified score in cluster)
+gaps_all_except_1_len1,split,True,False,0.3398692810457516,Unclear cluster representative (best unified score in cluster)
+msa_length,consensus_noisy,False,False,0.3355119825708061,All 3 methods agree: noisy/harmful
+gaps_len_one,consensus_noisy,False,False,0.3333333333333333,All 3 methods agree: noisy/harmful
+av_gap_segment_length,split,False,False,0.326797385620915,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_PAM250_GO_-6_GE_-0.2,split,False,False,0.3202614379084967,Unclear — redundant with cluster representative
+sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-0.2,consensus_noisy,False,False,0.3202614379084967,All 3 methods agree: noisy/harmful
+sp_match_PAM250,contradiction,False,False,0.3050108932461873,Unclear — redundant with cluster representative
+sp_BLOSUM62_GO_-10_GE_-1,split,False,False,0.3050108932461873,Unclear — redundant with cluster representative
+num_unique_gaps,consensus_noisy,False,False,0.3006535947712418,All 3 methods agree: noisy/harmful
+bl_min,contradiction,True,False,0.2962962962962963,Unclear cluster representative (best unified score in cluster)
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-10_GE_-1,consensus_noisy,False,False,0.2941176470588235,All 3 methods agree: noisy/harmful
+entropy_mean,consensus_noisy,False,False,0.2919389978213507,All 3 methods agree: noisy/harmful
+sp_norm_PAM250_GO_-10_GE_-0.2,split,False,False,0.289760348583878,Unclear — redundant with cluster representative
+sp_match_count,split,False,False,0.2875816993464052,Unclear — redundant with cluster representative
+sp_CLUSTAL_WEIGHTS_diff_sum_PAM250_GO_-10_GE_-0.2,consensus_noisy,False,False,0.2854030501089324,All 3 methods agree: noisy/harmful
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-10_GE_-0.5,split,False,False,0.281045751633987,Unclear — redundant with cluster representative
+parsimony_sum,contradiction,True,False,0.2788671023965141,Unclear cluster representative (best unified score in cluster)
+sp_norm_BLOSUM62_GO_-6_GE_-0.2,consensus_noisy,False,False,0.270152505446623,All 3 methods agree: noisy/harmful
+gaps_1seq_len1,consensus_noisy,False,False,0.2679738562091503,All 3 methods agree: noisy/harmful
+sp_norm_PAM250_GO_-6_GE_-0.2,consensus_noisy,False,False,0.2636165577342048,All 3 methods agree: noisy/harmful
+sp_PAM250_GO_-10_GE_-0.5,consensus_noisy,False,False,0.2505446623093681,All 3 methods agree: noisy/harmful
+sp_mismatch_PAM250,consensus_noisy,False,False,0.2374727668845316,All 3 methods agree: noisy/harmful
+kmer_sum_of_top_10_K5,consensus_noisy,False,False,0.2287581699346405,All 3 methods agree: noisy/harmful
+sp_mismatch_norm_BLOSUM62,consensus_noisy,False,False,0.2287581699346405,All 3 methods agree: noisy/harmful
+kmer_sum_of_top_10_K10,consensus_noisy,False,False,0.2113289760348584,All 3 methods agree: noisy/harmful
+num_unique_gaps_norm,consensus_noisy,False,False,0.2091503267973856,All 3 methods agree: noisy/harmful
+gaps_1seq_len3,consensus_noisy,False,False,0.2047930283224401,All 3 methods agree: noisy/harmful
+bl_max,consensus_noisy,False,False,0.2047930283224401,All 3 methods agree: noisy/harmful
+k_mer_max_K20,consensus_noisy,False,False,0.167755991285403,All 3 methods agree: noisy/harmful
+gaps_1seq_len2,consensus_noisy,False,False,0.1481481481481481,All 3 methods agree: noisy/harmful
+n_unique_sites,consensus_noisy,False,False,0.1459694989106753,All 3 methods agree: noisy/harmful
+sp_go_norm,consensus_noisy,False,False,0.1111111111111111,All 3 methods agree: noisy/harmful
+constant_sites_pct,consensus_noisy,False,False,0.0283224400871459,All 3 methods agree: noisy/harmful

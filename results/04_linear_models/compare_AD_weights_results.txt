@@ -1,0 +1,12 @@
+
+WITHIN-FAMILY (~Model 2, ranking)
+  D: base + all 88 SoP                             n=153  alpha=   0.001  R2=0.8866  within-family Spearman=0.9048   [10s]
+  D minus weighted SoP (Henikoff/Clustal weights)  n=105  alpha=   0.001  R2=0.8823  within-family Spearman=0.8979   [11s]
+  E + weighted SoP only                            n=121  alpha=   0.001  R2=0.8788  within-family Spearman=0.8931   [13s]
+  A + weighted SoP                                 n=348  alpha=   0.001  R2=0.8763  within-family Spearman=0.8881   [19s]
+
+GLOBAL (~Model 1, regression)
+  D: base + all 88 SoP                             n=153  alpha=   0.001  R2=0.8500  Pearson(all MSAs)=0.9221  within-family Spearman=0.8755   [21s]
+  D minus weighted SoP (Henikoff/Clustal weights)  n=105  alpha=   0.001  R2=0.8479  Pearson(all MSAs)=0.9209  within-family Spearman=0.8740   [22s]
+  E + weighted SoP only                            n=121  alpha=   0.001  R2=0.7907  Pearson(all MSAs)=0.8900  within-family Spearman=0.8510   [23s]
+  A + weighted SoP                                 n=348  alpha=     0.1  R2=0.7526  Pearson(all MSAs)=0.8680  within-family Spearman=0.8598   [28s]
