@@ -1,24 +1,4 @@
-"""
-Feature Reduction Pipeline for MSA Quality Prediction
-======================================================
-Automates feature clustering, representative selection,
-model retraining, and mean-imputation ablation validation.
-
-Key findings motivating this pipeline:
-  1. 153 features have massive multicollinearity (|r| > 0.8 for 2875+ pairs).
-  2. Mean-imputation ablation is more reliable than zero-ablation because it
-     avoids injecting out-of-distribution values into the model.
-  3. Grouping correlated features into clusters and keeping one representative
-     per cluster preserves performance while drastically reducing redundancy.
-
-Pipeline stages:
-  A. Load data from both families + pre-computed importance scores
-  B. Compute 153x153 Pearson correlation on combined data
-  C. Hierarchical clustering at |r| > 0.8 → find redundant groups
-  D. Score each feature; pick best representative per cluster
-  E. Retrain a scikit-learn model on the reduced feature set
-  F. Validate with mean-imputation ablation on the held-out test set
-  G. Plot importance rankings under imputation for the reduced model
+"""Pipeline: cluster features, pick representatives, retrain/evaluate reduced sets.
 """
 from __future__ import annotations
 
@@ -40,7 +20,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import QuantileTransformer
 from sklearn.metrics import r2_score
 
-# ── ❶  CONFIGURE PATHS ────────────────────────────────────────────────────────
+# ❶  CONFIGURE PATHS
 PROJECT_ROOT   = Path(__file__).resolve().parents[1]
 FEATURES_A     = PROJECT_ROOT / "example_data" / "features" / "features_23410.csv"
 FEATURES_B     = PROJECT_ROOT / "example_data" / "features" / "features_348262.csv"
@@ -59,7 +39,7 @@ SEED              = 42
 W_IMPUTATION  = 0.50
 W_UNIFIED     = 0.50
 
-# ── ❷  DATA LOADING ───────────────────────────────────────────────────────────
+# ❷  DATA LOADING
 
 def load_features(csv_path: Path, target_col: str) -> tuple[pd.DataFrame, pd.Series] | None:
     """
@@ -71,7 +51,7 @@ def load_features(csv_path: Path, target_col: str) -> tuple[pd.DataFrame, pd.Ser
         print(f"  [skip] {csv_path.name} — file not found")
         return None
 
-    # ── try project loader ───────────────────────────────────────────────────
+    # try project loader
     try:
         sys.path.insert(0, str(PROJECT_ROOT))
         from dl_model.data_processing.io import read_features
@@ -109,7 +89,7 @@ def load_features(csv_path: Path, target_col: str) -> tuple[pd.DataFrame, pd.Ser
     return X, y
 
 
-# ── ❸  FEATURE CLUSTERING ────────────────────────────────────────────────────
+# ❸  FEATURE CLUSTERING
 
 def compute_clusters(X_combined: pd.DataFrame,
                      corr_threshold: float = 0.80) -> pd.DataFrame:
@@ -150,7 +130,7 @@ def compute_clusters(X_combined: pd.DataFrame,
     return cluster_df
 
 
-# ── ❹  REPRESENTATIVE SELECTION ──────────────────────────────────────────────
+# ❹  REPRESENTATIVE SELECTION
 
 def select_representatives(cluster_df: pd.DataFrame,
                            unified_csv: Path,
@@ -202,7 +182,7 @@ def select_representatives(cluster_df: pd.DataFrame,
     return reps
 
 
-# ── ❺  SKLEARN PIPELINE ──────────────────────────────────────────────────────
+# ❺  SKLEARN PIPELINE
 
 def build_pipeline(n_estimators: int = 300,
                    max_features: float = 0.5) -> Pipeline:
@@ -227,7 +207,7 @@ def build_pipeline(n_estimators: int = 300,
     ])
 
 
-# ── ❻  MEAN-IMPUTATION ABLATION ──────────────────────────────────────────────
+# ❻  MEAN-IMPUTATION ABLATION
 
 def imputation_ablation(pipeline: Pipeline,
                         X_test: pd.DataFrame,
@@ -265,7 +245,7 @@ def imputation_ablation(pipeline: Pipeline,
     return result
 
 
-# ── ❼  PLOTTING ──────────────────────────────────────────────────────────────
+# ❼  PLOTTING
 
 def plot_results(abl_results:    pd.DataFrame,
                  reps_df:        pd.DataFrame,
@@ -295,7 +275,7 @@ def plot_results(abl_results:    pd.DataFrame,
     fig, axes = plt.subplots(1, 2, figsize=(18, max(6, len(abl_results) * 0.38 + 2)),
                              gridspec_kw={"width_ratios": [3, 1]})
 
-    # ── Panel A: imputation ablation bar chart ────────────────────────────────
+    # Panel A: imputation ablation bar chart
     ax   = axes[0]
     data = abl_results.sort_values("delta")
     y    = np.arange(len(data))
@@ -316,7 +296,7 @@ def plot_results(abl_results:    pd.DataFrame,
     ax.grid(axis="x", alpha=0.2)
     for sp in ["top", "right"]: ax.spines[sp].set_visible(False)
 
-    # ── Panel B: performance comparison ──────────────────────────────────────
+    # Panel B: performance comparison
     ax2    = axes[1]
     labels = [f"Full model\n({n_full_features} features)",
               f"Reduced model\n({len(abl_results)} features)"]
@@ -346,12 +326,12 @@ def plot_results(abl_results:    pd.DataFrame,
     print(f"\n[plot] Saved: {out_path.relative_to(PROJECT_ROOT)}")
 
 
-# ── ❽  MAIN ──────────────────────────────────────────────────────────────────
+# ❽  MAIN
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── A. Load data ──────────────────────────────────────────────────────────
+    # A. Load data
     print("=" * 60)
     print("STAGE A — Load feature data")
     print("=" * 60)
@@ -371,7 +351,7 @@ def main() -> None:
 
     feature_cols = X_combined.columns.tolist()
 
-    # ── B. Train/test split (done on combined data, stratified by source) ─────
+    # B. Train/test split (done on combined data, stratified by source)
     idx = np.arange(len(y_combined))
     tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 
@@ -387,7 +367,7 @@ def main() -> None:
     print("=" * 60)
     cluster_df = compute_clusters(X_combined, corr_threshold=CORR_THRESHOLD)
 
-    # ── D. Representative selection ────────────────────────────────────────────
+    # D. Representative selection
     print("\n" + "=" * 60)
     print("STAGE D — Representative selection")
     print("=" * 60)
@@ -404,7 +384,7 @@ def main() -> None:
     X_train_red = X_train_full[selected_features]
     X_test_red  = X_test_full[selected_features]
 
-    # ── E. Train full-feature baseline model ──────────────────────────────────
+    # E. Train full-feature baseline model
     print("\n" + "=" * 60)
     print("STAGE E — Train models (full vs reduced feature set)")
     print("=" * 60)
@@ -425,7 +405,7 @@ def main() -> None:
     print(f"  Reduced model: Pearson r = {r_reduced:.4f}  |  R² = {r2_reduced:.4f}")
     print(f"  Δr (reduced − full):      {r_reduced - r_full:+.4f}")
 
-    # ── F. Mean-imputation ablation on reduced model ───────────────────────────
+    # F. Mean-imputation ablation on reduced model
     print("\n" + "=" * 60)
     print("STAGE F — Mean-imputation ablation (reduced model, test set)")
     print("=" * 60)
@@ -433,13 +413,13 @@ def main() -> None:
     abl_results.to_csv(OUT_DIR / "reduced_imputation_ablation.csv", index=False)
     print("[ablation] Saved: reduced_imputation_ablation.csv")
 
-    # ── G. Plot ────────────────────────────────────────────────────────────────
+    # G. Plot
     print("\n" + "=" * 60)
     print("STAGE G — Plot")
     print("=" * 60)
     plot_results(abl_results, reps_df, r_full, r_reduced, len(feature_cols))
 
-    # ── Summary ────────────────────────────────────────────────────────────────
+    # Summary
     n_clusters   = cluster_df["cluster_id"].nunique()
     n_multi      = (reps_df["n_cluster_members"] > 1).sum()
     n_removed    = len(feature_cols) - len(selected_features)

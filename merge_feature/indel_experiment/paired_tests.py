@@ -1,33 +1,4 @@
-"""
-Paired significance tests between feature sets. Because every dataset was
-tested on exactly the same families in each seed (split_by_family_id), two
-datasets can be compared family by family instead of only by their means.
-
-For each config (Model 1 / Model 2) and each comparison X vs Y:
-  seed level   - mean of the per-seed difference (X - Y) and in how many of the
-                 5 seeds X was better
-  family level - per-family difference, averaged over the seeds in which the
-                 family was in the test set (so each family counts once), then a
-                 Wilcoxon signed-rank test; p-values are Holm-corrected over all
-                 tests in the table
-
-Metrics (all computed on true scores, so comparable between configs):
-  per_family_spearman - Spearman(true, predicted) inside the family (higher = better)
-  regret              - true score of the picked MSA minus the family's best (lower = better)
-  top50_hit           - 1 if the picked MSA is among the 50 truly best (higher = better)
-
-Training-noise floor: Model D and OrthoMaM are the same data (Model D vs OrthoMaM),
-so their difference is pure training randomness (TF is not deterministic). For each
-config x metric its |mean difference| is the noise floor; a comparison counts as a
-real effect only if it is significant AND larger than that floor (beyond_noise).
-Note the family-level Wilcoxon test alone cannot see this randomness - it can flag
-the D vs OrthoMaM difference itself as "significant".
-
-Output: results/paired_tests.csv, results/paired_tests.png (difference per family,
-mean with 95% CI, signed so that right = X is better)
-
-Usage:
-    python paired_tests.py
+"""Paired per-family tests across fair-run seeds (Wilcoxon + Holm).
 """
 import matplotlib
 matplotlib.use("Agg")

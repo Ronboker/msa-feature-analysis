@@ -1,15 +1,4 @@
-"""
-Standalone experiment: 31 cluster representatives vs 153 features.
-
-READ-ONLY — does not modify any project files.
-
-Method:
-  - Load existing cluster_assignments.csv (one representative per cluster = best z_combined)
-  - Load features + pretrained model + scaler (unchanged)
-  - Run inference twice:
-      (a) baseline: all 153 features
-      (b) reduced:  only the 31 cluster representatives (rest zeroed out)
-  - Compare Pearson r, MAE, rank correlation
+"""Evaluate a reduced-feature model.
 """
 from __future__ import annotations
 import sys
@@ -36,7 +25,7 @@ TRUE_SCORE     = "dseq_from_true"
 
 
 def main():
-    # ── Load features ────────────────────────────────────────────────────────
+    # Load features
     print("Loading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -50,7 +39,7 @@ def main():
     n_feat   = len(feat_names)
     print(f"  {n_feat} features | {X_full.shape[0]} samples")
 
-    # ── Pick cluster representatives ─────────────────────────────────────────
+    # Pick cluster representatives
     print("Selecting cluster representatives...")
     clusters = pd.read_csv(CLUSTER_CSV)
     # best per cluster = highest z_combined
@@ -68,11 +57,11 @@ def main():
     for _, row in reps.iterrows():
         print(f"    [{row['cluster']:>2}] z={row['z_combined']:>6.3f}  {row['feature_name']}")
 
-    # ── Load model ───────────────────────────────────────────────────────────
+    # Load model
     print("\nLoading model...")
     model = _load_model(str(MODEL_PATH))
 
-    # ── (a) Baseline: all 153 features ───────────────────────────────────────
+    # (a) Baseline: all 153 features
     y_base = model.predict(X_full, verbose=0).flatten()
     r_base, _ = pearsonr(y_true, y_base)
     sr_base, _ = spearmanr(y_true, y_base)
@@ -82,7 +71,7 @@ def main():
     print(f"  Spearman r = {sr_base:.4f}")
     print(f"  MAE        = {mae_base:.4f}")
 
-    # ── (b) Reduced: only 31 representatives ─────────────────────────────────
+    # (b) Reduced: only 31 representatives
     X_red = np.zeros_like(X_full)
     X_red[:, rep_idx] = X_full[:, rep_idx]
 
@@ -95,7 +84,7 @@ def main():
     print(f"  Spearman r = {sr_red:.4f}  (drop: {sr_base - sr_red:+.4f})")
     print(f"  MAE        = {mae_red:.4f}  (change: {mae_red - mae_base:+.4f})")
 
-    # ── Sweep: vary number of top clusters included ───────────────────────────
+    # Sweep: vary number of top clusters included
     print(f"\nSweep: r vs number of top clusters used...")
     sweep = []
     for k in range(1, n_reps + 1):
@@ -112,7 +101,7 @@ def main():
 
     sweep_df = pd.DataFrame(sweep)
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
 
     # left: sweep

@@ -1,27 +1,4 @@
-"""
-Leave-One-Feature-Out (LOFO) Feature Importance
-================================================
-Trains a RandomForestRegressor with 5-fold GroupKFold CV (groups = gene family
-"code1"), drops each feature one at a time, and measures how much the Pearson r
-on held-out folds drops.
-
-Usage
------
-python lofo_importance.py [balibase | orthomam | combined]
-
-  balibase  — run on BAliBASE only   (code1 = string IDs, e.g. "BBS20008")
-  orthomam  — run on OrthoMaM only   (code1 = integer IDs, e.g. 1264)
-  combined  — concatenate both CSVs  (code1 normalised to str)
-
-Default: both models run sequentially (balibase then orthomam).
-
-Target  : dseq_from_true  (continuous regression)
-Metric  : mean Pearson r across 5-fold GroupKFold (groups = code1)
-
-Runtime note
-------------
-Each CSV is ~500K rows.  Full-dataset LOFO with RF would take many hours.
-N_SAMPLE below caps each dataset at a stratified subsample.  None = full data.
+"""Leave-one-feature-out importance with retraining.
 """
 from __future__ import annotations
 
@@ -39,7 +16,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupKFold
 from tqdm import tqdm
 
-# ── CONFIG ────────────────────────────────────────────────────────────────────
+# CONFIG
 LAB_ROOT = Path(__file__).resolve().parents[2]   # …/lab/
 
 DATASET_FILES = {
@@ -67,21 +44,18 @@ RF_PARAMS = dict(n_estimators=150, max_features=0.5, random_state=SEED, n_jobs=-
 
 OUT_DIR = Path(__file__).parent / "ablation_output" / "lofo"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-# ─────────────────────────────────────────────────────────────────────────────
 
 
-# ── I/O ───────────────────────────────────────────────────────────────────────
+# I/O
 
 def load_single(dataset_name: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
     """
     Load one dataset (balibase or orthomam), subsample, and return (X, y, groups).
 
     Parameters
-    ----------
     dataset_name : "balibase" or "orthomam"
 
     Returns
-    -------
     X      : feature matrix (DataFrame, numeric only, NaN-imputed)
     y      : target array (float32)
     groups : code1 labels as strings (used by GroupKFold)
@@ -143,7 +117,7 @@ def load_combined() -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
     return X, y, groups
 
 
-# ── CV helper ─────────────────────────────────────────────────────────────────
+# CV helper
 
 def cv_pearson_r(
     X: np.ndarray,
@@ -165,7 +139,7 @@ def cv_pearson_r(
     return float(np.mean(fold_rs))
 
 
-# ── LOFO ──────────────────────────────────────────────────────────────────────
+# LOFO
 
 def run_lofo(
     X: pd.DataFrame,
@@ -206,7 +180,7 @@ def run_lofo(
     return results
 
 
-# ── Visualisation ─────────────────────────────────────────────────────────────
+# Visualisation
 
 def plot_lofo(
     results: pd.DataFrame,
@@ -306,7 +280,7 @@ def plot_lofo_full(
     return out
 
 
-# ── MAIN ──────────────────────────────────────────────────────────────────────
+# MAIN
 
 def run_dataset(label: str, X: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> None:
     """Run the full LOFO pipeline for one dataset and save outputs."""

@@ -36,3 +36,9 @@ __pycache__/
 
 # Backup copies of edited scripts (kept on the Mac only)
 *.bak*
+
+# Local run noise (kept on the machine that trained)
+**/logs/
+**/nohup.out
+*.log
+!report_scripts/**/*.md

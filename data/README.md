@@ -16,9 +16,10 @@
 
 Ids: `code1` = family, `code` = alternative MSA. Label: `dseq_from_true` (distance from the true/reference MSA; lower = better).
 
-## Full data (not in the repository)
+## Full data (external — not in git)
 
-The full tables are 0.3-1.1 GB each (about 6 GB in total). They are produced by the `sp_alternative` pipeline from the OrthoMaM v12 and BAliBASE alignments of Serok et al.; the pair counts were computed with `analysis/03_pair_count_feature/pair_counts/my_new_feature.py`. Put them in `csv/` at the repository root:
+The full tables are 0.3–1.1 GB each (**about 6 GB total**), so they stay outside the repository by design.
+They are produced by the `sp_alternative` pipeline from the OrthoMaM v12 and BAliBASE alignments of Serok et al.; the pair counts were computed with `analysis/03_pair_count_feature/pair_counts/my_new_feature.py`. Put them in `csv/` at the repository root (gitignored):
 
 - `orthomam_features_w_aligner_090426.csv` (545,700 rows), `balibase_features_w_aligner_090426.csv` (471,573 rows)
 - `merged_features_ordered.csv` (544,637 rows): OrthoMaM features joined with the pair counts

@@ -1,22 +1,4 @@
-"""
-Feature Reduction Pipeline — Mean Imputation Scoring Variant
-=============================================================
-Identical pipeline to feature_reduction_pipeline.py with one key difference:
-
-  Representative selection uses ONLY mean-imputation ablation delta as the
-  scoring criterion, not the combined SHAP/zero-ablation/bootstrap score.
-
-Why: mean-imputation ablation is more reliable than zero-ablation (avoids
-out-of-distribution values) and more interpretable than SHAP under high
-multicollinearity. Using it as the sole scoring signal gives a cleaner
-feature ranking grounded entirely in the imputation-based importance.
-
-Representative = feature with the MOST NEGATIVE delta_imputation
-in each cluster (= removing it hurts performance the most = truly important).
-
-The ablation calculation is taken as-is from:
-  results_analyzer/ablation_output/imputation_ablation_results.csv
-(produced by imputation_ablation.py — not modified here).
+"""Feature-reduction pipeline variant that uses mean-imputation ablation scores.
 """
 from __future__ import annotations
 
@@ -38,7 +20,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import QuantileTransformer
 from sklearn.metrics import r2_score
 
-# ── CONFIGURE ─────────────────────────────────────────────────────────────────
+# CONFIGURE
 PROJECT_ROOT   = Path(__file__).resolve().parents[1]
 FEATURES_A     = PROJECT_ROOT / "example_data" / "features" / "features_23410.csv"
 FEATURES_B     = PROJECT_ROOT / "example_data" / "features" / "features_348262.csv"
@@ -52,7 +34,7 @@ TEST_SIZE      = 0.20
 SEED           = 42
 
 
-# ── DATA LOADING ──────────────────────────────────────────────────────────────
+# DATA LOADING
 
 def load_features(csv_path: Path, target_col: str):
     if not csv_path.exists():
@@ -89,7 +71,7 @@ def load_features(csv_path: Path, target_col: str):
     return X, y
 
 
-# ── CLUSTERING ────────────────────────────────────────────────────────────────
+# CLUSTERING
 
 def compute_clusters(X: pd.DataFrame, threshold: float = 0.80) -> pd.DataFrame:
     print(f"\n[cluster] {X.shape[1]}×{X.shape[1]} Pearson correlation...")
@@ -109,7 +91,7 @@ def compute_clusters(X: pd.DataFrame, threshold: float = 0.80) -> pd.DataFrame:
     return df
 
 
-# ── REPRESENTATIVE SELECTION — imputation-only scoring ───────────────────────
+# REPRESENTATIVE SELECTION — imputation-only scoring
 
 def select_representatives_imputation(cluster_df: pd.DataFrame,
                                       imputation_csv: Path,
@@ -144,7 +126,7 @@ def select_representatives_imputation(cluster_df: pd.DataFrame,
     return reps
 
 
-# ── SKLEARN PIPELINE ──────────────────────────────────────────────────────────
+# SKLEARN PIPELINE
 
 def build_pipeline() -> Pipeline:
     return Pipeline([
@@ -155,7 +137,7 @@ def build_pipeline() -> Pipeline:
     ])
 
 
-# ── MEAN-IMPUTATION ABLATION (unchanged calculation) ─────────────────────────
+# MEAN-IMPUTATION ABLATION (unchanged calculation)
 
 def imputation_ablation(pipeline: Pipeline,
                         X_test: pd.DataFrame,
@@ -181,7 +163,7 @@ def imputation_ablation(pipeline: Pipeline,
     return result
 
 
-# ── PLOT ──────────────────────────────────────────────────────────────────────
+# PLOT
 
 def plot_results(abl: pd.DataFrame,
                  reps: pd.DataFrame,
@@ -208,7 +190,7 @@ def plot_results(abl: pd.DataFrame,
     ax2 = fig.add_subplot(gs[1])
     ax3 = fig.add_subplot(gs[2])
 
-    # ── Panel A: imputation ablation on new retrained model ──────────────────
+    # Panel A: imputation ablation on new retrained model
     data = abl.sort_values("delta")
     y    = np.arange(len(data))
     ax1.barh(y, data["delta"], color=data["color"], alpha=0.85, height=0.72)
@@ -227,7 +209,7 @@ def plot_results(abl: pd.DataFrame,
     ax1.grid(axis="x", alpha=0.2)
     for sp in ["top", "right"]: ax1.spines[sp].set_visible(False)
 
-    # ── Panel B: compare pre-computed imputation delta vs new model's delta ──
+    # Panel B: compare pre-computed imputation delta vs new model's delta
     common = (abl[["feature", "delta"]]
               .rename(columns={"delta": "delta_retrained"})
               .merge(precomp_imp.rename(columns={"delta_imputation": "delta_precomp"}),
@@ -248,7 +230,7 @@ def plot_results(abl: pd.DataFrame,
     ax2.grid(alpha=0.2)
     for sp in ["top", "right"]: ax2.spines[sp].set_visible(False)
 
-    # ── Panel C: performance bar ───────────────────────────────────────────────
+    # Panel C: performance bar
     ax3.bar([f"Full\n({n_full})", f"Reduced\n({len(abl)})"],
             [r_full, r_reduced],
             color=["#2c3e50", "#27ae60" if r_reduced >= r_full - 0.02 else "#e67e22"],
@@ -275,7 +257,7 @@ def plot_results(abl: pd.DataFrame,
     print("[plot] Saved: reduced_imputation_results.png")
 
 
-# ── MAIN ─────────────────────────────────────────────────────────────────────
+# MAIN
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)

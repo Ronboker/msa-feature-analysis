@@ -1,15 +1,4 @@
-"""
-Contradiction analysis: SHAP Z-score vs Ablation Z-score.
-
-Quadrant definitions:
-  Q1 top-right:    both agree → IMPORTANT  (z_abl > 0, z_shap > 0)
-  Q2 top-left:     SHAP says important, Ablation says noisy
-                   → feature correlates with quality but model doesn't need it
-                      (likely redundant with other features)
-  Q3 bottom-left:  both agree → NOISY      (z_abl < 0, z_shap < 0)
-  Q4 bottom-right: Ablation says important, SHAP says noisy
-                   → model depends on it but it doesn't correlate well with quality
-                      (may capture edge cases or acts as a stabilizer)
+"""Find features where importance methods disagree strongly.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -22,7 +11,7 @@ OUT_DIR = Path(__file__).resolve().parent / "ablation_output"
 
 df = pd.read_csv(OUT_DIR / "impact_zscore.csv")
 
-# ── Quadrant assignment ───────────────────────────────────────────────────────
+# Quadrant assignment
 def quadrant(row):
     a, s = row["z_ablation"], row["z_shap"]
     if a >= 0 and s >= 0: return "Q1: Both agree — Important"
@@ -40,7 +29,7 @@ Q_COLORS = {
     "Q4: Ablation↑ SHAP↓ — Hidden importance?": "#e67e22",
 }
 
-# ── Scatter plot ──────────────────────────────────────────────────────────────
+# Scatter plot
 fig, ax = plt.subplots(figsize=(13, 11))
 
 for q, color in Q_COLORS.items():
@@ -117,7 +106,7 @@ plt.savefig(out, dpi=150, bbox_inches="tight")
 plt.close()
 print(f"Saved: {out.name}")
 
-# ── Summary table ─────────────────────────────────────────────────────────────
+# Summary table
 print("\n── Quadrant summary ──────────────────────────────────────")
 for q in Q_COLORS:
     sub = df[df["quadrant"] == q]

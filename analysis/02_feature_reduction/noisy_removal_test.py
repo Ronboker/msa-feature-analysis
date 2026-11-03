@@ -1,11 +1,4 @@
-"""
-Retrain-from-scratch experiment: does removing 26 consensus_noisy features improve performance?
-
-Model A: all 153 features  (baseline retrained)
-Model B: 127 features      (minus the 26 consensus_noisy features)
-
-Same architecture, same train/test split, same hyperparameters for fair comparison.
-Outputs saved to: results_analyzer/ablation_output/noisy_removal/
+"""Test removing features flagged as noisy by importance methods.
 """
 from __future__ import annotations
 import sys
@@ -92,14 +85,14 @@ def train_and_eval(X_tr, X_te, y_tr, y_te, label):
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── Load noisy feature list ───────────────────────────────────────────────
+    # Load noisy feature list
     rec = pd.read_csv(REC_CSV)
     noisy_features = rec[rec["group"] == "consensus_noisy"]["feature_name"].tolist()
     print(f"Consensus noisy features to remove ({len(noisy_features)}):")
     for f in noisy_features:
         print(f"  {f}")
 
-    # ── Load & scale features ─────────────────────────────────────────────────
+    # Load & scale features
     print("\nLoading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -118,7 +111,7 @@ def main():
     print(f"  Model A: {len(feat_names)} features")
     print(f"  Model B: {len(keep_B_names)} features (removed {len(noisy_features)} noisy)")
 
-    # ── Same train/test split for both ───────────────────────────────────────
+    # Same train/test split for both
     idx = np.arange(len(y))
     tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 
@@ -128,13 +121,13 @@ def main():
     y_tr, y_te = y[tr_idx], y[te_idx]
     print(f"  Train: {len(tr_idx)} | Test: {len(te_idx)}")
 
-    # ── Train both models ─────────────────────────────────────────────────────
+    # Train both models
     model_A, hist_A, y_pred_A, r_A, sr_A, mae_A = train_and_eval(
         X_A_tr, X_A_te, y_tr, y_te, "Model A (153 features)")
     model_B, hist_B, y_pred_B, r_B, sr_B, mae_B = train_and_eval(
         X_B_tr, X_B_te, y_tr, y_te, "Model B (127 features)")
 
-    # ── Summary ──────────────────────────────────────────────────────────────
+    # Summary
     delta_r   = r_B - r_A
     delta_mae = mae_B - mae_A
     verdict   = ("IMPROVED" if delta_r > 0.005 else
@@ -154,7 +147,7 @@ def main():
     else:
         print("→ No meaningful difference. The 26 features are effectively neutral when retrained.")
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     fig, axes = plt.subplots(2, 2, figsize=(14, 11))
 
     # training curves

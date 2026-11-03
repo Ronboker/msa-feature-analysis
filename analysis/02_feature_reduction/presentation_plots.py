@@ -1,10 +1,4 @@
-"""
-Presentation-quality summary plots for the MSA feature reduction study.
-
-Three figures:
-  1. presentation_performance.png  — Feature count vs Pearson r (bar + line)
-  2. presentation_power.png        — Feature importance power distribution (pie + bar)
-  3. presentation_agreement.png    — DL vs RF rank agreement heatmap
+"""Figures for presenting feature-importance and reduction results.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -35,9 +29,7 @@ plt.rcParams.update({
 })
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 1 — Feature reduction vs performance
-# ─────────────────────────────────────────────────────────────────────────────
 
 def fig_performance() -> None:
     models  = ["Baseline\n(156 features)", "Pipeline 1\nUnified score\n(42 features)",
@@ -49,7 +41,7 @@ def fig_performance() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(14, 6),
                              gridspec_kw={"width_ratios": [1.6, 1]})
 
-    # ── Left: dual-axis — bar (r) + line (feature count) ─────────────────────
+    # Left: dual-axis — bar (r) + line (feature count)
     ax   = axes[0]
     ax2  = ax.twinx()
     x    = np.arange(len(models))
@@ -90,7 +82,7 @@ def fig_performance() -> None:
     ax2.text(0.52, 105, "−73%\nfeatures", color="#e74c3c",
              fontsize=12, fontweight="bold", ha="center")
 
-    # ── Right: Δr cost bar ────────────────────────────────────────────────────
+    # Right: Δr cost bar
     ax3   = axes[1]
     delta = [r - r_vals[0] for r in r_vals]
     bcolors = ["#bdc3c7", "#27ae60", "#2980b9"]
@@ -118,9 +110,7 @@ def fig_performance() -> None:
     print("Saved: presentation_performance.png")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 2 — Feature importance power distribution
-# ─────────────────────────────────────────────────────────────────────────────
 
 def fig_power() -> None:
     abl = pd.read_csv(ABL_RF_CSV).sort_values("delta")
@@ -138,7 +128,7 @@ def fig_power() -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(16, 7))
 
-    # ── Left: Pie chart ───────────────────────────────────────────────────────
+    # Left: Pie chart
     ax = axes[0]
     labels_pie = [top2.iloc[0]["feature"],
                   top2.iloc[1]["feature"],
@@ -169,7 +159,7 @@ def fig_power() -> None:
     ax.set_title("Signal power distribution\nacross 42 retained features",
                  fontsize=FONT_TITLE, pad=14)
 
-    # ── Right: Horizontal bar — all 42, top 2 highlighted ────────────────────
+    # Right: Horizontal bar — all 42, top 2 highlighted
     ax2   = axes[1]
     data  = abl.sort_values("delta")
     y     = np.arange(len(data))
@@ -206,9 +196,7 @@ def fig_power() -> None:
     print("Saved: presentation_power.png")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 3 — DL vs RF rank agreement
-# ─────────────────────────────────────────────────────────────────────────────
 
 def fig_agreement() -> None:
     abl_rf = pd.read_csv(ABL_RF_CSV).rename(
@@ -224,7 +212,7 @@ def fig_agreement() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(15, 6),
                              gridspec_kw={"width_ratios": [1, 1.4]})
 
-    # ── Left: 2×2 heatmap of method × model agreement ────────────────────────
+    # Left: 2×2 heatmap of method × model agreement
     ax  = axes[0]
     mat = np.array([[1.00, round(r_val, 3)],
                     [round(r_val, 3), 1.00]])
@@ -260,7 +248,7 @@ def fig_agreement() -> None:
             style="italic", color="#555555",
             bbox=dict(boxstyle="round,pad=0.5", fc="#f8f8f8", lw=0.8))
 
-    # ── Right: scatter with identity line ─────────────────────────────────────
+    # Right: scatter with identity line
     ax2 = axes[1]
     ax2.scatter(merged["delta_imputation"], merged["delta_rf"],
                 alpha=0.65, s=60, color="#8e44ad", edgecolors="white",
@@ -309,9 +297,7 @@ def fig_agreement() -> None:
     print("Saved: presentation_agreement.png")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # MAIN
-# ─────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     print("Generating presentation figures...")

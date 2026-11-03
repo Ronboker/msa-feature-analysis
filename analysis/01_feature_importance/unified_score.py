@@ -1,26 +1,8 @@
-"""
-Unified feature importance score combining Ablation, SHAP, and Bootstrap.
+"""Combine ablation, SHAP and bootstrap into one importance ranking.
 
-For each feature we have 3 independent signals:
-  - Ablation Z-score  (causal: removal hurts model directly)
-  - SHAP Z-score      (correlative: game-theory attribution)
-  - Bootstrap Z-score (ensemble: average contribution across random subsets)
-
-Unified score = rank-based consensus (average of percentile ranks).
-Why ranks? The three methods are on incommensurable scales and barely
-correlate (r=0.39, -0.14, 0.005), so averaging raw Z-scores would be
-dominated by whichever method has larger variance. Rank percentiles
-put all three on [0,1] and let each vote equally.
-
-Agreement flag:
-  "consensus"    — all 3 rank above 50th pct OR all below
-  "split"        — 2 agree, 1 disagrees
-  "contradiction" — one says top-third, another says bottom-third
-
-Outputs:
-  unified_scores.csv      — full table
-  unified_ranking.png     — bar chart sorted by unified score
-  method_agreement.png    — per-feature agreement heatmap (top 50 + bottom 50)
+Uses percentile ranks (not raw Z-scores) because the three methods are on
+different scales and barely correlate. Also flags consensus / split /
+contradiction. Writes unified_scores.csv and ranking plots.
 """
 from __future__ import annotations
 import sys
@@ -34,7 +16,7 @@ import seaborn as sns
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR      = PROJECT_ROOT / "results_analyzer" / "ablation_output"
 
-# ── Load the three method results ─────────────────────────────────────────────
+# Load the three method results
 abl  = pd.read_csv(OUT_DIR / "ablation_summary.csv")
 shap = pd.read_csv(OUT_DIR / "comparison_table.csv")       # has shap_rank, mean_shap etc
 boot = pd.read_csv(OUT_DIR / "bootstrap_results.csv")
@@ -52,7 +34,7 @@ shap_raw = shap_raw.rename(columns={"mean_shap": "shap_signal", "mean_abs_shap":
 boot = boot.rename(columns={"mean_importance": "boot_signal",
                              "std_importance":  "boot_std"})
 
-# ── Merge ────────────────────────────────────────────────────────────────────
+# Merge
 df = (abl[["feature_name","abl_signal","delta","pearson_r"]]
       .merge(shap_raw[["feature_name","shap_signal","shap_abs","shap_rank"]], on="feature_name")
       .merge(boot[["feature_name","boot_signal","boot_std","ci95_lo","ci95_hi","unstable"]], on="feature_name"))
@@ -60,7 +42,7 @@ df = (abl[["feature_name","abl_signal","delta","pearson_r"]]
 n = len(df)
 print(f"Loaded {n} features")
 
-# ── Z-score each signal ───────────────────────────────────────────────────────
+# Z-score each signal
 def zscore(s):
     return (s - s.mean()) / (s.std() + 1e-9)
 
@@ -68,7 +50,7 @@ df["z_abl"]  = zscore(df["abl_signal"])
 df["z_shap"] = zscore(df["shap_signal"])
 df["z_boot"] = zscore(df["boot_signal"])
 
-# ── Percentile rank each signal [0=worst, 1=best] ────────────────────────────
+# Percentile rank each signal [0=worst, 1=best]
 def pct_rank(s):
     return s.rank(pct=True)          # 1.0 = most important
 
@@ -76,10 +58,10 @@ df["pct_abl"]  = pct_rank(df["abl_signal"])
 df["pct_shap"] = pct_rank(df["shap_signal"])
 df["pct_boot"] = pct_rank(df["boot_signal"])
 
-# ── Unified score = average percentile rank ───────────────────────────────────
+# Unified score = average percentile rank
 df["unified_score"] = (df["pct_abl"] + df["pct_shap"] + df["pct_boot"]) / 3
 
-# ── Agreement flag ────────────────────────────────────────────────────────────
+# Agreement flag
 def agreement(row):
     signs = [
         1 if row["pct_abl"]  > 0.5 else -1,
@@ -96,7 +78,7 @@ def agreement(row):
 
 df["agreement"] = df.apply(agreement, axis=1)
 
-# ── Save full table ───────────────────────────────────────────────────────────
+# Save full table
 cols_out = [
     "feature_name",
     "abl_signal","z_abl","pct_abl",
@@ -110,7 +92,7 @@ df_out["rank"] = range(1, len(df_out)+1)
 df_out.to_csv(OUT_DIR / "unified_scores.csv", index=False)
 print("Saved: unified_scores.csv")
 
-# ── Print top/bottom 15 ───────────────────────────────────────────────────────
+# Print top/bottom 15
 print("\n── Top 15 features (unified score) ──────────────────────────────────────")
 print(f"{'Rank':<5} {'Feature':<50} {'Abl%':>6} {'SHAP%':>6} {'Boot%':>6} {'Unified':>8} {'Agreement'}")
 print("─" * 100)
@@ -129,7 +111,7 @@ print(f"\n── Agreement summary ───────────────
 for k, v in df["agreement"].value_counts().items():
     print(f"  {k:<30}: {v:>3} features")
 
-# ── Plot 1: Unified ranking bar chart (all 153) ───────────────────────────────
+# Plot 1: Unified ranking bar chart (all 153)
 df_plot = df_out.sort_values("unified_score", ascending=True).reset_index(drop=True)
 y = np.arange(len(df_plot))
 
@@ -161,7 +143,7 @@ plt.savefig(OUT_DIR / "unified_ranking.png", dpi=150, bbox_inches="tight")
 plt.close()
 print("Saved: unified_ranking.png")
 
-# ── Plot 2: Top 30 with per-method breakdown ──────────────────────────────────
+# Plot 2: Top 30 with per-method breakdown
 top15  = df_out.head(15).copy()
 bot15  = df_out.tail(15).copy()
 df30   = pd.concat([bot15.iloc[::-1], top15]).reset_index(drop=True)
@@ -202,7 +184,7 @@ plt.savefig(OUT_DIR / "unified_top30.png", dpi=150, bbox_inches="tight")
 plt.close()
 print("Saved: unified_top30.png")
 
-# ── Plot 3: Agreement heatmap (top 30 + bottom 20 by unified score) ───────────
+# Plot 3: Agreement heatmap (top 30 + bottom 20 by unified score)
 heat_feats = pd.concat([df_out.head(25), df_out.tail(20)]).reset_index(drop=True)
 heat_mat   = heat_feats[["pct_abl","pct_shap","pct_boot"]].values
 

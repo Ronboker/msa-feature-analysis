@@ -1,21 +1,7 @@
-"""
-Feature Bootstrap Importance Analysis.
+"""Bootstrap feature importance by resampling random feature subsets.
 
-Analogy to MSA bootstrap: instead of resampling alignment columns,
-we resample feature subsets. For each of N_ITER iterations:
-  - randomly select SUBSET_PCT of features
-  - zero out the rest in the scaled input
-  - run inference, measure Pearson r
-
-Per feature we track:
-  mean_r_in  = average r when this feature IS in the subset
-  mean_r_out = average r when this feature is NOT in the subset
-  importance = mean_r_in - mean_r_out
-  std        = sqrt(var_in/n_in + var_out/n_out)  (SE of difference)
-
-High importance + low std  → reliable, independently important
-High importance + high std → important but context-dependent (interactions)
-Low importance  + low std  → genuinely not needed
+For each feature, importance = mean r when it is in the subset minus mean r
+when it is out. Writes bootstrap_results.csv.
 """
 from __future__ import annotations
 import sys
@@ -49,7 +35,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
 
-    # ── Load & preprocess ────────────────────────────────────────────────────
+    # Load & preprocess
     print("Loading features...")
     df = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(
@@ -78,7 +64,7 @@ def main():
     baseline_r, _ = pearsonr(y_true, y_base)
     print(f"Baseline Pearson r = {baseline_r:.4f}")
 
-    # ── Bootstrap iterations ─────────────────────────────────────────────────
+    # Bootstrap iterations
     r_when_in  = [[] for _ in range(n_features)]
     r_when_out = [[] for _ in range(n_features)]
 
@@ -103,7 +89,7 @@ def main():
             else:
                 r_when_out[j].append(r)
 
-    # ── Compute statistics ───────────────────────────────────────────────────
+    # Compute statistics
     rows = []
     for j, feat in enumerate(feature_names):
         inn  = np.array(r_when_in[j])
@@ -127,7 +113,7 @@ def main():
     res.to_csv(OUT_DIR / "bootstrap_importance.csv", index=False)
     print(f"\nSaved: bootstrap_importance.csv")
 
-    # ── Load Z-score data for cross-method comparison ────────────────────────
+    # Load Z-score data for cross-method comparison
     try:
         zdf = pd.read_csv(OUT_DIR / "impact_zscore.csv")
         res = res.merge(zdf[["feature_name", "z_ablation", "z_shap", "z_combined",
@@ -135,7 +121,7 @@ def main():
     except Exception:
         res["quadrant"] = "unknown"
 
-    # ── Plot 1: all features sorted by bootstrap importance ──────────────────
+    # Plot 1: all features sorted by bootstrap importance
     n = len(res)
     y = np.arange(n)
     fig, ax = plt.subplots(figsize=(13, n * 0.28 + 3))
@@ -163,7 +149,7 @@ def main():
     plt.close()
     print("Saved: bootstrap_all.png")
 
-    # ── Plot 2: top 30 + quadrant coloring ───────────────────────────────────
+    # Plot 2: top 30 + quadrant coloring
     top15   = res.tail(15).copy()
     noisy15 = res.head(15).copy()
     df30 = pd.concat([noisy15, top15]).reset_index(drop=True)
@@ -206,7 +192,7 @@ def main():
     plt.close()
     print("Saved: bootstrap_top30.png")
 
-    # ── Plot 3: Reliability — importance vs SE (SNR scatter) ─────────────────
+    # Plot 3: Reliability — importance vs SE (SNR scatter)
     fig3, ax3 = plt.subplots(figsize=(11, 9))
     for q, color in Q_COLORS.items():
         if q == "unknown": continue
@@ -239,7 +225,7 @@ def main():
     plt.close()
     print("Saved: bootstrap_reliability.png")
 
-    # ── Summary ──────────────────────────────────────────────────────────────
+    # Summary
     print(f"\nBaseline r = {baseline_r:.4f}")
     print(f"\nTop 10 most important (bootstrap):")
     print(res.tail(10)[["feature_name","importance","se","reliable","quadrant"]].iloc[::-1].to_string(index=False))

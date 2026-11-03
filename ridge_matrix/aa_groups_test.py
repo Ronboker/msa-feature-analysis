@@ -90,7 +90,7 @@ def cv_eval(idx, alphas):
     return a, r2, within_family_spearman(pred), XtX, Xty
 
 
-# ---------------- amino-acid group test (new part) ----------------
+# amino-acid group test (new part)
 # Question: if the 210 aa-pair frequencies are summed into pairs of amino-acid GROUPS
 # (by charge, chemistry, ...), how much ranking power is kept?
 # Each grouping -> features = group-pair frequencies + gap-vs-group frequencies + "-_-" + sp_go/sp_ge.

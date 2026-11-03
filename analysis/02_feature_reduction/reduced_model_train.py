@@ -1,11 +1,4 @@
-"""
-Standalone experiment: train a fresh model on 31 cluster representatives only.
-
-Same architecture as the pretrained model (153→64→128→64→512→1).
-Input size changed to 31. Trained from scratch on features_23410.csv.
-80/20 train/test split. Nothing existing is overwritten.
-
-Outputs saved to: results_analyzer/ablation_output/reduced_experiment/
+"""Train a model on a reduced feature set.
 """
 from __future__ import annotations
 import sys
@@ -71,7 +64,7 @@ def main():
     tf.random.set_seed(SEED)
     np.random.seed(SEED)
 
-    # ── Load & scale all 153 features ────────────────────────────────────────
+    # Load & scale all 153 features
     print("Loading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -84,7 +77,7 @@ def main():
     y        = df[TRUE_SCORE].values.astype("float32")
     print(f"  {len(feat_names)} features | {len(y)} samples")
 
-    # ── Select 31 representatives ────────────────────────────────────────────
+    # Select 31 representatives
     clusters  = pd.read_csv(CLUSTER_CSV)
     reps      = (clusters.sort_values("z_combined", ascending=False)
                          .groupby("cluster").first()
@@ -95,7 +88,7 @@ def main():
     X_31      = X_full[:, rep_idx]
     print(f"  Using {len(rep_names)} cluster representatives")
 
-    # ── Train/test split (same for both models) ───────────────────────────────
+    # Train/test split (same for both models)
     idx = np.arange(len(y))
     tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 
@@ -104,7 +97,7 @@ def main():
     y_tr,      y_te       = y[tr_idx],      y[te_idx]
     print(f"  Train: {len(tr_idx)} | Test: {len(te_idx)}")
 
-    # ── Baseline: pretrained 153-feature model on test set ────────────────────
+    # Baseline: pretrained 153-feature model on test set
     print("\nEvaluating pretrained model (153 features)...")
     pretrained = _load_model(str(MODEL_PATH))
     y_base = pretrained.predict(X_full_te, verbose=0).flatten()
@@ -112,7 +105,7 @@ def main():
     sr_base, _ = spearmanr(y_te, y_base)
     print(f"  Pretrained — Pearson r = {r_base:.4f}  Spearman = {sr_base:.4f}")
 
-    # ── Train new model on 31 features ───────────────────────────────────────
+    # Train new model on 31 features
     print(f"\nTraining new model ({len(rep_names)} features, {EPOCHS} epochs)...")
     model_31 = build_model(len(rep_names))
     model_31.summary(print_fn=lambda x: None)  # suppress
@@ -130,7 +123,7 @@ def main():
         callbacks=cb, verbose=1,
     )
 
-    # ── Evaluate new model ────────────────────────────────────────────────────
+    # Evaluate new model
     y_new = model_31.predict(X_31_te, verbose=0).flatten()
     r_new, _ = pearsonr(y_te, y_new)
     sr_new, _ = spearmanr(y_te, y_new)
@@ -144,11 +137,11 @@ def main():
     print(f"Drop in r:                              Δr = {r_base - r_new:+.4f}")
     print(f"{'='*55}")
 
-    # ── Save model ────────────────────────────────────────────────────────────
+    # Save model
     model_31.save(OUT_DIR / "model_31features.keras")
     pd.DataFrame({"feature_name": rep_names}).to_csv(OUT_DIR / "selected_31_features.csv", index=False)
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     fig, axes = plt.subplots(1, 3, figsize=(17, 5))
 
     # training curves

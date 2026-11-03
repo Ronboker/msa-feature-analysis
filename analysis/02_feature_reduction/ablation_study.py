@@ -1,15 +1,4 @@
-"""
-Ablation study: train the model from scratch 153+1 times.
-- Baseline: all 153 features
-- Per feature: remove it, train fresh model, record performance drop
-
-Usage:
-    conda run -n dl_model_env python results_analyzer/ablation_study.py
-
-Outputs (in results_analyzer/ablation_output/):
-    ablation_results.csv         - metrics for baseline + each feature removed
-    ablation_importance_bar.png  - bar chart sorted by importance
-    ablation_top10.png           - zoomed-in top/bottom 10
+"""Retraining ablation study for feature-reduction experiments.
 """
 from __future__ import annotations
 import sys
@@ -23,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ── project root on path ─────────────────────────────────────────────────────
+# project root on path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -39,7 +28,7 @@ from dl_model.evaluation.metrics import per_msa_correlations, top50_percentage
 
 logging.basicConfig(level=logging.WARNING)
 
-# ── paths ─────────────────────────────────────────────────────────────────────
+# paths
 DATA_FILE = str(PROJECT_ROOT / "SoP_Results/SoP_Results/balibase_features_w_aligner_090426.csv")
 OUT_DIR = Path(__file__).parent / "ablation_output"
 OUT_DIR.mkdir(exist_ok=True)
@@ -47,7 +36,7 @@ OUT_DIR.mkdir(exist_ok=True)
 TRUE_SCORE = "dseq_from_true"
 RANDOM_STATE = 12345
 
-# ── model config — identical to the original trained model ────────────────────
+# model config — identical to the original trained model
 TRAIN_CFG = TrainConfig(
     epochs=50,
     batch_size=32,
@@ -167,7 +156,7 @@ def plot_top_bottom(ablation_df: pd.DataFrame, out_path: Path, n: int = 15) -> N
 def main() -> None:
     print(f"Loading data from: {DATA_FILE}")
 
-    # ── Step 1: replicate the EXACT preprocessing from RegressionExperiment ──
+    # Step 1: replicate the EXACT preprocessing from RegressionExperiment
     # This includes: aligner assignment, dedup, taxa balancing (with random_state)
     data_cfg = DataConfig(
         features_file=DATA_FILE,
@@ -184,7 +173,7 @@ def main() -> None:
     df = read_features(DATA_FILE)
     df = DatasetPreprocessor(data_cfg).preprocess(df)
 
-    # ── Step 2: same train/test split as experiment.py ────────────────────────
+    # Step 2: same train/test split as experiment.py
     # Split by FAMILY (code1), same test_size and random_state as original model
     codes = df[GROUP_COL].unique()
     train_codes, test_codes = train_test_split(
@@ -205,7 +194,7 @@ def main() -> None:
     print(f"Split: {len(train_codes)} train families / {len(test_codes)} test families")
     print(f"       {len(train_df)} train MSAs / {len(test_df)} test MSAs")
 
-    # ── Step 3: feature selection (mode=1, same as original) ──────────────────
+    # Step 3: feature selection (mode=1, same as original)
     selector = FeatureSelector(FEAT_CFG, target_col=TRUE_SCORE)
     X_train_df, y_train = selector.select(train_df)
     X_test_df,  y_test  = selector.select(test_df)
@@ -217,11 +206,11 @@ def main() -> None:
     aligners_train  = train_df[ALIGNER_COL]
     file_codes_test = test_df[CODE_COL]
 
-    # ── Step 4: rank-scale features (fit on train only, same as original) ─────
+    # Step 4: rank-scale features (fit on train only, same as original)
     feat_scaler = FeatureScaler(FEAT_CFG)
     X_train_arr, X_test_arr = feat_scaler.fit_transform_X(train_df, test_df, X_train_df, X_test_df)
 
-    # ── Step 5: rank-scale labels ─────────────────────────────────────────────
+    # Step 5: rank-scale labels
     y_train_s, y_test_s = feat_scaler.transform_y(y_train, y_test, groups_train, groups_test)
 
     # Cast to float64 — same as experiment.py line 66-67
@@ -232,7 +221,7 @@ def main() -> None:
 
     records: list[dict] = []
 
-    # ── baseline ─────────────────────────────────────────────────────────────
+    # baseline
     print("=== BASELINE (all features) ===")
     m = train_and_eval(X_train_arr, y_train_s, X_test_arr, y_test_s,
                        train_df, groups_train, aligners_train, groups_test, file_codes_test)
@@ -241,7 +230,7 @@ def main() -> None:
     baseline_corr = m["avg_per_msa_corr"]
     records.append({"feature_removed": "BASELINE", **m})
 
-    # ── ablation loop ─────────────────────────────────────────────────────────
+    # ablation loop
     for i, feat in enumerate(feature_cols):
         feat_idx = feature_cols.index(feat)
         X_tr = np.delete(X_train_arr, feat_idx, axis=1)
@@ -253,13 +242,13 @@ def main() -> None:
         print(f"[{i+1:>3}/{len(feature_cols)}] -{feat:<55} loss={m['test_loss']:.5f}  Δloss={loss_increase:+.5f}")
         records.append({"feature_removed": feat, **m})
 
-    # ── save CSV ──────────────────────────────────────────────────────────────
+    # save CSV
     df_results = pd.DataFrame(records)
     csv_path = OUT_DIR / "ablation_results.csv"
     df_results.to_csv(csv_path, index=False)
     print(f"\nSaved: {csv_path}")
 
-    # ── compute importance and plot ───────────────────────────────────────────
+    # compute importance and plot
     ablation_df = df_results[df_results["feature_removed"] != "BASELINE"].copy()
     # importance = how much the loss INCREASES when the feature is removed
     # positive → feature was useful; negative → removing it helped (feature was noise)
@@ -268,7 +257,7 @@ def main() -> None:
     plot_bar(ablation_df, baseline_loss, OUT_DIR / "ablation_importance_bar.png")
     plot_top_bottom(ablation_df, OUT_DIR / "ablation_top_bottom_15.png", n=15)
 
-    # ── summary ───────────────────────────────────────────────────────────────
+    # summary
     top10 = ablation_df.nlargest(10, "importance")[["feature_removed", "importance", "test_loss", "avg_per_msa_corr"]]
     bot10 = ablation_df.nsmallest(10, "importance")[["feature_removed", "importance", "test_loss", "avg_per_msa_corr"]]
 

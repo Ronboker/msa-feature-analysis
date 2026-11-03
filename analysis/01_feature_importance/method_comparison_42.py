@@ -1,14 +1,7 @@
-"""
-4-method feature importance comparison for the 40 clean cluster representatives.
-Methods:
-  1. Zero ablation     — zero out the feature column, measure Pearson r drop
-  2. Mean imputation   — replace with column mean, measure Pearson r drop
-  3. Bootstrap         — random 50% subset sampling, mean(r|in) - mean(r|out)
-  4. SHAP              — Shapley game-theory attribution (mean_shap)
+"""Compare four importance methods on the 40 cluster-representative features.
 
-All methods Z-score normalised to [same scale] before comparison.
-Note: features are the 40 cluster representatives from 153 true MSA features
-      (ssp_from_true / rf_from_true / dpos_from_true excluded as data leakage).
+Methods: zero ablation, mean imputation, bootstrap, SHAP. Scores are
+Z-scored before comparison. Excludes label-like columns (data leakage).
 """
 from __future__ import annotations
 from pathlib import Path
@@ -38,13 +31,13 @@ METHOD_COLOR = {
     "SHAP":            "#e67e22",
 }
 
-# ── Load 40 representatives ───────────────────────────────────────────────────
+# Load 40 representatives
 reps = pd.read_csv(ABL_DIR / "reduced_pipeline_imputation" / "imputation_cluster_reps.csv")
 selected = reps["representative"].tolist()
 grp_map  = dict(zip(reps["representative"], reps["agreement"]))
 n_map    = dict(zip(reps["representative"], reps["n_members"]))
 
-# ── Load all 4 method scores ──────────────────────────────────────────────────
+# Load all 4 method scores
 zero = pd.read_csv(ABL_DIR / "ablation_summary.csv")[["feature_name", "delta"]]
 zero = zero.rename(columns={"delta": "delta_zero"})
 
@@ -58,7 +51,7 @@ shap = shap[["feature_name","mean_shap","mean_abs_shap","rank"]].rename(columns=
 
 uni = pd.read_csv(ABL_DIR / "unified_scores.csv")[["feature_name","agreement","unified_score"]]
 
-# ── Build merged table for the 40 reps ───────────────────────────────────────
+# Build merged table for the 40 reps
 df = (pd.DataFrame({"feature_name": selected})
       .merge(zero,  on="feature_name", how="left")
       .merge(imp,   on="feature_name", how="left")
@@ -68,7 +61,7 @@ df = (pd.DataFrame({"feature_name": selected})
 
 df["n_members"] = df["feature_name"].map(n_map)
 
-# ── Z-score normalise each method ─────────────────────────────────────────────
+# Z-score normalise each method
 # Convention: positive Z = feature is important, negative Z = feature is noisy
 def zs(s):
     return (s - s.mean()) / (s.std() + 1e-9)
@@ -82,7 +75,7 @@ df["z_mean4"] = (df["z_zero"] + df["z_imp"] + df["z_boot"] + df["z_shap"]) / 4
 df_sorted = df.sort_values("z_mean4", ascending=False).reset_index(drop=True)
 df_sorted["rank4"] = range(1, len(df_sorted) + 1)
 
-# ── Method agreement table ─────────────────────────────────────────────────────
+# Method agreement table
 pairs = [("z_zero","z_imp","Zero↔Imputation"),
          ("z_zero","z_boot","Zero↔Bootstrap"),
          ("z_zero","z_shap","Zero↔SHAP"),
@@ -111,9 +104,7 @@ for _, row in df_sorted.iterrows():
           f"{row['z_boot']:>7.2f} {row['z_shap']:>7.2f} "
           f"{row['z_mean4']:>7.2f}  {row['agreement']}")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 1 — 4-method grouped bar chart
-# ─────────────────────────────────────────────────────────────────────────────
 n    = len(df_sorted)
 y    = np.arange(n)
 bh   = 0.19
@@ -153,7 +144,7 @@ ax.legend(fontsize=10, loc="lower right")
 ax.grid(axis="x", alpha=0.2)
 for sp in ["top","right"]: ax.spines[sp].set_visible(False)
 
-# ── Right: agreement heatmap 4×4 ─────────────────────────────────────────────
+# Right: agreement heatmap 4×4
 ax2 = axes[1]
 methods = ["Zero\nablation", "Mean\nimputation", "Bootstrap", "SHAP"]
 zcols   = ["z_zero","z_imp","z_boot","z_shap"]
@@ -190,9 +181,7 @@ plt.savefig(OUT_DIR / "method_comparison_4way.png", dpi=160, bbox_inches="tight"
 plt.close()
 print("\nSaved: presentation/method_comparison_4way.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 2 — 6-panel pairwise scatter matrix
-# ─────────────────────────────────────────────────────────────────────────────
 fig2, axes2 = plt.subplots(2, 3, figsize=(18, 11))
 axes2 = axes2.flatten()
 

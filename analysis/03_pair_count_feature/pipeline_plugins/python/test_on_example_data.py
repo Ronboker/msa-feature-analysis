@@ -22,7 +22,7 @@ ALPHABET = sorted(
 )
 ALPHABET_SET = set(ALPHABET)
 
-# --- אותן פונקציות בדיוק כמו ב-my_new_feature.py, בלי שום שינוי ---
+# אותן פונקציות בדיוק כמו ב-my_new_feature.py, בלי שום שינוי
 
 def _alphbetic_pair_key(a, b):
     if a <= b:
@@ -91,7 +91,7 @@ def build_feature_dict(fasta_path):
                 totals[k] += v
     return totals
 
-# --- זה החלק החדש: לולאה על כל הקבצים במשפחה אחת, ואיסוף לטבלה אחת ---
+# זה החלק החדש: לולאה על כל הקבצים במשפחה אחת, ואיסוף לטבלה אחת
 
 def test_on_family(family_folder, code1, output_csv, flush_every=50, time_budget_sec=None):
     """

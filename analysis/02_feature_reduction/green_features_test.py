@@ -1,13 +1,7 @@
-"""
-Green Features Test
-===================
-Compares performance: all features vs green features only.
-Runs TWO models in parallel:
-  - RF  : trained fresh with 5-fold GroupKFold CV
-  - DL  : pre-trained BAliBASE model (green = zero-out non-green features)
+"""Compare all features vs LOFO "green" features (Performance_Drop > 0).
 
-Green = LOFO features where Performance_Drop > 0.
-Safe to run in parallel with balibase_full_analysis.py (~15 min).
+Runs a fresh RF (GroupKFold) and a pre-trained BAliBASE DL model with
+non-green features zeroed.
 """
 from __future__ import annotations
 import sys
@@ -26,7 +20,7 @@ from dl_model.data_processing.io import read_features
 from dl_model.data_processing.preprocess import DatasetPreprocessor
 from dl_model.config.config import DataConfig
 
-# ── CONFIG ────────────────────────────────────────────────────────────────────
+# CONFIG
 LAB_ROOT   = Path(__file__).resolve().parents[2]
 DATA_FILE  = LAB_ROOT / "balibase_features_w_aligner_090426.csv"
 LOFO_CSV   = Path(__file__).parent / "ablation_output" / "lofo" / "lofo_balibase.csv"
@@ -43,7 +37,6 @@ SEED      = 42
 RF_PARAMS = dict(n_estimators=150, max_features=0.5, random_state=SEED, n_jobs=-1)
 
 GREEN_FEATURES = None  # None = auto-load from LOFO CSV (Performance_Drop > 0)
-# ─────────────────────────────────────────────────────────────────────────────
 
 
 def load_raw_data():
@@ -93,7 +86,7 @@ def load_dl_data():
     return X_scaled, y, groups, feat_names
 
 
-# ── RF ────────────────────────────────────────────────────────────────────────
+# RF
 
 def rf_cv_r(X_arr, y, groups, label):
     gkf = GroupKFold(n_splits=N_FOLDS)
@@ -109,7 +102,7 @@ def rf_cv_r(X_arr, y, groups, label):
     return mean_r
 
 
-# ── DL ────────────────────────────────────────────────────────────────────────
+# DL
 
 def dl_r(X_scaled, y, feat_names, green, model, label):
     """Run pre-trained DL model. For green-only: zero out non-green features."""
@@ -123,7 +116,7 @@ def dl_r(X_scaled, y, feat_names, green, model, label):
     return r
 
 
-# ── MAIN ──────────────────────────────────────────────────────────────────────
+# MAIN
 
 def main():
     green = GREEN_FEATURES
@@ -140,7 +133,7 @@ def main():
     for f in green:
         print(f"  • {f}")
 
-    # ── RF test ───────────────────────────────────────────────────────────────
+    # RF test
     print("\n─── RF ───────────────────────────────────────────────────")
     print("Loading raw data …")
     X, y_rf, groups = load_raw_data()
@@ -157,7 +150,7 @@ def main():
     print(f"Config B — RF green only ({len(green_rf)})")
     r_rf_green = rf_cv_r(X[green_rf].values.astype(np.float32), y_rf, groups, "GREEN")
 
-    # ── DL test ───────────────────────────────────────────────────────────────
+    # DL test
     print("─── DL (pre-trained BAliBASE model) ─────────────────────")
     print("Loading scaled data + model …")
     X_scaled, y_dl, _, feat_names = load_dl_data()
@@ -172,7 +165,7 @@ def main():
     print("Config B — DL green only (non-green zeroed out)")
     r_dl_green = dl_r(X_scaled, y_dl, feat_names, green_dl, model, "GREEN")
 
-    # ── Summary ───────────────────────────────────────────────────────────────
+    # Summary
     pct = 100 * (1 - len(green_rf) / X.shape[1])
     print(f"\n{'='*62}")
     print(f"{'Model':<10} {'Config':<25} {'r':>8}  {'Δ':>8}")

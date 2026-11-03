@@ -1,25 +1,4 @@
-"""
-The real goal: for every test family, pick the best MSA. This compares, per
-family, the MSA the model picks (min predicted_score) against the MSA the
-classic SoP picks (max sp_BLOSUM62_GO_-10_GE_-0.5), using the true
-dseq_from_true (lower = better).
-
-The SoP column is read from merged_features.csv (read-only), so it is used
-here only as the baseline - model_a/model_b never saw it as a feature.
-
-Reads every seed of every dataset trained by run_fair.py
-(models/<name>_seed<seed>/prediction_*.csv), checks that all datasets were
-tested on exactly the same families in each seed, and averages over seeds.
-
-Reported per run:
-  win / tie / loss vs SoP  - families where the model's pick is better / equal / worse
-  mean_true_score_*        - average true score of the picked MSA (lower = better)
-  mean_regret_*            - average gap between the picked MSA and the best MSA in the family
-  top50_*                  - % of families where the pick is among the 50 truly best MSAs
-  mean_rank_*              - average true rank of the picked MSA (1 = best)
-
-Usage:
-    python pick_best_vs_sop.py
+"""Compare model pick-best MSA vs max-SoP using saved fair-run predictions.
 """
 import sys
 import json

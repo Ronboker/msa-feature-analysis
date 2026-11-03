@@ -1,25 +1,28 @@
-"""Helper for the report_scripts/*.py files (new file, 31 Oct 2026).
+"""Helper for the report_scripts/*.py files.
 
-Every report_scripts file reproduces ONE result of the report. By default it only re-runs the
-analysis step, which reads the saved training outputs in merge_feature/indel_experiment/results/
-(no training, minutes). With --retrain it first runs the trainings listed in the file
-(Model 2 trainings take hours; run on the Mac, conda env dl_model_env, one at a time).
+By default only re-runs analysis on saved results (minutes).
+With --retrain, also repeats the trainings (hours).
 
-Code used by all trainings: LAB1/sp_alternative = the code of Serok et al. 2026 with our fixes
-(see report_scripts/INDEX.md, "Which code is the correct one").
+Model code: sp_alternative_fixed/ in this repo (Nimrod's code + our fixes).
 """
 import subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent                 # .../msa-feature-analysis/report_scripts
 ROOT = HERE.parent                                      # .../msa-feature-analysis
-IE = ROOT / "merge_feature" / "indel_experiment"         # experiment scripts and saved results
-LAB1 = ROOT.parent                                      # .../LAB1 (csv/, sp_alternative/)
-SPA = LAB1 / "sp_alternative"                            # corrected model code
+IE = ROOT / "merge_feature" / "indel_experiment"
+LAB1 = ROOT.parent                                      # older Mac layout: .../LAB1 (csv/)
 RIDGE = ROOT / "ridge_matrix"
 CONS = ROOT / "merge_feature" / "consistency"
 RETRAIN = "--retrain" in sys.argv
 PY = sys.executable
+
+# Prefer the fixed tree shipped in this repo; fall back to old local layouts.
+SPA = ROOT / "sp_alternative_fixed"
+if not (SPA / "dl_model").is_dir():
+    SPA = ROOT / "sp_alternative"
+if not (SPA / "dl_model").is_dir():
+    SPA = LAB1 / "sp_alternative"
 
 
 def run(args, cwd=IE):

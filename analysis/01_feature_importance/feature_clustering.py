@@ -1,14 +1,4 @@
-"""
-Feature clustering based on correlation matrix.
-
-Distance = 1 - |r|  (so r=1 or r=-1 → distance=0, r=0 → distance=1)
-Hierarchical clustering with average linkage.
-
-Outputs:
-  cluster_dendrogram.png  — dendrogram with cluster coloring
-  cluster_heatmap.png     — reordered correlation heatmap
-  cluster_assignments.csv — feature → cluster mapping
-  cluster_summary.txt     — human-readable cluster descriptions
+"""Correlation clustering of the 153 features (average linkage).
 """
 from __future__ import annotations
 import sys
@@ -40,7 +30,7 @@ DISTANCE_THRESHOLD = 0.30   # |r| > 0.70 → same cluster
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── Load & scale ─────────────────────────────────────────────────────────
+    # Load & scale
     print("Loading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -52,7 +42,7 @@ def main():
     feat_names = list(scaler.feature_names)
     feat_df    = pd.DataFrame(X_scaled, columns=feat_names)
 
-    # ── Correlation → distance matrix ────────────────────────────────────────
+    # Correlation → distance matrix
     print("Computing correlation matrix...")
     corr = feat_df.corr(method="pearson")
     dist = 1 - corr.abs()
@@ -63,14 +53,14 @@ def main():
     np.fill_diagonal(dist_arr, 0.0)
     dist_condensed = squareform(dist_arr, checks=False)
 
-    # ── Hierarchical clustering ───────────────────────────────────────────────
+    # Hierarchical clustering
     print("Clustering...")
     Z = linkage(dist_condensed, method="average")
     labels = fcluster(Z, t=DISTANCE_THRESHOLD, criterion="distance")
     n_clusters = labels.max()
     print(f"Found {n_clusters} clusters at distance threshold {DISTANCE_THRESHOLD} (|r| > {1-DISTANCE_THRESHOLD:.2f})")
 
-    # ── Load Z-score + contradiction data ────────────────────────────────────
+    # Load Z-score + contradiction data
     try:
         zdf  = pd.read_csv(OUT_DIR / "impact_zscore.csv")
         cdf  = pd.read_csv(OUT_DIR / "contradiction_analysis.csv")
@@ -79,13 +69,13 @@ def main():
     except Exception:
         meta = pd.DataFrame({"feature_name": feat_names})
 
-    # ── Cluster assignments ───────────────────────────────────────────────────
+    # Cluster assignments
     assign = pd.DataFrame({"feature_name": feat_names, "cluster": labels})
     assign = assign.merge(meta, on="feature_name", how="left")
     assign = assign.sort_values(["cluster", "z_combined"], ascending=[True, False])
     assign.to_csv(OUT_DIR / "cluster_assignments.csv", index=False)
 
-    # ── Cluster summary ───────────────────────────────────────────────────────
+    # Cluster summary
     lines = []
     lines.append(f"FEATURE CLUSTERS — threshold |r| > {1-DISTANCE_THRESHOLD:.2f}\n")
     lines.append(f"Total clusters: {n_clusters}  |  Total features: {len(feat_names)}\n")
@@ -121,7 +111,7 @@ def main():
     summary_path.write_text("".join(lines))
     print(f"Saved: cluster_summary.txt")
 
-    # ── Plot 1: Dendrogram ────────────────────────────────────────────────────
+    # Plot 1: Dendrogram
     PALETTE = plt.cm.tab20.colors
     cluster_colors = {i: PALETTE[(i-1) % len(PALETTE)] for i in range(1, n_clusters+1)}
     feat_cluster   = dict(zip(feat_names, labels))
@@ -149,7 +139,7 @@ def main():
     plt.close()
     print("Saved: cluster_dendrogram.png")
 
-    # ── Plot 2: Reordered heatmap ─────────────────────────────────────────────
+    # Plot 2: Reordered heatmap
     order = [feat_names[i] for i in ddata["leaves"]]
     corr_ordered = corr.loc[order, order]
 
@@ -187,7 +177,7 @@ def main():
     plt.close()
     print("Saved: cluster_heatmap.png")
 
-    # ── Plot 3: Cluster size + quality bar chart ──────────────────────────────
+    # Plot 3: Cluster size + quality bar chart
     cluster_info = assign.groupby("cluster").agg(
         size=("feature_name", "count"),
         best_z=("z_combined", "max"),
@@ -224,7 +214,7 @@ def main():
     plt.close()
     print("Saved: cluster_overview.png")
 
-    # ── Console summary ───────────────────────────────────────────────────────
+    # Console summary
     print(f"\n{'='*60}")
     print(f"Found {n_clusters} clusters from {len(feat_names)} features")
     print(f"Largest clusters:")

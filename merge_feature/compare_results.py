@@ -1,24 +1,4 @@
-"""
-Visual comparison of up to 3 training results (whichever files exist):
-    baseline_only        - baseline (SoP incl.) only, no pair-count feature
-    merged_features       - baseline (SoP incl.) + pair-count feature together
-    no_sop_plus_ron        - SoP removed, pair-count feature kept (+ rest of baseline)
-
-For each, prefers the 5-seed stability result (<name>_stability.json, from
-run_stability.py) over the single-run result (<name>_metrics.json) when both
-exist - the stability file gives a mean + error bar (std across 5 different
-random_state splits) instead of one single-seed number.
-
-All runs use the SAME 340 families / SAME MODEL2 training config - the only
-thing that differs between the three is which columns are in the input CSV.
-
-Writes:
-    comparison_chart.png   - a 3-panel bar chart (correlation metrics /
-                              top-50% ranking metric / loss metrics), with
-                              error bars wherever stability data is available
-
-Usage:
-    python compare_results.py
+"""Compare metrics JSON files from early pair-count experiments.
 """
 import json
 import sys

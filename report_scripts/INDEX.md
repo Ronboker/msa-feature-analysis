@@ -1,26 +1,15 @@
 # Report scripts: one file per result
 
-Every result in the report ("Report v3", 31 Oct 2026) has one file here, named after the section and the test.
-Each file re-runs the analysis that produces the number from the saved runs (minutes). With `--retrain` it also repeats the
-trainings behind it (hours, Mac only, `conda activate dl_model_env`, one training at a time). The files only call the real
-scripts; nothing here changes the original code or data. Note: the analysis scripts in indel_experiment write their
-summary files again into indel_experiment/results/ (same content); the Ridge/LASSO files write into report_scripts/results/.
+Every result in the report ("Report v3", 31 Oct 2026) has one file here.
+By default it only re-runs the analysis on saved runs (minutes). With `--retrain` it also repeats the trainings (hours).
 
-## Which code is the correct one
-- **Model code: `LAB1/sp_alternative`** = the code of Serok et al. 2026 (github.com/nimrodSerokTAU/sp_alternative) with our fixes:
-  1. `dl_model/modeling/losses.py`: RankNet sign (`_ranknet_pairwise`), and the ListNet/approximate-NDCG direction (they weighted the worst MSAs). Originals: `losses.py.bak_before_ranknet_fix`, `losses.py.bak_before_listnet_ndcg_fix`.
-  2. `dl_model/batching/batch_generator.py`: with `per_aligner=True` the aligner labels were not masked to the train/validation families. Original: `batch_generator.py.bak_before_aligner_fix`.
-  - All our changes against Nimrod's repo: `patches/sp_alternative_local_changes_31oct.patch` (new, 31 Oct). The older `patches/sp_alternative_local_changes.patch` (11 Oct) does NOT have these fixes.
-  - `LAB2/` and `LAB3/` are other copies of the same repo and were not used for the report. `msa-feature-analysis/model/sp_alternative` is Nimrod's unchanged submodule.
-- **Experiment code: `msa-feature-analysis/merge_feature/indel_experiment/`** (trainings: `run_history.py`, `run_fair.py`, `run_rf.py`, `run_optuna.py`; scoring: `paper_metrics.py`; statistics: `compare_10seeds.py`, `family_bootstrap.py`, `equivalence_tests.py`). Saved runs: `indel_experiment/results/`.
-- Other code used: `msa-feature-analysis/merge_feature/consistency/` (consistency features), `msa-feature-analysis/ridge_matrix/` (Ridge/LASSO), `LAB1/sp_alternative/results_analyzer/` (backward elimination), `lab/report/paper_figures/` (figures).
-- Data: `LAB1/csv/` (feature tables; `LAB1/csv/the data/` = the original tables of Serok et al.).
+## Which code to use
 
-## Paths after the 31 Oct folder move
-The scripts were written when the experiments were in `LAB1/merge_feature/` and the data in `lab/csv/` and `lab/the data/`.
-Two links make the old paths work without changing any script:
-- `LAB1/msa-feature-analysis/sp_alternative` -> `LAB1/sp_alternative`
-- `LAB1/the data` -> `LAB1/csv/the data`
+- **Model code:** `sp_alternative_fixed/` in this repo = Nimrod’s MSA-DL code with our few fixes already inside (RankNet sign, ListNet/NDCG direction, aligner mask for within-aligner training). After `./setup.sh`, `./sp_alternative` is a symlink to that folder. You do **not** need to apply a patch to run.
+- **Experiment code:** `merge_feature/indel_experiment/` (and `merge_feature/consistency/`, `ridge_matrix/`).
+- **Data:** full CSVs stay outside git (~6 GB). On Ron’s machine they lived under `LAB1/csv/`; put them in `csv/` at the repo root (or keep the old `LAB1/csv` layout). Samples: `data/samples/`.
+
+`patches/` is only a record of the diff vs Nimrod’s public GitHub — optional.
 
 ## Index
 

@@ -1,5 +1,6 @@
 """31 Oct, test 3 (biology, no model): in the TRUE BAliBASE reference alignments (structure-based), which residues face a gap?
-Reads the reference XML files (read-only): LAB1/sp_alternative/family_seq/{RV100,bb3_release/*}/<code>.xml (<seq-data>),
+Reads the reference XML files (read-only): sp_alternative/family_seq/{RV100,bb3_release/*}/<code>.xml (<seq-data>)
+(after setup.sh, sp_alternative -> sp_alternative_fixed),
 only for the 294 families we use. Terminal gaps (before a sequence starts / after it ends) are ignored: they are missing ends,
 not indels. In every column: g = internal gaps, c_x = residues x  ->  x-gap pairs = c_x * g.
 Enrichment_x = (share of x among residue-gap pairs) / (share of x among all residues). >1 = gaps face x more than expected.

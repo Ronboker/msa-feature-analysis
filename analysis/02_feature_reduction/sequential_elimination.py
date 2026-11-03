@@ -1,23 +1,6 @@
-"""
-Sequential Backward Feature Elimination (SBFE) with Retraining
-==============================================================
-Usage:
-  python sequential_elimination.py --dataset balibase --model model2
-  python sequential_elimination.py --dataset orthomam --model model2
-  python sequential_elimination.py --dataset balibase --model model1
-  python sequential_elimination.py --dataset orthomam --model model1
+"""Sequential backward feature elimination with retraining (shorter/pilot version).
 
-Each round:
-  1. Train model from scratch with current feature set
-  2. Measure per-family metric on held-out test families
-  3. Check stopping criteria:
-       - Hard floor  : metric < FLOOR (0.85)
-       - Tolerance   : metric dropped > TOLERANCE from best
-  4. Permutation importance on test set → find least important feature
-  5. Drop it permanently, go to next round
-
-MODEL1: loss=mse,         scaler=standard  → per-family Pearson r
-MODEL2: loss=custom_mse,  scaler=rank      → per-family Spearman ρ
+Prefer sequential_elimination_full.py for the report runs.
 """
 from __future__ import annotations
 
@@ -50,7 +33,7 @@ warnings.filterwarnings("ignore", message=".*PyDataset.*super.*__init__.*")
 logging.getLogger("tensorflow").setLevel(logging.ERROR)
 logging.getLogger("dl_model").setLevel(logging.ERROR)
 
-# ── PATHS ─────────────────────────────────────────────────────────────────────
+# PATHS
 LAB_ROOT = Path(__file__).resolve().parents[2]
 
 DATA_FILES = {
@@ -62,7 +45,7 @@ TARGET_COL  = "dseq_from_true"
 GROUP_COL   = "code1"
 ALIGNER_COL = "aligner"
 
-# ── STOPPING ──────────────────────────────────────────────────────────────────
+# STOPPING
 FLOOR     = 0.85
 TOLERANCE = 0.01
 SPLIT_SEED = 1234  # overridden by --seed CLI argument
@@ -115,7 +98,7 @@ SILENT_OUT = OutputConfig(
 )
 
 
-# ── DATA ──────────────────────────────────────────────────────────────────────
+# DATA
 
 def load_split_data(dataset: str, seed: int = SPLIT_SEED, test_size: float = 0.20):
     data_file = DATA_FILES[dataset]
@@ -150,7 +133,7 @@ def load_split_data(dataset: str, seed: int = SPLIT_SEED, test_size: float = 0.2
     return df_train, df_test, feat_names
 
 
-# ── METRIC ────────────────────────────────────────────────────────────────────
+# METRIC
 
 def per_family_metric(y_true: np.ndarray, y_hat: np.ndarray,
                       families: np.ndarray, kind: str) -> float:
@@ -166,7 +149,7 @@ def per_family_metric(y_true: np.ndarray, y_hat: np.ndarray,
     return float(np.mean(vals)) if vals else float("nan")
 
 
-# ── SCALE + TRAIN ─────────────────────────────────────────────────────────────
+# SCALE + TRAIN
 
 def scale_and_train(df_train, df_test, active_names, feat_cfg, train_cfg):
     X_train_df = df_train[active_names].fillna(0)
@@ -193,7 +176,7 @@ def scale_and_train(df_train, df_test, active_names, feat_cfg, train_cfg):
     return results["model"], X_test_s, y_test.values, groups_test.values
 
 
-# ── PERMUTATION IMPORTANCE ────────────────────────────────────────────────────
+# PERMUTATION IMPORTANCE
 
 def permutation_importance(model, X_test_s, y_test, families,
                            active_names, metric_kind, rng):
@@ -211,7 +194,7 @@ def permutation_importance(model, X_test_s, y_test, families,
     return importances
 
 
-# ── SBFE LOOP ─────────────────────────────────────────────────────────────────
+# SBFE LOOP
 
 def run_sbfe(dataset: str, model_key: str, split_seed: int = SPLIT_SEED, full_run: bool = False):
     feat_cfg    = FEAT_CFGS[model_key]
@@ -355,7 +338,7 @@ def _plot(hist_df, best_round, best_metric, label, metric_kind, out_dir):
     print(f"  Plot saved: {out}")
 
 
-# ── MAIN ──────────────────────────────────────────────────────────────────────
+# MAIN
 
 def main():
     parser = argparse.ArgumentParser(description="SBFE with retraining")

@@ -1,13 +1,6 @@
-"""
-Feature Correlation Heatmap — Full Matrix (all features)
-=========================================================
-Generates a full N×N Pearson correlation heatmap with feature names
-and numeric values in each cell.
+"""Full N×N Pearson correlation heatmap for all features.
 
-Usage:
-  python feature_correlation_full.py --dataset balibase
-  python feature_correlation_full.py --dataset orthomam
-  python feature_correlation_full.py --dataset both
+Usage: python feature_correlation_full.py --dataset balibase|orthomam|both
 """
 from __future__ import annotations
 

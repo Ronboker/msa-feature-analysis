@@ -1,15 +1,7 @@
-"""
-Ablation study using the pre-trained model — no retraining.
-For each feature: zeros its row in the first Dense layer weights,
-runs inference on the extracted features (23410+348262), measures Pearson r drop.
+"""Ablate each feature in a pre-trained model by zeroing its first-layer weights.
 
-Outputs:
-  feature_list.csv          — numbered list of all 153 features
-  baseline_predictions.csv  — predicted score per MSA (no ablation)
-  ablated_predictions.csv   — predicted score per MSA for each ablated feature (wide format)
-  ablation_summary.csv      — per-feature Pearson r + delta, sorted by impact
-  ablation_weight_zeroing.png — bar chart of top 30 most impactful features
-  ablation_detailed.png     — scatter: baseline vs ablated predictions for top 6 features
+No retraining. Measures Pearson r drop on held-out MSAs. Writes
+ablation_summary.csv and prediction tables under ablation_output/.
 """
 from __future__ import annotations
 import sys
@@ -39,7 +31,7 @@ TRUE_SCORE   = "dseq_from_true"
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── Load & preprocess ────────────────────────────────────────────────────
+    # Load & preprocess
     print("Loading features...")
     df = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(
@@ -63,7 +55,7 @@ def main():
     n_rows = X_scaled.shape[0]
     print(f"Features: {n_features}, Rows: {n_rows}")
 
-    # ── Save numbered feature list ───────────────────────────────────────────
+    # Save numbered feature list
     feat_list_df = pd.DataFrame({
         "feature_idx": range(1, n_features + 1),
         "feature_name": feature_names,
@@ -71,7 +63,7 @@ def main():
     feat_list_df.to_csv(OUT_DIR / "feature_list.csv", index=False)
     print(f"Saved: feature_list.csv ({n_features} features)")
 
-    # ── Load model ───────────────────────────────────────────────────────────
+    # Load model
     print("Loading model...")
     model = _load_model(str(MODEL_PATH))
 
@@ -84,7 +76,7 @@ def main():
 
     W_orig, b_orig = first_dense.get_weights()
 
-    # ── Baseline predictions ─────────────────────────────────────────────────
+    # Baseline predictions
     y_pred_base = model.predict(X_scaled, verbose=0).reshape(-1)
     base_r = float(pearsonr(y.values, y_pred_base)[0])
     print(f"Baseline Pearson r: {base_r:.4f}")
@@ -102,7 +94,7 @@ def main():
     baseline_df.to_csv(OUT_DIR / "baseline_predictions.csv", index=False)
     print("Saved: baseline_predictions.csv")
 
-    # ── Ablation loop ────────────────────────────────────────────────────────
+    # Ablation loop
     records = []
     all_preds = {"family": group_col, "msa_code": code_col, "baseline": y_pred_base}
 
@@ -126,17 +118,17 @@ def main():
         if (i + 1) % 20 == 0:
             print(f"  {i+1}/{n_features}")
 
-    # ── Save ablation summary (sorted by impact) ─────────────────────────────
+    # Save ablation summary (sorted by impact)
     summary_df = pd.DataFrame(records).sort_values("delta")
     summary_df.to_csv(OUT_DIR / "ablation_summary.csv", index=False)
     print("Saved: ablation_summary.csv")
 
-    # ── Save wide predictions table ──────────────────────────────────────────
+    # Save wide predictions table
     ablated_df = pd.DataFrame(all_preds)
     ablated_df.to_csv(OUT_DIR / "ablated_predictions.csv", index=False)
     print("Saved: ablated_predictions.csv")
 
-    # ── Plot 1: bar chart top 30 ─────────────────────────────────────────────
+    # Plot 1: bar chart top 30
     top30 = summary_df.head(30)
     fig, ax = plt.subplots(figsize=(11, 13))
     colors = ["#8B0000" if d < -0.01 else "#CC2222" if d < -0.005 else "#E05555"
@@ -162,7 +154,7 @@ def main():
     plt.close()
     print("Saved: ablation_weight_zeroing.png")
 
-    # ── Plot 2: scatter baseline vs ablated for top 6 features ───────────────
+    # Plot 2: scatter baseline vs ablated for top 6 features
     top6 = summary_df.head(6)
     fig, axes = plt.subplots(2, 3, figsize=(15, 9))
     axes = axes.flatten()
@@ -192,7 +184,7 @@ def main():
     plt.close()
     print("Saved: ablation_detailed.png")
 
-    # ── Print summary ─────────────────────────────────────────────────────────
+    # Print summary
     print(f"\n{'='*60}")
     print(f"Baseline Pearson r = {base_r:.4f}  |  {n_features} features checked")
     print(f"{'='*60}")

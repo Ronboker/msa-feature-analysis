@@ -1,16 +1,4 @@
-"""
-Architecture comparison: RF vs DL × 153 features vs 40 cluster reps.
-
-All 4 models trained on identical train/test split (SEED=42, TEST_SIZE=0.20).
-Same rank-scaled features from the pretrained scaler.
-
-2×2 grid:
-  ┌──────────────┬────────────┬────────────┐
-  │              │ 153 feat   │  40 feat   │
-  ├──────────────┼────────────┼────────────┤
-  │ RF           │   A        │   B        │
-  │ DL (retrain) │   C        │   D        │
-  └──────────────┴────────────┴────────────┘
+"""Compare RF vs DL on full vs cluster-representative feature sets.
 """
 from __future__ import annotations
 import sys
@@ -47,7 +35,7 @@ BATCH_SIZE = 64
 RF_TREES   = 300
 
 
-# ── DL architecture (same as noisy_removal_test) ──────────────────────────────
+# DL architecture (same as noisy_removal_test)
 def build_dl(n_inputs: int) -> tf.keras.Model:
     inp = tf.keras.Input(shape=(n_inputs,))
     x = tf.keras.layers.Dense(64)(inp)
@@ -108,7 +96,7 @@ def train_rf(X_tr, X_te, y_tr, y_te, label):
     return y_hat, r, rho, mae, rf
 
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 print("Loading data...")
 df_raw = read_features(str(FEATURES_CSV))
 cfg    = DataConfig(features_file=str(FEATURES_CSV), true_score_name=TRUE_SCORE,
@@ -125,7 +113,7 @@ keep_idx  = [feat_names.index(f) for f in feat40 if f in feat_names]
 
 print(f"  {len(feat_names)} features | {len(y)} samples | 40 reps selected")
 
-# ── Identical split ───────────────────────────────────────────────────────────
+# Identical split
 idx = np.arange(len(y))
 tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 
@@ -135,7 +123,7 @@ y_tr,    y_te    = y[tr_idx],                   y[te_idx]
 
 print(f"  Train: {len(y_tr)} | Test: {len(y_te)}\n")
 
-# ── Train all 4 models ────────────────────────────────────────────────────────
+# Train all 4 models
 print("=" * 55)
 print("RF models")
 print("=" * 55)
@@ -148,7 +136,7 @@ print("=" * 55)
 dl153_hat, dl153_r, dl153_rho, dl153_mae, dl153_hist = train_dl(X153_tr, X153_te, y_tr, y_te, "(153)")
 dl40_hat,  dl40_r,  dl40_rho,  dl40_mae,  dl40_hist  = train_dl(X40_tr,  X40_te,  y_tr, y_te, "( 40)")
 
-# ── Summary table ─────────────────────────────────────────────────────────────
+# Summary table
 print(f"\n{'='*65}")
 print(f"{'MODEL':<28} {'Features':>9} {'Pearson r':>10} {'Spearman ρ':>11} {'MAE':>8}")
 print(f"{'─'*65}")
@@ -167,9 +155,7 @@ print(f"  153  Δr (DL−RF):   {dl153_r - rf153_r:+.4f}")
 print(f"  40   Δr (DL−RF):   {dl40_r - rf40_r:+.4f}")
 print(f"{'='*65}")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE
-# ─────────────────────────────────────────────────────────────────────────────
 COLOR = {
     "RF-153":  "#1a5276",
     "RF-40":   "#5dade2",
@@ -186,7 +172,7 @@ LABEL = {
 fig = plt.figure(figsize=(22, 17))
 gs  = gridspec.GridSpec(3, 4, figure=fig, hspace=0.45, wspace=0.38)
 
-# ── Row 0: 4 scatter plots (true vs predicted) ───────────────────────────────
+# Row 0: 4 scatter plots (true vs predicted)
 configs = [
     ("RF-153",  rf153_hat), ("RF-40",  rf40_hat),
     ("DL-153",  dl153_hat), ("DL-40",  dl40_hat),
@@ -201,7 +187,7 @@ for col, (key, y_hat) in enumerate(configs):
     ax.grid(alpha=0.2)
     for sp in ["top","right"]: ax.spines[sp].set_visible(False)
 
-# ── Row 1, col 0-1: bar chart 2×2 ─────────────────────────────────────────────
+# Row 1, col 0-1: bar chart 2×2
 ax_bar = fig.add_subplot(gs[1, :2])
 keys   = ["RF-153", "RF-40", "DL-153", "DL-40"]
 vals   = [rf153_r,  rf40_r,  dl153_r,  dl40_r]
@@ -234,7 +220,7 @@ ax_bar.set_ylim(max(0, min(vals) - 0.06), y_annot + 0.1)
 ax_bar.grid(axis="y", alpha=0.25)
 for sp in ["top","right"]: ax_bar.spines[sp].set_visible(False)
 
-# ── Row 1, col 2-3: feature reduction cost ───────────────────────────────────
+# Row 1, col 2-3: feature reduction cost
 ax_delta = fig.add_subplot(gs[1, 2:])
 delta_vals  = [rf40_r - rf153_r, dl40_r - dl153_r]
 delta_labels = ["RF\n153→40", "DL\n153→40"]
@@ -254,7 +240,7 @@ ax_delta.set_ylim(min(delta_vals) - 0.03, 0.02)
 ax_delta.grid(axis="y", alpha=0.25)
 for sp in ["top","right"]: ax_delta.spines[sp].set_visible(False)
 
-# ── Row 2: DL training curves ─────────────────────────────────────────────────
+# Row 2: DL training curves
 for col, (hist, key) in enumerate([(dl153_hist, "DL-153"), (dl40_hist, "DL-40")]):
     ax = fig.add_subplot(gs[2, col*2 : col*2+2])
     ep = range(1, len(hist.history["loss"]) + 1)

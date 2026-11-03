@@ -49,7 +49,7 @@ while len(chosen) < len(pool) and time.time() - t0 < BUDGET:
 if len(chosen) < len(pool):
     print(f"paused at {len(chosen)}/{len(pool)} features ({time.time()-t0:.0f}s) - run again"); sys.exit()
 
-# ---- held-out test evaluation at checkpoints ----
+# held-out test evaluation at checkpoints
 cache = os.path.expanduser("~/fs_cache")
 Xt, yt, gt = np.load(f"{cache}/X_test.npy"), np.load(f"{cache}/y_test.npy"), np.load(f"{cache}/g_test.npy")
 fams = np.unique(gt); fam_idx = [np.where(gt == f)[0] for f in fams]

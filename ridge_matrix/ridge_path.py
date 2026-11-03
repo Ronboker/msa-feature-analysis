@@ -90,7 +90,7 @@ def cv_eval(idx, alphas):
     return a, r2, within_family_spearman(pred), XtX, Xty
 
 
-# ---------------- Ridge path (new part) ----------------
+# Ridge path (new part)
 # Ridge never sets a weight to 0, so the x-axis is the penalty alpha itself (not "number of features").
 cols = aa_pairs + gap_pairs + extra
 idx = [col[c] for c in cols]

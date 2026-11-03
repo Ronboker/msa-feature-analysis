@@ -1,11 +1,4 @@
-"""
-Deep investigation of sp_ge's contradiction:
-  Perturbation (Zero/Imputation): rank ~2  → model treats it as very important
-  Bootstrap / SHAP:               rank ~38 → model doesn't need it beyond neighbors
-
-Core hypothesis: sp_ge is almost a sign-flipped duplicate of sp_mismatch_count
-(r=-0.95). Perturbation breaks their joint correlation → model confused.
-Bootstrap/SHAP: sp_mismatch_count substitutes perfectly → sp_ge adds nothing marginal.
+"""Investigate contradictory importance signals for specific SoP/gap features.
 """
 from __future__ import annotations
 import sys
@@ -38,7 +31,7 @@ METHOD_COLOR = {
     "SHAP":            "#e67e22",
 }
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 print("Loading data...")
 df_raw = read_features(str(FEAT_CSV))
 cfg = DataConfig(features_file=str(FEAT_CSV), true_score_name="dseq_from_true",
@@ -55,7 +48,7 @@ y_hat = model.predict(X, verbose=0).flatten()
 baseline_r, _ = pearsonr(y, y_hat)
 print(f"  Baseline r = {baseline_r:.4f}")
 
-# ── Indices ───────────────────────────────────────────────────────────────────
+# Indices
 corr = pd.DataFrame(X, columns=feat_names).corr()
 idx_ge   = feat_names.index("sp_ge")
 idx_mis  = feat_names.index("sp_mismatch_count")
@@ -70,7 +63,7 @@ strong_neighbors = strong_neighbors[strong_neighbors >= 0.80].sort_values(ascend
 print(f"\nsp_ge strong neighbors (|r|>=0.80): {strong_neighbors.index.tolist()}")
 print(f"r(sp_ge, sp_mismatch_count) = {r_ge_mis:+.4f}")
 
-# ── Load 4-method scores for sp_ge & sp_mismatch_count ───────────────────────
+# Load 4-method scores for sp_ge & sp_mismatch_count
 zero  = pd.read_csv(ABL_DIR / "ablation_summary.csv").set_index("feature_name")
 imp   = pd.read_csv(ABL_DIR / "imputation_ablation_results.csv").set_index("feature_name")
 boot  = pd.read_csv(ABL_DIR / "bootstrap_results.csv").set_index("feature_name")
@@ -99,7 +92,7 @@ print(f"\nsp_mismatch_count:")
 for k, v in s_mis.items():
     print(f"  {k:<22}: {v}")
 
-# ── Perturbation experiment: what if we zero/impute BOTH together? ────────────
+# Perturbation experiment: what if we zero/impute BOTH together?
 col_means = X.mean(axis=0)
 
 def perturb_r(feats_to_zero, use_mean=False):
@@ -126,13 +119,11 @@ print(f"  Impute sp_ge only                r = {r_imp_ge:.4f}  Δ={r_imp_ge-base
 print(f"  Impute sp_mismatch_count only    r = {r_imp_mis:.4f}  Δ={r_imp_mis-baseline_r:+.4f}")
 print(f"  Impute BOTH                      r = {r_imp_both:.4f}  Δ={r_imp_both-baseline_r:+.4f}")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE — 4-panel investigation
-# ─────────────────────────────────────────────────────────────────────────────
 fig = plt.figure(figsize=(20, 15))
 gs  = fig.add_gridspec(3, 3, hspace=0.42, wspace=0.35)
 
-# ── Panel A: sp_ge vs sp_mismatch_count scatter ──────────────────────────────
+# Panel A: sp_ge vs sp_mismatch_count scatter
 ax_A = fig.add_subplot(gs[0, 0])
 sc = ax_A.scatter(sp_ge_vals, mis_vals, c=y, cmap="viridis",
                   alpha=0.5, s=15, rasterized=True)
@@ -143,7 +134,7 @@ ax_A.set_title(f"sp_ge vs sp_mismatch_count\nPearson r = {r_ge_mis:+.4f}  "
                f"[near-perfect negative correlation]", fontsize=10)
 ax_A.grid(alpha=0.2)
 
-# ── Panel B: sp_ge vs target ──────────────────────────────────────────────────
+# Panel B: sp_ge vs target
 ax_B = fig.add_subplot(gs[0, 1])
 r_ge_y, _ = pearsonr(sp_ge_vals, y)
 ax_B.scatter(sp_ge_vals, y, alpha=0.35, s=12, color="#8e44ad", rasterized=True)
@@ -153,7 +144,7 @@ ax_B.set_title(f"sp_ge vs target\nr = {r_ge_y:+.4f}  [weak direct correlation]",
                fontsize=10)
 ax_B.grid(alpha=0.2)
 
-# ── Panel C: sp_mismatch_count vs target ──────────────────────────────────────
+# Panel C: sp_mismatch_count vs target
 ax_C = fig.add_subplot(gs[0, 2])
 r_mis_y, _ = pearsonr(mis_vals, y)
 ax_C.scatter(mis_vals, y, alpha=0.35, s=12, color="#1a7a4a", rasterized=True)
@@ -163,7 +154,7 @@ ax_C.set_title(f"sp_mismatch_count vs target\nr = {r_mis_y:+.4f}  [strong negati
                fontsize=10)
 ax_C.grid(alpha=0.2)
 
-# ── Panel D: 4-method rank comparison for sp_ge vs sp_mismatch_count ─────────
+# Panel D: 4-method rank comparison for sp_ge vs sp_mismatch_count
 ax_D = fig.add_subplot(gs[1, :2])
 features_cmp = ["sp_mismatch_count", "sp_ge"]
 methods = ["Zero ablation", "Mean imputation", "Bootstrap", "SHAP"]
@@ -193,7 +184,7 @@ for bar in bars2:
 ax_D.legend(fontsize=10); ax_D.grid(axis="y", alpha=0.25)
 for sp in ["top","right"]: ax_D.spines[sp].set_visible(False)
 
-# ── Panel E: joint perturbation bar ──────────────────────────────────────────
+# Panel E: joint perturbation bar
 ax_E = fig.add_subplot(gs[1, 2])
 labels_p = ["Baseline", "Zero\nsp_ge", "Zero\nsp_mis_cnt", "Zero\nBOTH",
             "Imp\nsp_ge", "Imp\nsp_mis_cnt", "Imp\nBOTH"]
@@ -213,7 +204,7 @@ ax_E.set_xlim(0, baseline_r * 1.1)
 ax_E.grid(axis="x", alpha=0.2)
 for sp in ["top","right"]: ax_E.spines[sp].set_visible(False)
 
-# ── Panel F: explanation diagram ─────────────────────────────────────────────
+# Panel F: explanation diagram
 ax_F = fig.add_subplot(gs[2, :])
 ax_F.axis("off")
 

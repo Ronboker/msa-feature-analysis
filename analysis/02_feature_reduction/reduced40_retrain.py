@@ -1,9 +1,4 @@
-"""
-Retrain DL model from scratch: 153 features vs 40 cluster representatives.
-Same architecture, same train/test split, same hyperparameters as noisy_removal_test.py.
-
-Model A: 153 features (all clean MSA features)
-Model B:  40 features (cluster representatives, imputation-scored)
+"""Retrain using the 40 cluster-representative features.
 """
 from __future__ import annotations
 import sys
@@ -90,12 +85,12 @@ def train_and_eval(X_tr, X_te, y_tr, y_te, label):
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── Load 40 cluster representatives ──────────────────────────────────────
+    # Load 40 cluster representatives
     reps = pd.read_csv(REPS_CSV)
     feat40 = reps["representative"].tolist()
     print(f"40 cluster representatives loaded.")
 
-    # ── Load & scale features ─────────────────────────────────────────────────
+    # Load & scale features
     print("\nLoading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -114,7 +109,7 @@ def main():
     print(f"  Model A: {len(feat_names)} features")
     print(f"  Model B: {len(keep_idx)} features (40 cluster reps)")
 
-    # ── Same train/test split ─────────────────────────────────────────────────
+    # Same train/test split
     idx = np.arange(len(y))
     tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 
@@ -124,13 +119,13 @@ def main():
     y_tr, y_te = y[tr_idx], y[te_idx]
     print(f"  Train: {len(tr_idx)} | Test: {len(te_idx)}")
 
-    # ── Train both models ─────────────────────────────────────────────────────
+    # Train both models
     model_A, hist_A, y_pred_A, r_A, sr_A, mae_A = train_and_eval(
         X_A_tr, X_A_te, y_tr, y_te, "Model A (153 features)")
     model_B, hist_B, y_pred_B, r_B, sr_B, mae_B = train_and_eval(
         X_B_tr, X_B_te, y_tr, y_te, "Model B (40 cluster reps)")
 
-    # ── Summary ───────────────────────────────────────────────────────────────
+    # Summary
     delta_r   = r_B - r_A
     delta_mae = mae_B - mae_A
     pct_feat  = 100 * (1 - len(keep_idx) / len(feat_names))
@@ -152,7 +147,7 @@ def main():
     else:
         print("→ No meaningful difference. 73.9% of features are safely removable.")
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     fig, axes = plt.subplots(2, 3, figsize=(18, 11))
 
     # Row 0: training curves

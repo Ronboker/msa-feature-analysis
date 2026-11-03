@@ -1,21 +1,4 @@
-"""
-Bootstrap feature importance analysis.
-
-For each iteration:
-  - randomly sample 50% of features
-  - zero out the rest in the scaled input (same mechanism as ablation)
-  - run inference, measure Pearson r
-
-Per feature:
-  mean_importance = mean(r | in subset) - mean(r | not in subset)
-  std_importance  = SE of the difference
-  ci95_lo/hi      = 95% confidence interval
-  unstable        = std > 0.5 * |mean|   (high variance relative to signal)
-
-Outputs:
-  bootstrap_results.csv
-  bootstrap_variance_plot.png
-  bootstrap_vs_ablation_vs_shap.png
+"""Analyze and plot feature-bootstrap importance results.
 """
 from __future__ import annotations
 import sys
@@ -80,7 +63,7 @@ def main():
                     true_score_name=TRUE_SCORE,
                     test_size=0.0, predict_mode=True)
 
-    # ── Load features (combine families if both available) ────────────────────
+    # Load features (combine families if both available)
     print("Loading features...")
     scaler = _load_scaler(str(SCALER_PATH), "rank")
     feat_names = list(scaler.feature_names)
@@ -104,7 +87,7 @@ def main():
     y_all = np.concatenate(dfs_y, axis=0)
     print(f"  Total: {len(y_all)} samples | {n_feat} features")
 
-    # ── Load model ────────────────────────────────────────────────────────────
+    # Load model
     print("Loading model...")
     model = _load_model(str(MODEL_PATH))
 
@@ -114,7 +97,7 @@ def main():
 
     subset_size = max(1, int(n_feat * SUBSET_PCT))
 
-    # ── Bootstrap ─────────────────────────────────────────────────────────────
+    # Bootstrap
     print(f"\nRunning {N_ITER} iterations ({SUBSET_PCT*100:.0f}% features each)...")
     r_in  = [[] for _ in range(n_feat)]
     r_out = [[] for _ in range(n_feat)]
@@ -136,7 +119,7 @@ def main():
         for j in range(n_feat):
             (r_in[j] if j in sel_set else r_out[j]).append(r)
 
-    # ── Compute statistics ────────────────────────────────────────────────────
+    # Compute statistics
     rows = []
     for j, feat in enumerate(feat_names):
         inn = np.array(r_in[j])
@@ -161,7 +144,7 @@ def main():
     print(f"\nSaved: bootstrap_results.csv")
     print(f"Unstable features: {res['unstable'].sum()} / {len(res)}")
 
-    # ── Print contradiction features ──────────────────────────────────────────
+    # Print contradiction features
     print(f"\n── Contradiction feature verdicts ───────────────────────────────")
     contra = res[res["contradiction"]].sort_values("mean_importance", ascending=False)
     for _, row in contra.iterrows():
@@ -170,7 +153,7 @@ def main():
               f"CI=[{row['ci95_lo']:+.5f}, {row['ci95_hi']:+.5f}]  "
               f"{row['feature_name']}")
 
-    # ── Plot 1: Variance plot — sorted by std ─────────────────────────────────
+    # Plot 1: Variance plot — sorted by std
     res_by_std = res.sort_values("std_importance", ascending=True).reset_index(drop=True)
     n = len(res_by_std)
     y_pos = np.arange(n)
@@ -204,7 +187,7 @@ def main():
     plt.close()
     print("Saved: bootstrap_variance_plot.png")
 
-    # ── Plot 2: 3-way comparison (Bootstrap vs Ablation vs SHAP) ─────────────
+    # Plot 2: 3-way comparison (Bootstrap vs Ablation vs SHAP)
     abl  = pd.read_csv(ABL_CSV)
     shap = pd.read_csv(SHAP_CSV)
     shap["feature_name"] = shap["feature"].str.replace("_rank$", "", regex=True)
@@ -272,7 +255,7 @@ def main():
     plt.close()
     print("Saved: bootstrap_vs_ablation_vs_shap.png")
 
-    # ── Summary ───────────────────────────────────────────────────────────────
+    # Summary
     print(f"\n── Method agreement (Pearson r between Z-scores) ────────────────")
     print(f"  Ablation  vs Bootstrap: r = {r_ab:.3f}")
     print(f"  SHAP      vs Bootstrap: r = {r_sb:.3f}")

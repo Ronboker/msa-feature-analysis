@@ -1,29 +1,7 @@
-"""
-Fair comparison: trains one config on one dataset over 5 seeds, with
-split_by_family_id=True, so for a given seed every dataset gets exactly the
-same train / validation / test families (the split no longer depends on the
-row order of the CSV).
+"""Train one dataset over fixed seeds with the same family split (split_by_family_id).
 
-Datasets (read-only, from lab/csv/ - see export_full_csvs.py):
-  merged_features  - all features (SoP + 231 pairs)
-  baseline_only    - handcrafted features incl. SoP, no pairs
-  model_a          - SoP indel part only (sp_go/sp_ge) + 231 pairs
-  model_b          - SoP indel part only (sp_go/sp_ge) + 21 gap pairs
-  model_c          - no SoP at all + 231 pairs (= no_sop_plus_ron, fair split)
-  model_d          - merged minus the 231 pairs (all SoP, no pairs) - same data as merged
-
-Configs:
-  model2 (default) - ranking alternative MSAs: custom_mse loss, custom batches
-                     (one MSA-batch per mini-batch), rank scalers
-  model1           - standard regression: mse loss, standard batches, standard scalers
-
-Per seed it saves metrics + predictions (for pick_best_vs_sop.py / analyze_fair.py)
-under models/<tag>_seed<seed>/, and writes results/<tag>_fair.json with every
-run's metrics and the mean/std summary. <tag> is <name> for model2 and
-<name>_model1 for model1.
-
-Usage:
-    python run_fair.py <name> [--config model1|model2] [--n 5] [--quick]
+Datasets: merged_features, baseline_only, model_a/b/c/d.
+Writes results/<tag>_fair.json. Usage: python run_fair.py <name> [--config model1|model2]
 """
 import gc
 import json

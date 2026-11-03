@@ -44,7 +44,7 @@ df[FEATS] = df[FEATS].fillna(0)
 keys = [df["code1"], df["aligner"]]
 print(f"{len(df)} MSAs, {df.groupby(keys).ngroups} groups (family x aligner)", flush=True)
 
-# ---- ranks inside each group (Spearman = Pearson of ranks) ----
+# ranks inside each group (Spearman = Pearson of ranks)
 R = df.groupby(keys)[FEATS].rank().astype(np.float32)
 ry = df.groupby(keys)[Y].rank().astype(np.float32)
 gid = df.groupby(keys).ngroup().to_numpy()
@@ -84,7 +84,7 @@ for al in ALIGNERS:
     print(al, " | ".join(f"{r.feature} {r.mean_rho:+.3f} ({r['same_sign_%']:.0f}% same sign)" for _, r in s.iterrows()))
     print(f"   features with |mean rho| > 0.3: {(per[per.aligner == al].abs_mean_rho > 0.3).sum()}, > 0.5: {(per[per.aligner == al].abs_mean_rho > 0.5).sum()}")
 
-# ---- linear check: Ridge on group-rank-scaled features ----
+# linear check: Ridge on group-rank-scaled features
 size = df.groupby(keys)[Y].transform("size").to_numpy(np.float32)
 X = ((R.to_numpy() - 1) / np.maximum(size[:, None] - 1, 1)).astype(np.float32)
 yr = ((ry.to_numpy() - 1) / np.maximum(size - 1, 1)).astype(np.float32)

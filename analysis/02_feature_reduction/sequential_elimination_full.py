@@ -124,7 +124,7 @@ def load_split_data(dataset: str, seed: int = SPLIT_SEED, test_size: float = 0.2
     return df_train, df_test, feat_names
 
 
-# ── METRIC ───────────────────────────────────────────────────────────────────
+# METRIC
 def per_family_metric(y_true, y_hat, families, kind):
     vals = []
     for fam in np.unique(families):
@@ -138,7 +138,7 @@ def per_family_metric(y_true, y_hat, families, kind):
     return float(np.mean(vals)) if vals else float("nan")
 
 
-# ── SCALE + TRAIN ─────────────────────────────────────────────────────────────
+# SCALE + TRAIN
 def scale_and_train(df_train, df_test, active_names, feat_cfg, train_cfg):
     X_train_df = df_train[active_names].fillna(0)
     X_test_df  = df_test[active_names].fillna(0)
@@ -163,7 +163,7 @@ def scale_and_train(df_train, df_test, active_names, feat_cfg, train_cfg):
     return results["model"], X_test_s, y_test.values, groups_test.values
 
 
-# ── PERMUTATION IMPORTANCE ────────────────────────────────────────────────────
+# PERMUTATION IMPORTANCE
 def permutation_importance(model, X_test_s, y_test, families, active_names, metric_kind, rng):
     baseline = per_family_metric(
         y_test, model.predict(X_test_s, verbose=0).flatten(), families, metric_kind
@@ -179,7 +179,7 @@ def permutation_importance(model, X_test_s, y_test, families, active_names, metr
     return importances
 
 
-# ── FULL SBFE LOOP ────────────────────────────────────────────────────────────
+# FULL SBFE LOOP
 def run_sbfe_full(dataset: str, model_key: str):
     feat_cfg    = FEAT_CFGS[model_key]
     train_cfg   = TRAIN_CFGS[(dataset, model_key)]
@@ -383,7 +383,7 @@ def _plot(hist_df, best_round, best_metric, baseline_metric, first_drop_round,
     print(f"  Plot saved: {out}")
 
 
-# ── MAIN ──────────────────────────────────────────────────────────────────────
+# MAIN
 def main():
     parser = argparse.ArgumentParser(description="SBFE full run (no tolerance stop)")
     parser.add_argument("--dataset", choices=["balibase", "orthomam"], required=True)

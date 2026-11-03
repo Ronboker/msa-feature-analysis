@@ -92,7 +92,7 @@ def cv_eval(idx, alphas):
     return a, r2, within_family_spearman(pred), XtX, Xty
 
 
-# ---------------- LASSO on standardized pair features (coordinate descent on the Gram matrix) ----------------
+# LASSO on standardized pair features (coordinate descent on the Gram matrix)
 cols = aa_pairs + gap_pairs + extra
 idx = [col[c] for c in cols]
 XtX, Xty = fam_stats(idx)

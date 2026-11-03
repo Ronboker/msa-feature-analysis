@@ -1,10 +1,4 @@
-"""
-Experiment A (Conservative) and Experiment B (Aggressive) feature reduction.
-
-Experiment A: 22 consensus_important + 1 rep per cluster from 105 unclear (|r|>0.8)
-Experiment B: 22 consensus_important only
-
-Both use weight zeroing (same mechanism as ablation) — no retraining.
+"""A/B comparison of candidate reduced feature sets.
 """
 from __future__ import annotations
 import sys
@@ -35,14 +29,14 @@ CLUSTER_CORR_THRESH = 0.80   # |r| > 0.8 → same cluster for unclear features
 
 
 def main():
-    # ── Load unified scores ───────────────────────────────────────────────────
+    # Load unified scores
     uni = pd.read_csv(UNIFIED_CSV)
     consensus_important = uni[uni["agreement"] == "consensus_important"]["feature_name"].tolist()
     consensus_noisy     = uni[uni["agreement"] == "consensus_noisy"]["feature_name"].tolist()
     unclear             = uni[uni["agreement"].isin(["split","contradiction"])]["feature_name"].tolist()
     print(f"Groups: {len(consensus_important)} important | {len(consensus_noisy)} noisy | {len(unclear)} unclear")
 
-    # ── Load & scale features ─────────────────────────────────────────────────
+    # Load & scale features
     print("Loading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -56,16 +50,16 @@ def main():
     feat_idx = {f: i for i, f in enumerate(feat_names)}
     print(f"  {len(feat_names)} features | {len(y_true)} samples")
 
-    # ── Load model ────────────────────────────────────────────────────────────
+    # Load model
     print("Loading model...")
     model = _load_model(str(MODEL_PATH))
 
-    # ── Baseline ──────────────────────────────────────────────────────────────
+    # Baseline
     y_base = model.predict(X_full, verbose=0).flatten()
     r_base, _ = pearsonr(y_true, y_base)
     print(f"Baseline Pearson r = {r_base:.4f}")
 
-    # ── Cluster unclear features at |r| > 0.8 ────────────────────────────────
+    # Cluster unclear features at |r| > 0.8
     print(f"\nClustering {len(unclear)} unclear features at |r| > {CLUSTER_CORR_THRESH}...")
     unclear_present = [f for f in unclear if f in feat_idx]
     unclear_idx     = [feat_idx[f] for f in unclear_present]
@@ -94,7 +88,7 @@ def main():
                     .tolist())
     print(f"  Representatives selected: {len(unclear_reps)}")
 
-    # ── Define feature sets ───────────────────────────────────────────────────
+    # Define feature sets
     keep_A = sorted(set(consensus_important + unclear_reps), key=feat_names.index)
     keep_B = sorted(set(consensus_important), key=feat_names.index)
     print(f"\nExperiment A: {len(keep_A)} features")
@@ -113,7 +107,7 @@ def main():
     y_A, r_A = run_experiment(keep_A, "Experiment A")
     y_B, r_B = run_experiment(keep_B, "Experiment B")
 
-    # ── Feature recommendation CSV ────────────────────────────────────────────
+    # Feature recommendation CSV
     rows = []
     for f in feat_names:
         grp = uni.loc[uni["feature_name"] == f, "agreement"].values
@@ -145,7 +139,7 @@ def main():
     rec.to_csv(OUT_DIR / "feature_recommendation.csv", index=False)
     print(f"\nSaved: feature_recommendation.csv")
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     fig, axes = plt.subplots(1, 3, figsize=(18, 6))
 
     def scatter(ax, y_pred, r_val, title, color):
@@ -180,7 +174,7 @@ def main():
     plt.close()
     print("Saved: experiment_results.png")
 
-    # ── Bar chart summary ─────────────────────────────────────────────────────
+    # Bar chart summary
     fig2, ax = plt.subplots(figsize=(9, 5))
     labels_bar = [f"Baseline\n(153 features)", f"Exp A — Conservative\n({len(keep_A)} features)", f"Exp B — Aggressive\n({len(keep_B)} features)"]
     values = [r_base, r_A, r_B]
@@ -199,7 +193,7 @@ def main():
     plt.close()
     print("Saved: experiment_bar.png")
 
-    # ── Final summary ─────────────────────────────────────────────────────────
+    # Final summary
     print(f"\n{'='*55}")
     print(f"Baseline:     r = {r_base:.4f}  (153 features)")
     print(f"Experiment A: r = {r_A:.4f}  (drop of {r_base-r_A:+.4f} from baseline)  [{len(keep_A)} features]")

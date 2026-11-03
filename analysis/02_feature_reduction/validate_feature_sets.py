@@ -1,15 +1,7 @@
-"""
-Multi-Seed Validation of Candidate Feature Sets
-================================================
-Takes the SBFE history produced by sequential_elimination_full.py and
-re-trains a handful of candidate feature sets (NOT the whole SBFE loop)
-across several train/test split seeds, to check whether a candidate's
-metric is a real signal or just noise from one particular split.
+"""Re-train a few SBFE candidate feature sets across several split seeds.
 
-Usage:
-  python validate_feature_sets.py --dataset balibase --model model2
-  python validate_feature_sets.py --dataset balibase --model model2 --top-n 8 --seeds 1234 42 7 99 2024
-  python validate_feature_sets.py --dataset balibase --model model2 --rounds 0 1 5 20   # explicit rounds
+Checks whether a candidate's metric is stable or split-specific.
+Usage: python validate_feature_sets.py --dataset balibase --model model2
 """
 from __future__ import annotations
 

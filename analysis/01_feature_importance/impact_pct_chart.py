@@ -1,16 +1,4 @@
-"""
-Feature importance via Z-score normalization — SHAP, Ablation, and Combined.
-
-Both methods are first converted to Z-scores so they share the same scale:
-  z_ablation_i = (-delta_i - mean(-delta)) / std(-delta)
-                 positive → feature is important (removal hurts more than average)
-                 negative → feature is noisy (removal hurts less / helps)
-
-  z_shap_i     = (mean_shap_i - mean(mean_shap)) / std(mean_shap)
-                 signed: positive = pushes predictions up, negative = down
-
-  combined_z_i = (z_ablation_i + z_shap_i) / 2
-                 units: standard deviations from average feature importance
+"""Bar chart of per-feature impact percentages from ablation.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -22,12 +10,12 @@ import matplotlib.patches as mpatches
 OUT_DIR      = Path(__file__).resolve().parent / "ablation_output"
 PRED_DIR     = Path(__file__).resolve().parents[1] / "example_data" / "predictions"
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 abl  = pd.read_csv(OUT_DIR / "ablation_summary.csv")
 shap = pd.read_csv(PRED_DIR / "shap_23410.csv")
 shap["feature_name"] = shap["feature"].str.replace("_rank$", "", regex=True)
 
-# ── Z-score each method independently ────────────────────────────────────────
+# Z-score each method independently
 abl_imp = -abl["delta"]                          # positive = important
 abl["z_ablation"] = (abl_imp - abl_imp.mean()) / abl_imp.std()
 
@@ -45,7 +33,7 @@ df = df.sort_values("z_combined", ascending=True).reset_index(drop=True)
 df.to_csv(OUT_DIR / "impact_zscore.csv", index=False)
 print(f"Saved: impact_zscore.csv  ({len(df)} features)")
 
-# ── Plot: all 153 features ────────────────────────────────────────────────────
+# Plot: all 153 features
 n = len(df)
 bar_h = 0.25
 y = np.arange(n)
@@ -89,7 +77,7 @@ plt.savefig(out, dpi=150, bbox_inches="tight")
 plt.close()
 print(f"Saved: impact_zscore_chart.png")
 
-# ── Top 30 chart (top 15 most impactful + top 15 most noisy) ─────────────────
+# Top 30 chart (top 15 most impactful + top 15 most noisy)
 top15   = df.tail(15).copy()
 noisy15 = df.head(15).copy()
 df30 = pd.concat([noisy15, top15]).reset_index(drop=True)
@@ -138,7 +126,7 @@ plt.savefig(out30, dpi=150, bbox_inches="tight")
 plt.close()
 print(f"Saved: impact_zscore_top30.png")
 
-# ── Print top/bottom 10 ───────────────────────────────────────────────────────
+# Print top/bottom 10
 print(f"\nTop 10 most impactful (combined Z-score):")
 print(df.tail(10)[["feature_name","z_ablation","z_shap","z_combined"]].iloc[::-1].to_string(index=False))
 print(f"\nTop 10 most noisy (combined Z-score):")

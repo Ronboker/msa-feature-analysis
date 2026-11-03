@@ -1,7 +1,4 @@
-"""
-Agreement matrix: SHAP group vs Ablation group.
-Shows how many features each pair of methods classify the same way,
-and how many they contradict.
+"""Agreement heatmap across feature-importance methods.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -14,7 +11,7 @@ OUT_DIR = Path(__file__).resolve().parent / "ablation_output"
 
 df = pd.read_csv(OUT_DIR / "comparison_table.csv")
 
-# ── Define SHAP groups (by rank thirds, matching ablation sizes roughly) ──────
+# Define SHAP groups (by rank thirds, matching ablation sizes roughly)
 def shap_group(rank):
     if rank <= 51:   return "important"
     if rank <= 128:  return "neutral"
@@ -45,14 +42,14 @@ CELL_COLORS = {
 ABL_MAP = {"hurts": "important", "no_effect": "neutral", "improves": "noisy"}
 df["abl_cat"] = df["abl_group"].map(ABL_MAP)
 
-# ── Build 3x3 count matrix ────────────────────────────────────────────────────
+# Build 3x3 count matrix
 matrix = pd.crosstab(df["shap_group"], df["abl_cat"])[ORDER].reindex(ORDER)
 
-# ── Plot ──────────────────────────────────────────────────────────────────────
+# Plot
 fig, axes = plt.subplots(1, 2, figsize=(16, 7),
                          gridspec_kw={"width_ratios": [1.4, 1]})
 
-# ── Left: 3x3 heatmap ─────────────────────────────────────────────────────────
+# Left: 3x3 heatmap
 ax = axes[0]
 n_rows, n_cols = len(ORDER), len(ORDER)
 
@@ -106,7 +103,7 @@ legend_patches = [
 ax.legend(handles=legend_patches, loc="upper center",
           bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=9)
 
-# ── Right: summary bar ────────────────────────────────────────────────────────
+# Right: summary bar
 ax2 = axes[1]
 
 agree    = sum(int(matrix.loc[c, c]) for c in ORDER)

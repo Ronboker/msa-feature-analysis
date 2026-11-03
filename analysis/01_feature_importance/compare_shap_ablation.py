@@ -1,10 +1,4 @@
-"""
-Compare SHAP vs Ablation feature rankings.
-
-Outputs (in ablation_output/):
-  comparison_scatter.png   — scatter: SHAP rank vs Ablation rank for all 153 features
-  comparison_bump.png      — bump chart: top 30 features showing rank shift between methods
-  comparison_table.csv     — full table with both ranks + agreement score
+"""Compare SHAP attributions with ablation deltas.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -60,7 +54,7 @@ GROUP_LABELS = {
 }
 
 
-# ── Plot 1: Scatter — SHAP rank vs Ablation rank ──────────────────────────────
+# Plot 1: Scatter — SHAP rank vs Ablation rank
 
 def plot_scatter(df: pd.DataFrame):
     n = len(df)
@@ -117,7 +111,7 @@ def plot_scatter(df: pd.DataFrame):
     print(f"Saved: {out.name}")
 
 
-# ── Plot 2: Bump chart — top 30 by SHAP rank ─────────────────────────────────
+# Plot 2: Bump chart — top 30 by SHAP rank
 
 def plot_bump(df: pd.DataFrame, top_n: int = 30):
     top = df[df["shap_rank"] <= top_n].sort_values("shap_rank").copy()
@@ -181,7 +175,7 @@ def plot_bump(df: pd.DataFrame, top_n: int = 30):
     print(f"Saved: {out.name}")
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
+# Main
 
 def main():
     print("Loading SHAP and Ablation results...")

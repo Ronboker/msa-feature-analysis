@@ -264,8 +264,8 @@ if WITHIN_ALIGNER:
 
     _scaling.FeatureScaler.fit_transform_X = fit_X_remember_aligner
 
-    # per_aligner=True relies on the aligner-mask fix in LAB1/sp_alternative/dl_model/batching/batch_generator.py
-    # (fixed in the code itself 23 Oct; original kept as batch_generator.py.bak_before_aligner_fix)
+    # per_aligner=True relies on the aligner-mask fix in sp_alternative_fixed/dl_model/batching/batch_generator.py
+    # (original kept as batch_generator.py.bak_before_aligner_fix)
 PAIR_RE = re.compile(r"^([a-z\-])_([a-z\-])$")
 GAP_FEATURES = {"num_gap_segments_norm", "av_gap_segment_length", "gaps_len_one", "gaps_len_two", "gaps_len_three",
                 "gaps_len_four_plus", "num_unique_gaps", "num_unique_gaps_norm", "avg_unique_gap_length",

@@ -1,15 +1,4 @@
-"""
-Correlation analysis focused on Q2 contradiction features.
-Q2 = SHAP ranks high, Ablation ranks neutral/negative.
-
-Hypothesis: a Q2 feature is highly correlated with a truly important feature,
-so SHAP gives it credit (shared game-theory value), while Ablation sees no
-marginal drop because the important partner is still present and compensates.
-
-Outputs:
-  ablation_output/correlation_q2_heatmap.png  — heatmap Q2 features vs top partners
-  ablation_output/correlated_pairs.csv        — all pairs |r| > 0.7, sorted
-  ablation_output/q2_multicollinearity_bar.png
+"""Within-family correlation / multicollinearity checks for Model 2 features.
 """
 from __future__ import annotations
 import sys
@@ -48,7 +37,7 @@ Q2_FEATURES = [
 
 
 def main():
-    # ── Load scaled features ──────────────────────────────────────────────────
+    # Load scaled features
     print("Loading features...")
     df_raw   = read_features(str(FEATURES_CSV))
     data_cfg = DataConfig(features_file=str(FEATURES_CSV),
@@ -60,7 +49,7 @@ def main():
     feat_names = list(scaler.feature_names)
     print(f"  {len(feat_names)} features | {X.shape[0]} samples")
 
-    # ── Load group labels + SHAP/ablation scores ──────────────────────────────
+    # Load group labels + SHAP/ablation scores
     uni       = pd.read_csv(UNIFIED_CSV)
     grp_map   = dict(zip(uni["feature_name"], uni["agreement"]))
     score_map = dict(zip(uni["feature_name"], uni["unified_score"]))
@@ -72,19 +61,19 @@ def main():
     shap_val   = dict(zip(shap_df["feature_name"], shap_df["mean_shap"]))
     abl_delta  = dict(zip(abl_df["feature_name"], abl_df["delta"]))
 
-    # ── Check Q2 features are present ────────────────────────────────────────
+    # Check Q2 features are present
     missing    = [f for f in Q2_FEATURES if f not in feat_names]
     if missing:
         print(f"WARNING — not in scaler: {missing}")
     q2_present = [f for f in Q2_FEATURES if f in feat_names]
 
-    # ── 153×153 Pearson correlation matrix ───────────────────────────────────
+    # 153×153 Pearson correlation matrix
     print("Computing 153×153 Pearson correlation matrix...")
     feat_df = pd.DataFrame(X, columns=feat_names)
     corr    = feat_df.corr(method="pearson")
     print("  Done.")
 
-    # ── Per-Q2-feature analysis ───────────────────────────────────────────────
+    # Per-Q2-feature analysis
     GROUP_LABEL = {
         "consensus_important": "consensus_important",
         "consensus_noisy":     "consensus_noisy",
@@ -156,7 +145,7 @@ def main():
             print(f"│    signal not visible in single-feature ablation.")
         print(f"└{'─'*71}")
 
-    # ── Collect all pairs |r| > 0.70 ─────────────────────────────────────────
+    # Collect all pairs |r| > 0.70
     print(f"\nCollecting all pairs |r| > {REPORT_THRESHOLD}...")
     pairs = []
     for i in range(len(feat_names)):
@@ -184,7 +173,7 @@ def main():
     print(f"  Q2-involved  pairs: {pairs_df['q2_involved'].sum()}")
     print(f"  Saved: correlated_pairs.csv")
 
-    # ── Heatmap: Q2 × unique top partners ────────────────────────────────────
+    # Heatmap: Q2 × unique top partners
     unique_cols = list(dict.fromkeys(heatmap_cols))   # deduplicated, insertion order
     heat_df     = corr.loc[q2_present, unique_cols]
 
@@ -226,7 +215,7 @@ def main():
     plt.close()
     print("Saved: correlation_q2_heatmap.png")
 
-    # ── Bar: strong-partner count per Q2 feature ─────────────────────────────
+    # Bar: strong-partner count per Q2 feature
     fig2, ax2 = plt.subplots(figsize=(10, 4.5))
     counts_strong = []
     counts_mod    = []
@@ -262,7 +251,7 @@ def main():
     plt.close()
     print("Saved: q2_multicollinearity_bar.png")
 
-    # ── Final condensed summary ───────────────────────────────────────────────
+    # Final condensed summary
     print(f"\n{'═'*72}")
     print("CONDENSED SUMMARY")
     print(f"{'═'*72}")

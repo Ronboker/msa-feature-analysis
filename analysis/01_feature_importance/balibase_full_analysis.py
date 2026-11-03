@@ -1,19 +1,4 @@
-"""
-BAliBASE Full Feature Importance Analysis
-==========================================
-Runs all 5 importance methods on balibase_features_w_aligner_090426.csv,
-then clusters features, computes Z_mean5/Z_mean3/Z_mean2, selects
-representatives, and compares RF performance.
-
-Methods
--------
-1. Zero ablation   — zero out feature on test fold (no retrain)
-2. Mean imputation — replace with train-fold mean on test fold (no retrain)
-3. Bootstrap       — RF built-in feature_importances_ (averaged across folds)
-4. SHAP            — mean |SHAP| on test fold (TreeExplainer)
-5. LOFO            — loaded from lofo/lofo_balibase.csv (already computed)
-
-Output: results_analyzer/ablation_output/balibase_analysis/
+"""Run the full feature-importance stack on the BAliBASE table.
 """
 from __future__ import annotations
 
@@ -35,7 +20,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupKFold
 from tqdm import tqdm
 
-# ── CONFIG ────────────────────────────────────────────────────────────────────
+# CONFIG
 LAB_ROOT    = Path(__file__).resolve().parents[2]
 DATA_FILE   = LAB_ROOT / "balibase_features_w_aligner_090426.csv"
 ABL_DIR     = Path(__file__).parent / "ablation_output"
@@ -52,10 +37,9 @@ N_SAMPLE    = 50_000
 SEED        = 42
 RF_PARAMS   = dict(n_estimators=150, max_features=0.5, random_state=SEED, n_jobs=-1)
 CLUSTER_THR = 0.20   # distance threshold = 1 - |r| → |r| > 0.80
-# ─────────────────────────────────────────────────────────────────────────────
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# Helpers
 
 def zs(s: np.ndarray) -> np.ndarray:
     return (s - s.mean()) / (s.std() + 1e-9)
@@ -88,7 +72,7 @@ def load_data() -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
     return X, y, groups
 
 
-# ── Methods ───────────────────────────────────────────────────────────────────
+# Methods
 
 def run_zero_and_mean(
     X: pd.DataFrame, y: np.ndarray, groups: np.ndarray
@@ -178,7 +162,7 @@ def run_shap(
     return shap_mean
 
 
-# ── Combine scores ────────────────────────────────────────────────────────────
+# Combine scores
 
 def combine_scores(
     feat_names: list[str],
@@ -214,7 +198,7 @@ def combine_scores(
     return sc.reset_index()
 
 
-# ── Clustering ────────────────────────────────────────────────────────────────
+# Clustering
 
 def cluster_features(
     X: pd.DataFrame,
@@ -252,7 +236,7 @@ def cluster_features(
     return cl
 
 
-# ── RF comparison ─────────────────────────────────────────────────────────────
+# RF comparison
 
 def rf_cv_r(
     X: pd.DataFrame, y: np.ndarray, groups: np.ndarray, feat_list: list[str]
@@ -268,7 +252,7 @@ def rf_cv_r(
     return float(np.mean(rs))
 
 
-# ── Plots ─────────────────────────────────────────────────────────────────────
+# Plots
 
 def plot_method_comparison(scores: pd.DataFrame, baseline_r: float) -> None:
     """Bar charts of Z_mean5, Z_mean3, Z_mean2 side by side — top 30 each."""
@@ -388,7 +372,7 @@ def plot_cluster_heatmap(X: pd.DataFrame, cl: pd.DataFrame,
     print(f"  Saved: {out.name}")
 
 
-# ── MAIN ──────────────────────────────────────────────────────────────────────
+# MAIN
 
 def main() -> None:
     print("=" * 62)
@@ -397,12 +381,12 @@ def main() -> None:
           f"  |  {N_FOLDS}-fold GroupKFold")
     print("=" * 62)
 
-    # ── 1. Load data ──────────────────────────────────────────────────────────
+    # 1. Load data
     print("\n[1/6] Loading data …")
     X, y, groups = load_data()
     feat_names = list(X.columns)
 
-    # ── 2. Zero + Mean ablation ───────────────────────────────────────────────
+    # 2. Zero + Mean ablation
     print("\n[2/6] Zero ablation + Mean imputation …")
     delta_zero, delta_mean, baseline_r = run_zero_and_mean(X, y, groups)
     pd.DataFrame({"feature": feat_names,
@@ -411,21 +395,21 @@ def main() -> None:
     ).to_csv(OUT_DIR / "zero_mean_ablation.csv", index=False)
     print("  Saved: zero_mean_ablation.csv")
 
-    # ── 3. Bootstrap ──────────────────────────────────────────────────────────
+    # 3. Bootstrap
     print("\n[3/6] Bootstrap importance …")
     boot = run_bootstrap(X, y, groups)
     pd.DataFrame({"feature": feat_names, "boot_importance": boot.values}
     ).to_csv(OUT_DIR / "bootstrap.csv", index=False)
     print("  Saved: bootstrap.csv")
 
-    # ── 4. SHAP ───────────────────────────────────────────────────────────────
+    # 4. SHAP
     print("\n[4/6] SHAP …")
     shap_vals = run_shap(X, y, groups)
     pd.DataFrame({"feature": feat_names, "mean_shap": shap_vals.values}
     ).to_csv(OUT_DIR / "shap.csv", index=False)
     print("  Saved: shap.csv")
 
-    # ── 5. Combine with LOFO ──────────────────────────────────────────────────
+    # 5. Combine with LOFO
     print("\n[5/6] Combining scores …")
     if not LOFO_CSV.exists():
         print(f"  WARNING: LOFO file not found at {LOFO_CSV}")
@@ -442,7 +426,7 @@ def main() -> None:
         top10 = scores.nlargest(10, col)[["feature", col]].to_string(index=False)
         print(f"\n  Top-10 by {col}:\n{top10}")
 
-    # ── 6. Clustering + RF comparison ─────────────────────────────────────────
+    # 6. Clustering + RF comparison
     print("\n[6/6] Clustering + RF comparison …")
     comparison = {"All features\n(155)": baseline_r}
     cluster_dfs = {}
@@ -456,7 +440,7 @@ def main() -> None:
         print(f"  RF with {len(reps)} reps ({label}): r={r_val:.4f}")
         cluster_dfs[label] = (cl, reps)
 
-    # ── Plots ─────────────────────────────────────────────────────────────────
+    # Plots
     print("\nPlotting …")
     plot_method_comparison(scores, baseline_r)
     plot_rf_comparison(comparison, baseline_r)
@@ -465,7 +449,7 @@ def main() -> None:
     for label, (cl, _) in cluster_dfs.items():
         plot_cluster_heatmap(X, cl, label, label)
 
-    # ── Summary ───────────────────────────────────────────────────────────────
+    # Summary
     print(f"\n{'='*62}")
     print("SUMMARY")
     print(f"  Baseline (all {len(feat_names)} features): r={baseline_r:.4f}")

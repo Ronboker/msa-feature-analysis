@@ -4,7 +4,7 @@ Result: Kendall: best order (BAli-Phy rho 0.618 to 0.633); approximate NDCG: bet
 
 Reads: results/paper_metrics/per_batch_* (BAli-Phy MSAs)
 Writes: -
-Note: Losses: LAB1/sp_alternative/dl_model/modeling/losses.py (RankNet sign and NDCG/ListNet direction fixed; originals in losses.py.bak_*).
+Note: Losses live in sp_alternative_fixed/dl_model/modeling/losses.py (RankNet sign and NDCG/ListNet fixed).
 Run: python r4_6_1_ranking_losses.py            (analysis only, uses the saved runs)
      python r4_6_1_ranking_losses.py --retrain  (also repeats the trainings; hours)
 """

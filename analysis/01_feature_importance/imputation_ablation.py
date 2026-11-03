@@ -1,20 +1,8 @@
-"""
-Imputation-based ablation: instead of zeroing a feature, replace it with
-its training mean (the mean of its rank-scaled values ≈ 0.5).
+"""Ablate features by replacing them with the training mean (not zero).
 
-Why imputation is better than zeroing:
-  Zero ablation   → sets feature to 0   (minimum rank = very unusual)
-  Imputation      → sets feature to mean (median rank = maximally uninformative)
-  Imputation sends a "you know nothing about this feature" signal without
-  injecting an extreme out-of-distribution value.
-
-delta_i = r_imputed_i − baseline_r
-Negative delta = feature carries real signal (its removal hurts).
-Positive delta = feature was adding noise (its removal helps).
-
-Outputs:
-  ablation_output/imputation_ablation_results.csv
-  ablation_output/imputation_vs_zero_scatter.png
+Mean imputation is less extreme than zeroing a rank-scaled feature.
+Negative delta means the feature carried signal. Writes
+imputation_ablation_results.csv and a scatter vs zero-ablation.
 """
 from __future__ import annotations
 import sys
@@ -61,7 +49,7 @@ def load_family(csv_path: Path, scaler, base_cfg: dict):
 
 
 def main():
-    # ── Load scaler + model ───────────────────────────────────────────────────
+    # Load scaler + model
     scaler     = _load_scaler(str(SCALER_PATH), "rank")
     feat_names = list(scaler.feature_names)
     n_feat     = len(feat_names)
@@ -83,17 +71,17 @@ def main():
     print("Loading model...")
     model = _load_model(str(MODEL_PATH))
 
-    # ── Baseline ──────────────────────────────────────────────────────────────
+    # Baseline
     y_base     = model.predict(X_all, verbose=0).flatten()
     baseline_r, _ = pearsonr(y_all, y_base)
     print(f"Baseline Pearson r = {baseline_r:.4f}")
 
-    # ── Per-feature column means (in scaled space) ────────────────────────────
+    # Per-feature column means (in scaled space)
     col_means = X_all.mean(axis=0)   # shape (153,)
     print(f"Column mean range: [{col_means.min():.3f}, {col_means.max():.3f}]  "
           f"(rank scaler → expected ≈ 0.5)")
 
-    # ── Imputation ablation ───────────────────────────────────────────────────
+    # Imputation ablation
     print(f"\nRunning imputation ablation ({n_feat} features)...")
     imp_rows = []
     for i, feat in enumerate(feat_names):
@@ -112,7 +100,7 @@ def main():
 
     imp_df = pd.DataFrame(imp_rows)
 
-    # ── Load zero-ablation results for comparison ─────────────────────────────
+    # Load zero-ablation results for comparison
     abl_df  = pd.read_csv(ABL_CSV)
     uni_df  = pd.read_csv(UNIFIED_CSV)
 
@@ -134,14 +122,14 @@ def main():
     merged.to_csv(OUT_DIR / "imputation_ablation_results.csv", index=False)
     print("Saved: imputation_ablation_results.csv")
 
-    # ── Rank correlations ────────────────────────────────────────────────────
+    # Rank correlations
     r_pearson, _ = pearsonr(merged["delta_zero"],       merged["delta_imputation"])
     r_spearman,_ = spearmanr(merged["rank_zero"],       merged["rank_imputation"])
     print(f"\n── Ranking agreement: zero vs imputation ablation ──────────────")
     print(f"  Pearson  r (deltas):        {r_pearson:.4f}")
     print(f"  Spearman r (rank order):    {r_spearman:.4f}")
 
-    # ── Top 10 most important by imputation ───────────────────────────────────
+    # Top 10 most important by imputation
     print(f"\n── Top 10 most important (imputation) ──────────────────────────")
     top10 = merged.head(10)
     print(f"{'Feature':<48} {'Δ_imp':>8}  {'Δ_zero':>8}  {'Δrank':>7}  {'Group'}")
@@ -165,7 +153,7 @@ def main():
         print(f"  {row['feature_name']:<48} rank_change={row['rank_change']:>+5}  "
               f"Δimp={row['delta_imputation']:>8.5f}  Δzero={row['delta_zero']:>8.5f}")
 
-    # ── Plot ──────────────────────────────────────────────────────────────────
+    # Plot
     GROUP_COLOR = {
         "consensus_important": "#1a7a4a",
         "consensus_noisy":     "#e74c3c",
@@ -181,7 +169,7 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(16, 7))
 
-    # ── Panel 1: scatter delta_zero vs delta_imputation ──────────────────────
+    # Panel 1: scatter delta_zero vs delta_imputation
     ax = axes[0]
     for grp in ["split", "contradiction", "consensus_noisy", "consensus_important"]:
         sub = merged[merged["agreement"] == grp]
@@ -215,7 +203,7 @@ def main():
     ax.legend(fontsize=8, loc="upper left")
     ax.grid(alpha=0.2)
 
-    # ── Panel 2: rank change bar for top 20 most changed ─────────────────────
+    # Panel 2: rank change bar for top 20 most changed
     ax2 = axes[1]
     top_changed = merged.nlargest(20, "abs_rank_change").sort_values("rank_change")
     colors_bar  = [GROUP_COLOR.get(g, "#888888") for g in top_changed["agreement"]]
@@ -243,7 +231,7 @@ def main():
     plt.close()
     print("Saved: imputation_vs_zero_scatter.png")
 
-    # ── Noisy feature verdict summary ─────────────────────────────────────────
+    # Noisy feature verdict summary
     noisy_still    = (noisy["delta_imputation"] > -0.001).sum()
     noisy_flipped  = (noisy["delta_imputation"] <= -0.001).sum()
     important_rank = merged[merged["agreement"] == "consensus_important"]["rank_imputation"]

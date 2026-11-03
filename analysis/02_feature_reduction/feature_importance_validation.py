@@ -1,9 +1,4 @@
-"""
-Validate feature importance rankings against actual model performance.
-
-Two experiments:
-  1. Learning curve — add features one-by-one in Z_mean4 order, track RF Pearson r
-  2. RF built-in importance vs 4-method Z-scores (do they agree?)
+"""Validate feature-importance rankings against held-out performance.
 """
 from __future__ import annotations
 import sys
@@ -43,7 +38,7 @@ GROUP_COLOR = {
     "unknown":             "#7f8c8d",
 }
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 print("Loading data...")
 df_raw = read_features(str(FEATURES_CSV))
 cfg    = DataConfig(features_file=str(FEATURES_CSV), true_score_name=TRUE_SCORE,
@@ -54,7 +49,7 @@ X_all  = scaler.transform(df).astype("float32")
 feat_names = list(scaler.feature_names)
 y      = df[TRUE_SCORE].values.astype("float32")
 
-# ── Load 4-method scores for 40 reps ─────────────────────────────────────────
+# Load 4-method scores for 40 reps
 reps  = pd.read_csv(REPS_CSV)
 zero  = pd.read_csv(ABL_DIR / "ablation_summary.csv").set_index("feature_name")
 imp   = pd.read_csv(ABL_DIR / "imputation_ablation_results.csv").set_index("feature_name")
@@ -78,7 +73,7 @@ scores["n_members"] = reps["n_members"].values
 scores = scores.sort_values("z_mean4", ascending=False).reset_index(drop=True)
 scores["rank4"] = range(1, len(scores) + 1)
 
-# ── Same train/test split ─────────────────────────────────────────────────────
+# Same train/test split
 idx = np.arange(len(y))
 tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 y_tr, y_te = y[tr_idx], y[te_idx]
@@ -95,7 +90,7 @@ def rf_r(feat_list):
     rho, _ = spearmanr(y_te, y_hat)
     return r, rho, rf.feature_importances_
 
-# ── Experiment 1: learning curve ──────────────────────────────────────────────
+# Experiment 1: learning curve
 print("\nLearning curve (adding features by Z_mean4 rank)...")
 ordered_feats = scores["feature_name"].tolist()   # sorted best→worst
 
@@ -109,7 +104,7 @@ for n in checkpoints:
     if n in [1, 2, 3, 5, 10, 15, 20, 30, 40]:
         print(f"  top-{n:2d}: Pearson r={r:.4f}  Spearman ρ={rho:.4f}")
 
-# ── Experiment 2: RF built-in importance vs 4-method Z ───────────────────────
+# Experiment 2: RF built-in importance vs 4-method Z
 print("\nTraining full RF on 40 reps for built-in importance...")
 _, _, rf40_imp = rf_r(ordered_feats)
 
@@ -125,12 +120,10 @@ for col, label in [("z_zero","Zero ablation"), ("z_imp","Mean imputation"),
     rho, _ = spearmanr(scores["z_rf"], scores[col])
     print(f"  RF vs {label:<22}: Pearson r={r:+.3f}  Spearman ρ={rho:+.3f}")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE
-# ─────────────────────────────────────────────────────────────────────────────
 fig = plt.figure(figsize=(22, 16))
 
-# ── Panel A (top-left wide): learning curve ───────────────────────────────────
+# Panel A (top-left wide): learning curve
 ax_lc = fig.add_axes([0.05, 0.62, 0.55, 0.32])
 
 ax_lc.plot(checkpoints, curve_r,   color="#2980b9", linewidth=2.2,
@@ -172,7 +165,7 @@ ax_lc.legend(handles=ax_lc.get_legend_handles_labels()[0] + legend_grp,
                      [k for k in GROUP_COLOR if k != "unknown"],
              fontsize=8.5, loc="lower right", ncol=2)
 
-# ── Panel B (top-right): RF importance vs Z_mean4 scatter ────────────────────
+# Panel B (top-right): RF importance vs Z_mean4 scatter
 ax_sc = fig.add_axes([0.67, 0.62, 0.30, 0.32])
 colors_pt = [GROUP_COLOR.get(g, "#888") for g in scores["agreement"]]
 sizes_pt  = [120 if g in ("consensus_important","consensus_noisy") else 45
@@ -200,7 +193,7 @@ ax_sc.axvline(0, color="gray", linewidth=0.5, alpha=0.4)
 ax_sc.grid(alpha=0.18)
 for sp in ["top","right"]: ax_sc.spines[sp].set_visible(False)
 
-# ── Panel C (bottom-left wide): side-by-side bar Z_mean4 vs RF importance ────
+# Panel C (bottom-left wide): side-by-side bar Z_mean4 vs RF importance
 ax_bar = fig.add_axes([0.05, 0.07, 0.88, 0.48])
 
 n = len(scores)

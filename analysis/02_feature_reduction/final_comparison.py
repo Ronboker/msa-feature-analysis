@@ -1,9 +1,4 @@
-"""
-Final clean comparison:
-  - Full model:  153 features
-  - Reduced:     41 cluster representatives (Z_mean4 selection)
-
-Both RF and DL, same train/test split.
+"""Final full-vs-reduced (153 vs ~41) comparison for RF and DL.
 """
 from __future__ import annotations
 import sys
@@ -35,7 +30,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 TRUE_SCORE   = "dseq_from_true"
 SEED, TEST_SIZE = 42, 0.20
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 print("Loading data...")
 df_raw = read_features(str(FEATURES_CSV))
 cfg    = DataConfig(features_file=str(FEATURES_CSV), true_score_name=TRUE_SCORE,
@@ -47,7 +42,7 @@ feat_names = list(scaler.feature_names)
 y      = df[TRUE_SCORE].values.astype("float32")
 print(f"  {len(feat_names)} features | {len(y)} samples")
 
-# ── Build Z_mean4 for all 153 and pick reps ───────────────────────────────────
+# Build Z_mean4 for all 153 and pick reps
 print("Computing Z_mean4 and clustering...")
 def zs(s): return (s - s.mean()) / (s.std() + 1e-9)
 
@@ -79,7 +74,7 @@ reps41 = (sc.sort_values("z_mean4", ascending=False)
            .reset_index()["feature_name"].tolist())
 print(f"  {len(reps41)} cluster representatives selected by Z_mean4")
 
-# ── Split ─────────────────────────────────────────────────────────────────────
+# Split
 idx = np.arange(len(y))
 tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 y_tr, y_te = y[tr_idx], y[te_idx]
@@ -88,7 +83,7 @@ keep_idx = [feat_names.index(f) for f in reps41]
 X153_tr, X153_te = X_all[tr_idx],              X_all[te_idx]
 X41_tr,  X41_te  = X_all[tr_idx][:, keep_idx], X_all[te_idx][:, keep_idx]
 
-# ── RF ────────────────────────────────────────────────────────────────────────
+# RF
 def train_rf(X_tr, X_te, label):
     np.random.seed(SEED)
     rf = RandomForestRegressor(n_estimators=300, max_features=0.5,
@@ -104,7 +99,7 @@ print("\nRF models:")
 rf153_yh, rf153_r, rf153_rho, rf153_mae = train_rf(X153_tr, X153_te, "153 features")
 rf41_yh,  rf41_r,  rf41_rho,  rf41_mae  = train_rf(X41_tr,  X41_te,  f" {len(reps41)} reps (Z_mean4)")
 
-# ── DL ────────────────────────────────────────────────────────────────────────
+# DL
 def build_dl(n):
     inp = tf.keras.Input(shape=(n,)); x = inp
     for u in [64, 128, 64, 512]:
@@ -135,7 +130,7 @@ print("\nDL models:")
 dl153_yh, dl153_r, dl153_rho, dl153_mae, dl153_h = train_dl(X153_tr, X153_te, "153 features")
 dl41_yh,  dl41_r,  dl41_rho,  dl41_mae,  dl41_h  = train_dl(X41_tr,  X41_te,  f" {len(reps41)} reps (Z_mean4)")
 
-# ── Print summary ─────────────────────────────────────────────────────────────
+# Print summary
 print(f"\n{'='*62}")
 print(f"{'MODEL':<30} {'r':>8} {'ρ':>8} {'MAE':>8}")
 print(f"{'─'*62}")
@@ -149,7 +144,7 @@ print(f"  {'DL  Δr (41−153)':<28} {dl41_r-dl153_r:>+8.4f}")
 print(f"{'='*62}")
 print(f"  Feature reduction: 153 → {len(reps41)}  ({100*(1-len(reps41)/153):.1f}% removed)")
 
-# ── Figure ────────────────────────────────────────────────────────────────────
+# Figure
 fig, axes = plt.subplots(2, 3, figsize=(20, 12))
 
 COLORS = {"RF-153": "#1a5276", "RF-41": "#5dade2",

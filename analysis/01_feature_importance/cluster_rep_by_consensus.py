@@ -1,11 +1,4 @@
-"""
-Compare two representative-selection strategies for the 40 clusters:
-
-  Strategy A (current):  pick by most negative delta_imputation
-  Strategy B (new):      pick by highest Z_mean4 (4-method consensus)
-
-Then train RF + DL with each set of 40 reps and compare.
-Also runs the learning curve with B's ordering.
+"""Pick one representative per correlation cluster using importance consensus.
 """
 from __future__ import annotations
 import sys
@@ -48,7 +41,7 @@ GROUP_COLOR = {
     "unknown":             "#7f8c8d",
 }
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+# Load data
 print("Loading data...")
 df_raw = read_features(str(FEATURES_CSV))
 cfg    = DataConfig(features_file=str(FEATURES_CSV), true_score_name=TRUE_SCORE,
@@ -60,7 +53,7 @@ feat_names = list(scaler.feature_names)
 y      = df[TRUE_SCORE].values.astype("float32")
 print(f"  {len(feat_names)} features | {len(y)} samples")
 
-# ── Compute Z_mean4 for ALL 153 features ─────────────────────────────────────
+# Compute Z_mean4 for ALL 153 features
 print("Computing Z_mean4 for all 153 features...")
 zero  = pd.read_csv(ABL_DIR / "ablation_summary.csv").set_index("feature_name")
 imp   = pd.read_csv(ABL_DIR / "imputation_ablation_results.csv").set_index("feature_name")
@@ -87,7 +80,7 @@ all_scores["z_mean4"] = (all_scores["z_imp"]  + all_scores["z_zero"] +
                           all_scores["z_boot"] + all_scores["z_shap"]) / 4
 all_scores = all_scores.set_index("feature_name")
 
-# ── Recompute clusters (same threshold as pipeline) ───────────────────────────
+# Recompute clusters (same threshold as pipeline)
 print("Clustering 153 features (|r|>0.80)...")
 feat_df = pd.DataFrame(X_all, columns=feat_names)
 corr    = feat_df.corr(method="pearson")
@@ -107,12 +100,12 @@ all_scores["cluster_size"] = all_scores.groupby("cluster_id")["cluster_id"].tran
 
 all_sc_ri = all_scores.reset_index()   # has column "feature_name"
 
-# ── Strategy A: pick by most negative delta_imp (current) ─────────────────────
+# Strategy A: pick by most negative delta_imp (current)
 stratA_feats = (all_sc_ri.sort_values("delta_imp", ascending=True)
                 .groupby("cluster_id").first()
                 .reset_index()["feature_name"].tolist())
 
-# ── Strategy B: pick by highest Z_mean4 (new) ─────────────────────────────────
+# Strategy B: pick by highest Z_mean4 (new)
 stratB_feats = (all_sc_ri.sort_values("z_mean4", ascending=False)
                 .groupby("cluster_id").first()
                 .reset_index()["feature_name"].tolist())
@@ -135,7 +128,7 @@ for cid in range(1, n_clust + 1):
         print(f"  Cluster {cid:2d} (size={sz}): A={fA:<45} Z={zA:+.2f}  →  "
               f"B={fB:<45} Z={zB:+.2f}")
 
-# ── Train RF with both strategies ─────────────────────────────────────────────
+# Train RF with both strategies
 idx = np.arange(len(y))
 tr_idx, te_idx = train_test_split(idx, test_size=TEST_SIZE, random_state=SEED)
 y_tr, y_te = y[tr_idx], y[te_idx]
@@ -158,7 +151,7 @@ print("\n── RF results ─────────────────�
 rA_hat, rA_r, rA_rho, rA_mae, rA_imp = train_rf(stratA_feats, "Strategy A (imputation)")
 rB_hat, rB_r, rB_rho, rB_mae, rB_imp = train_rf(stratB_feats, "Strategy B (Z_mean4)  ")
 
-# ── Train DL with both strategies ─────────────────────────────────────────────
+# Train DL with both strategies
 def build_dl(n_in):
     inp = tf.keras.Input(shape=(n_in,))
     x = inp
@@ -210,7 +203,7 @@ print(f"  DL  Strategy B (Z_mean4)     {dB_r:>10.4f} {dB_rho:>11.4f} {dB_mae:>8.
 print(f"  DL  Δr (B−A)                 {dB_r-dA_r:>+10.4f}")
 print(f"{'='*65}")
 
-# ── Learning curve for Strategy B ─────────────────────────────────────────────
+# Learning curve for Strategy B
 print("\nLearning curve — Strategy B (Z_mean4 order)...")
 scoresB = (all_scores.reset_index()
            .sort_values("z_mean4", ascending=False)
@@ -233,12 +226,10 @@ for n in range(1, n_clust + 1):
     curve_rA.append(r_a); curve_rhoA.append(rho_a)
     curve_rB.append(r_b); curve_rhoB.append(rho_b)
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE
-# ─────────────────────────────────────────────────────────────────────────────
 fig, axes = plt.subplots(2, 2, figsize=(22, 16))
 
-# ── A: learning curve comparison ─────────────────────────────────────────────
+# A: learning curve comparison
 ax = axes[0, 0]
 x  = range(1, n_clust + 1)
 ax.plot(x, curve_rA, color="#2980b9", linewidth=2.2,
@@ -258,7 +249,7 @@ ax.set_title("Learning curve: Strategy A vs B\n(same Z_mean4 ordering, different
 ax.legend(fontsize=10); ax.grid(alpha=0.2)
 for sp in ["top","right"]: ax.spines[sp].set_visible(False)
 
-# ── B: bar chart — 4 models ───────────────────────────────────────────────────
+# B: bar chart — 4 models
 ax2 = axes[0, 1]
 labels_b = ["RF\nStrat A\n(imputation)", "RF\nStrat B\n(Z_mean4)",
             "DL\nStrat A\n(imputation)", "DL\nStrat B\n(Z_mean4)"]
@@ -278,7 +269,7 @@ ax2.set_title(f"Strategy A vs B — RF and DL\n"
 ax2.grid(axis="y", alpha=0.25)
 for sp in ["top","right"]: ax2.spines[sp].set_visible(False)
 
-# ── C: scatter true vs predicted — best RF ───────────────────────────────────
+# C: scatter true vs predicted — best RF
 best_rf_hat  = rB_hat if rB_r >= rA_r else rA_hat
 best_rf_r    = max(rA_r, rB_r)
 best_rf_lab  = "B (Z_mean4)" if rB_r >= rA_r else "A (imputation)"
@@ -291,7 +282,7 @@ ax3.set_title(f"RF best strategy ({best_rf_lab})  r={best_rf_r:.4f}", fontsize=1
 ax3.grid(alpha=0.2)
 for sp in ["top","right"]: ax3.spines[sp].set_visible(False)
 
-# ── D: which features changed between strategies ─────────────────────────────
+# D: which features changed between strategies
 ax4 = axes[1, 1]
 changed_clusters = []
 for cid in range(1, n_clust + 1):

@@ -1,8 +1,4 @@
-"""
-Visualise the 41 feature clusters:
-  Panel A — dendrogram (cut line at |r|=0.80)
-  Panel B — cluster size bar chart, coloured by representative's group
-  Panel C — heatmap of representative × representative correlation
+"""Visualize feature correlation clusters and representatives.
 """
 from __future__ import annotations
 import sys
@@ -37,7 +33,7 @@ GROUP_COLOR = {
     "unknown":             "#7f8c8d",
 }
 
-# ── Load ──────────────────────────────────────────────────────────────────────
+# Load
 print("Loading...")
 df_raw = read_features(str(FEATURES_CSV))
 cfg    = DataConfig(features_file=str(FEATURES_CSV), true_score_name="dseq_from_true",
@@ -57,9 +53,7 @@ labels = fcluster(Z_link, t=0.20, criterion="distance")
 cl = pd.read_csv(ABL_DIR / "cluster_assignments_full.csv")
 reps = cl[cl["is_rep"]].copy().sort_values("cluster_id")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 1 — Dendrogram
-# ─────────────────────────────────────────────────────────────────────────────
 print("Drawing dendrogram...")
 fig1, ax = plt.subplots(figsize=(22, 10))
 
@@ -109,9 +103,7 @@ plt.savefig(OUT_DIR / "cluster_dendrogram.png", dpi=150, bbox_inches="tight")
 plt.close()
 print("Saved: cluster_dendrogram.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 2 — Cluster summary bar chart
-# ─────────────────────────────────────────────────────────────────────────────
 print("Drawing cluster summary...")
 cl_sizes = (cl.groupby("cluster_id")
              .agg(size=("feature_name","count"))
@@ -190,9 +182,7 @@ plt.savefig(OUT_DIR / "cluster_summary.png", dpi=150, bbox_inches="tight")
 plt.close()
 print("Saved: cluster_summary.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FIGURE 3 — heatmap of 41 reps × 41 reps correlation
-# ─────────────────────────────────────────────────────────────────────────────
 print("Drawing representative heatmap...")
 rep_list = reps.sort_values("z_mean4", ascending=False)["representative"].tolist()
 rep_corr = corr.loc[rep_list, rep_list]
