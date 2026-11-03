@@ -18,7 +18,7 @@ cp analysis/04_pair_counts/my_new_feature.py .
 # Optional: C++ feature tool (skip with SKIP_CPP=1)
 if [[ "${SKIP_CPP:-0}" != "1" ]]; then
   git submodule update --init model/sp_alternative_cpp
-  git -C model/sp_alternative_cpp apply --whitespace=nowarn ../../patches/sp_alternative_cpp_local_changes.patch || true
+  # Pair-count C++ sources live under analysis/04_pair_counts/pipeline_plugins/ (no patch file needed)
   cp -R analysis/04_pair_counts/pipeline_plugins/cpp/. model/sp_alternative_cpp/
 fi
 

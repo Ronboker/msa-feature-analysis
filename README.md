@@ -16,7 +16,7 @@ pip install -r requirements.txt
 export PYTHONPATH="$(pwd)/sp_alternative_fixed:$PYTHONPATH"
 ```
 
-`./setup.sh` points the experiments at **`sp_alternative_fixed/`** (Nimrod’s model code with our few bug fixes already inside). You do **not** need to apply a patch yourself.
+`./setup.sh` points the experiments at **`sp_alternative_fixed/`** (Nimrod’s model code with our few bug fixes already inside).
 
 Small data samples: `data/samples/`.  
 Full tables (~6 GB) are not in git — see `data/README.md`.
@@ -48,11 +48,10 @@ msa-feature-analysis/
 │   ├── 05_consistency/       # Ron feature
 │   └── 06_within_aligner/    # §4.6 within-aligner / two-stage scripts
 ├── merge_feature/            # heavy trainings (indel_experiment, …)
-├── ridge_matrix/
+├── ridge_matrix/             # symlink → analysis/03_linear_models/
 ├── report_scripts/
 ├── data/samples/
 ├── results/ , figures/
-├── patches/                  # optional history vs Nimrod’s GitHub
 └── exploratory/gnn/
 ```
 
@@ -69,7 +68,7 @@ We keep that code here as **`sp_alternative_fixed/`**, with a few bug fixes alre
 2. **ListNet / approx-NDCG** — weighted the worst MSAs instead of the best  
 3. **Within-aligner training** — aligner labels were not filtered to train/validation families  
 
-`patches/` only documents those changes against Nimrod’s public repo. You don’t need it to run anything.
+No separate patch step — the fixed tree is what you run.
 
 **Our own work:** analyses, 231 pair counts, consistency features, experiment scripts, results/figures.
 

@@ -11,5 +11,3 @@ Fixes inside:
 
 After `./setup.sh` in the repo root, `../sp_alternative` is a symlink here so
 `merge_feature` scripts find the code.
-
-You do not need to apply anything from `../patches/` to use this folder.
