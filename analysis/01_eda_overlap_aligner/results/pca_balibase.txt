@@ -1,0 +1,15 @@
+PCA on balibase (Model D features rank-scaled in family, 150 non-constant features, 14160 training MSAs)
+components needed: 80% of the variance 4, 90% 16, 95% 31
+PC1 explains 62.6%, PC2 10.4%
+PC1 top features: sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-1, sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-1, sp_HENIKOFF_with_gaps_PAM250_GO_-10_GE_-1, sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-1, sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-0.5
+PC2 top features: k_mer_average_K20, k_mer_average_K10, kmer_sum_of_top_10_K20, kmer_sum_of_top_10_K10, k_mer_max_K20
+
+Ridge, within-family Spearman on test families:
+  all features: 0.873
+  first   1 components: 0.801
+  first   2 components: 0.821
+  first   5 components: 0.859
+  first  10 components: 0.862
+  first  20 components: 0.863
+  first  40 components: 0.868
+  first  80 components: 0.874

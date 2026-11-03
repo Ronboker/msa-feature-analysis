@@ -1,0 +1,26 @@
+Boruta on orthomam (Model D features, 60 MSAs per family, 30 rounds, seed 1)
+confirmed 139, tentative 8, rejected 6 of 153
+random forest, within-family Spearman on test families: all features 0.935, confirmed only 0.936
+
+top 20 by hits:
+                       feature  hits    status
+     sp_mismatch_norm_BLOSUM62    30 confirmed
+  sp_norm_BLOSUM62_GO_-6_GE_-1    30 confirmed
+         sp_PAM250_GO_-6_GE_-1    30 confirmed
+   sp_norm_PAM250_GO_-10_GE_-1    30 confirmed
+        sp_PAM250_GO_-10_GE_-1    30 confirmed
+  sp_norm_PAM250_GO_-6_GE_-0.5    30 confirmed
+       sp_PAM250_GO_-6_GE_-0.5    30 confirmed
+ sp_norm_PAM250_GO_-10_GE_-0.5    30 confirmed
+      sp_PAM250_GO_-10_GE_-0.5    30 confirmed
+       sp_mismatch_norm_PAM250    30 confirmed
+            sp_mismatch_PAM250    30 confirmed
+          sp_match_norm_PAM250    30 confirmed
+               sp_match_PAM250    30 confirmed
+sp_norm_BLOSUM62_GO_-6_GE_-0.2    30 confirmed
+     sp_BLOSUM62_GO_-6_GE_-0.2    30 confirmed
+    sp_BLOSUM62_GO_-10_GE_-0.2    30 confirmed
+       sp_BLOSUM62_GO_-6_GE_-1    30 confirmed
+             sp_mismatch_count    30 confirmed
+ sp_norm_BLOSUM62_GO_-10_GE_-1    30 confirmed
+      sp_BLOSUM62_GO_-10_GE_-1    30 confirmed
