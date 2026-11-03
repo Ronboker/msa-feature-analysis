@@ -1,24 +1,10 @@
-"""
-Step 1: learn a substitution matrix from the 210 amino-acid pair features with Ridge regression.
-
-Question: if we let the data choose a score for every amino-acid pair (instead of BLOSUM62),
-what scores come out, and how similar are they to BLOSUM62 / PAM250?
-
-Setup (mirrors Model 2's question = ranking MSAs *inside* a family):
-  - features = per-pair frequencies (count / total pairs in the MSA), plus gap-pair frequencies,
-    plus sp_go / sp_ge (gap opening / extension) as per-pair rates
-  - label = dseq_from_true (distance from true MSA; lower = better)
-  - everything is demeaned per family (code1), so the model only learns within-family differences
-  - alpha chosen by 5-fold GroupKFold over families
-LASSO version (same data, same family-split CV) -> lasso_results.txt, lasso_matrix.csv, lasso_path.png, lasso_vs_ridge.png
-"""
 import sys, time, numpy as np, pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
 from Bio.Align import substitution_matrices
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "../../csv/merged_features_ordered.csv"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "../csv/merged_features_ordered.csv"
 OUT = "."
 LABEL, FAM = "dseq_from_true", "code1"
 t0 = time.time()
@@ -92,7 +78,7 @@ def cv_eval(idx, alphas):
     return a, r2, within_family_spearman(pred), XtX, Xty
 
 
-# LASSO on standardized pair features (coordinate descent on the Gram matrix)
+# LASSO on standardized pair features (coordinate descent on the Gram matrix) ----------------
 cols = aa_pairs + gap_pairs + extra
 idx = [col[c] for c in cols]
 XtX, Xty = fam_stats(idx)

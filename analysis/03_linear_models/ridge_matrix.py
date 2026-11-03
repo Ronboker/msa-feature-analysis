@@ -18,7 +18,7 @@ from sklearn.model_selection import GroupKFold
 from Bio.Align import substitution_matrices
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "../../csv/merged_features_ordered.csv"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "../csv/merged_features_ordered.csv"
 OUT = "."
 LABEL, FAM = "dseq_from_true", "code1"
 t0 = time.time()

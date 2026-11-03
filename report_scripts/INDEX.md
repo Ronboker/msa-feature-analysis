@@ -6,7 +6,7 @@ By default it only re-runs the analysis on saved runs (minutes). With `--retrain
 ## Which code to use
 
 - **Model code:** `sp_alternative_fixed/` in this repo = Nimrod’s MSA-DL code with our few fixes already inside (RankNet sign, ListNet/NDCG direction, aligner mask for within-aligner training). After `./setup.sh`, `./sp_alternative` is a symlink to that folder. You do **not** need to apply a patch to run.
-- **Experiment code:** `merge_feature/indel_experiment/` and `ridge_matrix/`.  
+- **Experiment code:** `merge_feature/indel_experiment/` and `analysis/03_linear_models/` (also linked as `ridge_matrix/`).  
   Ron’s features: `analysis/04_pair_counts/`, `analysis/05_consistency/` (also linked as `merge_feature/consistency`).  
   Folder order under `analysis/` follows report §4 — see `analysis/README.md`.
 - **Data:** full CSVs stay outside git (~6 GB). On Ron’s machine they lived under `LAB1/csv/`; put them in `csv/` at the repo root (or keep the old `LAB1/csv` layout). Samples: `data/samples/`.

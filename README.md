@@ -30,7 +30,7 @@ Full tables (~6 GB) are not in git — see `data/README.md`.
 | **231 pair counts** (Ron) | `analysis/04_pair_counts/my_new_feature.py` |
 | **Consistency features** (Ron) | `analysis/05_consistency/` |
 | Main trainings | `merge_feature/indel_experiment/` — `python run_batch.py list` |
-| Ridge / LASSO (§4.3) | `ridge_matrix/` (also thin mirror in `analysis/03_linear_models/`) |
+| Ridge / LASSO (§4.3) | `analysis/03_linear_models/` (`ridge_matrix/` symlink) |
 
 Report names: **D** = all 153 features; **E** = D without the 12 substitution-only SoP, plus 231 pair counts. See `report_scripts/INDEX.md`.
 

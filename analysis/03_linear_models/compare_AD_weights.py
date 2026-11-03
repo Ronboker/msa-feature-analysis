@@ -1,19 +1,6 @@
-"""
-Linear (Ridge) counterpart of the network experiment A vs D, on the exact feature sets of
-csv/Model_A.csv and csv/Model_D.csv (same 544,637 MSAs, label dseq_from_true), plus clean controls:
-  A  = 65 base + 4 indel (sp_go/_norm, sp_ge/_norm) + 231 pair counts           (300)  -- Model_A.csv
-  D  = 65 base + all 88 SoP columns                                             (153)  -- Model_D.csv
-  E  = 65 base + 4 indel + sp_match/mismatch for BLOSUM62 and PAM250             (73)  -- A with matrices instead of pairs
-  I  = 65 base + 4 indel + sp_match_count + sp_mismatch_count (identical / different)  (71)
-  N  = 65 base + 4 indel  (no substitution information)                          (69)
-Two questions, like the two network models:
-  within-family (features & label centred per family, ~Model 2): mean within-family Spearman
-  global (no per-family centring, ~Model 1): Pearson over all test MSAs + mean within-family Spearman
-All features standardized; Ridge alpha chosen by 5-fold CV split by family.
-"""
 import time, numpy as np, pandas as pd
 t0 = time.time()
-CSV = "../../csv/"
+CSV = "../csv/"
 meta = {"code", "code1", "aligner", "ssp_from_true", "dseq_from_true", "dpos_from_true"}
 A = [c for c in pd.read_csv(CSV + "Model_A.csv", nrows=0).columns if c not in meta]
 D = [c for c in pd.read_csv(CSV + "Model_D.csv", nrows=0).columns if c not in meta]
