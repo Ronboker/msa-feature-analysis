@@ -26,10 +26,11 @@ Full tables (~6 GB) are not in git — see `data/README.md`.
 | What you want | Go here |
 |---|---|
 | Numbers from the written report | `report_scripts/` (start with `INDEX.md`) |
-| Main experiments | `merge_feature/indel_experiment/` — `python run_batch.py list` |
-| Ridge / LASSO | `ridge_matrix/` |
-| Feature importance / SBFE | `analysis/01_*`, `analysis/02_*` (often from `sp_alternative_fixed/results_analyzer/` after setup) |
-| Pair counts for one MSA | `analysis/03_pair_count_feature/pair_counts/my_new_feature.py` |
+| Code ordered like the report (§4) | `analysis/` — see `analysis/README.md` |
+| **231 pair counts** (Ron) | `analysis/04_pair_counts/` |
+| **Consistency features** (Ron) | `analysis/05_consistency/` |
+| Main trainings | `merge_feature/indel_experiment/` — `python run_batch.py list` |
+| Ridge / LASSO (§4.3) | `ridge_matrix/` (also thin mirror in `analysis/03_linear_models/`) |
 
 Report names: **D** = all 153 features; **E** = D without the 12 substitution-only SoP, plus 231 pair counts. See `report_scripts/INDEX.md`.
 
@@ -38,14 +39,20 @@ Report names: **D** = all 153 features; **E** = D without the 12 substitution-on
 ```
 msa-feature-analysis/
 ├── setup.sh
-├── sp_alternative_fixed/    # Nimrod’s code + our fixes (this is what you run)
-├── analysis/                # our parts 1–2 + pair-count plugin
-├── merge_feature/           # main report experiments
+├── sp_alternative_fixed/     # Nimrod’s code + our fixes (this is what you run)
+├── analysis/                 # ordered like report §4.1 → §4.6
+│   ├── 01_eda_overlap_aligner/
+│   ├── 02_feature_selection/
+│   ├── 03_linear_models/
+│   ├── 04_pair_counts/       # Ron feature
+│   ├── 05_consistency/       # Ron feature
+│   └── 06_within_aligner/    # pointer to experiment runners
+├── merge_feature/            # heavy trainings (indel_experiment, …)
 ├── ridge_matrix/
 ├── report_scripts/
 ├── data/samples/
 ├── results/ , figures/
-├── patches/                 # optional: record of what we changed vs Nimrod’s GitHub
+├── patches/                  # optional history vs Nimrod’s GitHub
 └── exploratory/gnn/
 ```
 

@@ -1,9 +1,4 @@
-# Part 3 — pair-count feature
-
-**Report / full experiments:** `merge_feature/indel_experiment/` (`python run_batch.py list`),
-`merge_feature/consistency/`, and `report_scripts/INDEX.md`.
-
-**This folder keeps:**
+# §4.4 + §3.2.2 — Pair counts (Ron)
 
 | Path | Role |
 |---|---|
@@ -12,4 +7,5 @@
 | `merge_ksenia_features.py` | Join pair counts onto the OrthoMaM table |
 | `indel_experiment/` | Thin fair A–D runners (5 seeds) for smoke tests |
 
-Early pilots live under `merge_feature/` only.
+Full trainings: `merge_feature/indel_experiment/` (`python run_batch.py list`).  
+Report replay: `report_scripts/r4_4_*.py`.

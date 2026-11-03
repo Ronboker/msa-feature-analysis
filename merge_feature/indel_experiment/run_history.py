@@ -54,7 +54,7 @@ DATASETS = {   # same files as run_fair.py
     "model_d_subst2pairs": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2pairs.csv",
     "model_d_unw2pairs": f"{CSV_DIR}/replace_unw16_sop/Model_D_unw2pairs.csv",
     "model_d_subst2dayhoff": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2dayhoff.csv",
-    # Step C (23 Oct): + 3 GUIDANCE-type consistency columns (merge_feature/consistency/build_consistency_csv.py)
+    # Step C (23 Oct): + 3 GUIDANCE-type consistency columns (analysis/05_consistency/build_consistency_csv.py)
     "model_d_cons": f"{CSV_DIR}/consistency/Model_D_cons.csv",     # Model D + consistency (156 features)
     "model_e_cons": f"{CSV_DIR}/consistency/Model_E_cons.csv",     # Model E + consistency (375 features)
     # BAliBASE (empirical, 294 families; trained SEPARATELY as in the paper; empirical=True = no taxa balancing)
