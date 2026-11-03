@@ -8,4 +8,4 @@
 | `indel_experiment/` | Thin fair A–D runners (5 seeds) for smoke tests |
 
 Full trainings: `merge_feature/indel_experiment/` (`python run_batch.py list`).  
-Report replay: `report_scripts/r4_4_*.py`.
+Report replay: `report_scripts/4.4_pair_counts/`.

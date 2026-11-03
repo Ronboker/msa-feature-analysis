@@ -19,16 +19,15 @@ Data: simulated OrthoMaM families (340 families, about 545k MSAs, true alignment
 |---|---|---|---|
 | 3.1 Data | The feature tables and how they were built | - | `data/README.md`, `merge_feature/indel_experiment/build_*.py`, `merge_feature/pairs_balibase/` |
 | 3.2 Features, 3.4.1 Models | The original features, the 231 pair counts, Model 1 / Model 2 | - | `model/` (see `model/CHANGES.md`) |
-| 4.1 | How are the 153 features related? Correlation clustering (d = 1 - \|r\|, cut at 0.3), how much the aligner explains (eta squared), features whose sign changes between aligners | `4.1_exploratory_data_analysis/` | `merge_feature/indel_experiment/cluster_check/`, `aligner_analysis.py`, `within_aligner_features.py` |
-| 4.2 | How many features are needed? Backward elimination with retraining | `4.2_backward_elimination/` | `analysis/02_feature_reduction/sequential_elimination_full.py` |
-| 4.3 | What do the 210 amino-acid pair counts encode? Ridge / LASSO learned substitution matrix vs BLOSUM62; overfitting checks (Optuna, learning curve, random forest) | `4.3_linear_models/` | `ridge_matrix/`, `run_optuna.py`, `learning_curve.py`, `run_rf.py` |
-| 4.4 | Can 231 residue-pair counts replace the SoP features? Feature sets A-E on simulated and empirical data; do gaps facing core residues mark a bad MSA? | `4.4_pair_counts/` | `run_fair.py`, `run_history.py`, `build_balibase_tables.py`, `gap_*.py`, `ridge_b_vs_btotal.py` |
-| 4.5 | Does a GUIDANCE-like consistency score (agreement with the other alternative MSAs) help? | `4.5_consistency/` | `merge_feature/consistency/` |
-| 4.6 | Better ranking inside one aligner: within-aligner training, one model per aligner, ranking losses, and a two-stage pipeline (Model 2 picks the aligner, the aligner's model picks the MSA) | `4.6_within_aligner/` | `run_history.py --within-aligner`, `two_part_pick_al.py` |
+| 4.1 | How are the 153 features related? Correlation clustering (d = 1 - \|r\|, cut at 0.3), how much the aligner explains (eta squared), features whose sign changes between aligners | `4.1_exploratory_data_analysis/` | `analysis/01_eda_overlap_aligner/`, `merge_feature/indel_experiment/cluster_check/`, `aligner_analysis.py`, `within_aligner_features.py` |
+| 4.2 | How many features are needed? Backward elimination with retraining | `4.2_backward_elimination/` | `analysis/02_feature_selection/sequential_elimination_full.py` |
+| 4.3 | What do the 210 amino-acid pair counts encode? Ridge / LASSO learned substitution matrix vs BLOSUM62; overfitting checks (Optuna, learning curve, random forest) | `4.3_linear_models/` | `ridge_matrix/` (copy in `analysis/03_linear_models/`), `run_optuna.py`, `learning_curve.py`, `run_rf.py` |
+| 4.4 | Can 231 residue-pair counts replace the SoP features? Feature sets A-E on simulated and empirical data; do gaps facing core residues mark a bad MSA? | `4.4_pair_counts/` | `analysis/04_pair_counts/`, `run_fair.py`, `run_history.py`, `build_balibase_tables.py`, `gap_*.py`, `ridge_b_vs_btotal.py` |
+| 4.5 | Does a GUIDANCE-like consistency score (agreement with the other alternative MSAs) help? | `4.5_consistency/` | `analysis/05_consistency/` |
+| 4.6 | Better ranking inside one aligner: within-aligner training, one model per aligner, ranking losses, and a two-stage pipeline (Model 2 picks the aligner, the aligner's model picks the MSA) | `4.6_within_aligner/` | `run_history.py --within-aligner`, `two_part_pick_al.py` (see `analysis/06_within_aligner/`) |
 | Table 7, Figures 1-11 | Each model's own values; all figures | `table7_model_values.py`, `figures_all.py` | `report_scripts/figures/` |
 
-Before these, `analysis/01_feature_importance/` ranked the features of the pre-trained model (ablation, SHAP, bootstrap);
-it is the starting point of the project, not a section of the report.
+The folders in `analysis/` and `results/` are numbered in the same order, 01 = 4.1 to 06 = 4.6 (see `analysis/README.md`).
 
 Every model comparison uses the same family split and 10 seeds, and is tested three ways: a paired t-test over seeds
 (`compare_10seeds.py`), a family bootstrap with 2,000 resamples (`family_bootstrap.py`) and, for "no difference" claims,
@@ -50,15 +49,19 @@ msa-feature-analysis/
 │   └── figures/                  #   the scripts that draw the report figures
 ├── merge_feature/
 │   ├── indel_experiment/         # the main experiments: building the tables, trainings, statistics; saved results in results/
-│   ├── consistency/              # the consistency scores (report 4.5)
+│   ├── consistency/              # link to analysis/05_consistency (kept for the older scripts)
 │   ├── pairs_balibase/           # pair counts for the BAliBASE MSAs (read from the lab server)
 │   ├── gnn_poc/                  # graph neural network proof of concept (exploratory, not in the report)
 │   └── ...                       # the first pair-count experiments (ron_feature_experiment*, no_sop_experiment, run_on_*.py)
 ├── ridge_matrix/                 # Ridge / LASSO learned substitution matrix (report 4.3)
-├── analysis/
-│   ├── 01_feature_importance/    # ablation, SHAP, bootstrap and clustering of the pre-trained model
-│   └── 02_feature_reduction/     # cluster representatives, backward elimination (SBFE), LOFO
-├── results/                      # result tables of parts 01-02
+├── analysis/                     # numbered like the report sections (see analysis/README.md)
+│   ├── 01_eda_overlap_aligner/   # 4.1: ablation, SHAP, bootstrap and clustering of the pre-trained model
+│   ├── 02_feature_selection/     # 4.2: cluster representatives, backward elimination (SBFE), LOFO
+│   ├── 03_linear_models/         # 4.3: a copy of the Ridge / LASSO scripts of ridge_matrix/
+│   ├── 04_pair_counts/           # 4.4: the pair-count feature, the first A-D runners
+│   ├── 05_consistency/           # 4.5: the consistency scores
+│   └── 06_within_aligner/        # 4.6: points to merge_feature/indel_experiment/
+├── results/                      # result tables of analysis/, same numbering
 ├── figures/                      # figures of part 01
 └── data/                         # small samples of every table (see data/README.md)
 ```

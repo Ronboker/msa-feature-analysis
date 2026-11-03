@@ -11,8 +11,8 @@ ROOT = HERE.parents[1]                              # .../msa-feature-analysis
 LAB1 = ROOT.parent                                  # .../LAB1 (csv/ with the feature tables)
 CLUSTER_CHECK = ROOT / "merge_feature" / "indel_experiment" / "cluster_check"   # cluster_check.py outputs
 IE_RESULTS = ROOT / "merge_feature" / "indel_experiment" / "results"
-FEATURE_IMPORTANCE = ROOT / "results" / "01_feature_importance"
-SBFE = ROOT / "results" / "02_feature_reduction" / "sbfe_full" / "seed_1234"
+FEATURE_IMPORTANCE = ROOT / "results" / "01_eda_overlap_aligner"
+SBFE = ROOT / "results" / "02_feature_selection" / "sbfe_full" / "seed_1234"
 THE_DATA = LAB1 / "csv" / "the data"
 
 GREY, BLUE, LIGHT, DARK = "#9AA0A6", "#2E5F99", "#D5DAE1", "#3C4043"

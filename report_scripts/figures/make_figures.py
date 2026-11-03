@@ -129,7 +129,7 @@ cb = fig.colorbar(im, ax=ax, fraction=.04)
 cb.set_label("Spearman ρ with d_seq (+ = higher value, worse MSA)")
 save(fig, "fig05_sign_flips.png")
 
-# ---- Figure 6: feature importance of the pre-trained model (analysis/01_feature_importance)
+# ---- Figure 6: feature importance of the pre-trained model (analysis/01_eda_overlap_aligner)
 u = pd.read_csv(FEATURE_IMPORTANCE / "unified_scores.csv").sort_values("unified_score", ascending=False).head(20)[::-1]
 fig, ax = plt.subplots(figsize=(7, 5.4))
 c = [BLUE if a == "consensus_important" else GREY for a in u.agreement]

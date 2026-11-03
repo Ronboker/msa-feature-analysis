@@ -25,7 +25,7 @@ header = pd.read_csv(SRC, nrows=0).columns
 feats = [c for c in header if c not in DROP]
 df = pd.read_csv(SRC, usecols=feats + ["code1"], dtype={f: np.float32 for f in feats} | {"code1": str})
 print(ds, len(df), "rows", df.code1.nunique(), "families", len(feats), "features", flush=True)
-orig = pd.read_csv("../../../results/01_feature_importance/cluster_assignments_full.csv")
+orig = pd.read_csv("../../../results/01_eda_overlap_aligner/cluster_assignments_full.csv")
 orig = orig.set_index("feature_name")["cluster_id"]
 
 

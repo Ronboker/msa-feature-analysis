@@ -33,6 +33,10 @@ __pycache__/
 /merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_348262.csv
 /merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_23410.csv
 
+# Caches rebuilt by the consistency scripts
+/analysis/**/cache/
+/analysis/**/cache_*/
+
 # Backup copies of edited scripts (kept on the Mac only)
 *.bak*
 
