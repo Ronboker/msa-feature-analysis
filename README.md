@@ -39,7 +39,7 @@ Report names: **D** = all 153 features; **E** = D without the 12 substitution-on
 ```
 msa-feature-analysis/
 ├── setup.sh
-├── sp_alternative_fixed/     # Nimrod’s code + our fixes (this is what you run)
+├── sp_alternative_fixed/     # Nimrod’s code + my fixes
 ├── analysis/                 # ordered like report §4.1 → §4.6
 │   ├── 01_eda_overlap_aligner/
 │   ├── 02_feature_selection/
