@@ -5,8 +5,7 @@ Result: The best MSA of a family is BAli-Phy's in 99.7% of simulated families (3
 Reads: LAB1/csv/the data/*_features_w_aligner_090426.csv
 Writes: report_scripts/results/best_msa_aligner.txt
 
-Run: python r4_1_3_best_msa_aligner.py            (analysis only, uses the saved runs)
-     python r4_1_3_best_msa_aligner.py --retrain  (also repeats the trainings; hours)
+Run: python r4_1_3_best_msa_aligner.py   (no training needed)
 """
 from _run import *
 

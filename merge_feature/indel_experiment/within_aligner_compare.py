@@ -1,19 +1,20 @@
 """
-Step A evaluation (23 Oct): within-aligner Model 2 (run_history.py --within-aligner, tag *_wa_hist)
-vs the normal Model 2 of the same feature set, on the SAME seeds (= same test families). No training.
+Compares two trained models inside each aligner (report 4.1.3, 4.6, Table 4), on the same seeds
+(= same test families). No training.
 
-Per test MSA-batch (family), from the saved predictions + raw d_seq:
-  - Spearman(prediction, d_seq) inside each aligner (the target of Step A; BAli-Phy was .489 for Model D)
+Per test MSA-batch (family), from the saved predictions and the true d_seq:
+  - Spearman(prediction, d_seq) inside each aligner (for Model D, BAli-Phy was 0.489)
   - pick-the-best inside each aligner: % batches where the model's pick among that aligner's MSAs is closer
-    to the reference than the SoP pick among the same MSAs (paper method restricted to one aligner),
+    to the reference than the SoP pick among the same MSAs (the paper's measure, restricted to one aligner),
     and the d_seq of that pick
-  - overall pick-the-best over all MSAs (paper metric): % closer than the SoP pick, d_seq of the pick
+  - pick-the-best over all MSAs (the paper's measure): % closer than the SoP pick, d_seq of the pick
 Paired t-test over seeds (|t| > 2.78 for 5 seeds, 2.26 for 10).
-Writes only new files: results/within_aligner/<base>__<new>.csv / .txt
+Writes results/within_aligner/<base>__<new>.csv / .txt
+
 Usage: python within_aligner_compare.py model_d_hist model_d_wa_hist
-       python within_aligner_compare.py model_d_wa_{al}only_hist model_d_subst2pairs_wa_{al}only_hist   (Step A3)
-Note: for Step A3 (separate models per aligner) the overall pick across aligners (closer_all, dseq_pick_all) is not
-meaningful - the 4 models' scores are not on one scale. Use the per-aligner rows.
+       python within_aligner_compare.py model_d_wa_{al}only_hist model_d_subst2pairs_wa_{al}only_hist
+A tag with {al} means one model per aligner: the 4 models are read together. For those, the pick across
+aligners (closer_all, dseq_pick_all) is not meaningful, since the 4 models' scores are not on one scale.
 """
 import glob
 import re
@@ -28,19 +29,20 @@ LAB = Path(__file__).resolve().parents[3]
 SRC = LAB / "csv" / "Model_D.csv"
 TRUE, SOP, PRED = "dseq_from_true", "sp_BLOSUM62_GO_-10_GE_-0.5", "predicted_score"
 ALIGNERS = ["mafft", "prank", "muscle", "baliphy"]
-OUT = Path("results/within_aligner"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path("results/within_aligner")
+OUT.mkdir(parents=True, exist_ok=True)
 BASE, NEW = sys.argv[1], sys.argv[2]
 
 truth = pd.concat([pd.read_csv(f, usecols=["code1", "code", TRUE, SOP, "aligner"],
                                dtype={"code1": str, "code": str, "aligner": str})
-                   for f in (SRC, LAB / "the data" / "balibase_features_w_aligner_090426.csv")],   # + BAliBASE (24 Oct)
+                   for f in (SRC, LAB / "the data" / "balibase_features_w_aligner_090426.csv")],   # OrthoMaM + BAliBASE
                   ignore_index=True)
 truth = truth[truth["aligner"].isin(ALIGNERS)].dropna()
 
 
 def preds(tag):
-    """seed -> prediction file(s). A tag with {al} (Step A3, one model per aligner, e.g.
-    model_d_wa_{al}only_hist) gives the 4 per-aligner files of each seed; only seeds with all 4 are used."""
+    """seed -> prediction file(s). A tag with {al} (one model per aligner, e.g. model_d_wa_{al}only_hist)
+    gives the 4 per-aligner files of each seed; only seeds with all 4 are used."""
     if "{al}" in tag:
         per = [preds(tag.replace("{al}", a)) for a in ALIGNERS]
         return {s: [p[s] for p in per] for s in set.intersection(*[set(p) for p in per])}

@@ -1,9 +1,0 @@
-
-============================================================
-model_d_cons [model2] - overfitting check - random_state=12345
-============================================================
-/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
-  self._warn_if_super_not_called()
--> avg per-batch r  train=0.9569  val=0.9498  test=0.9574  | epochs 3 (best 3)
-
-Saved to results/model_d_cons_hist_quick.json

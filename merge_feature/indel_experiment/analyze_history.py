@@ -1,10 +1,10 @@
 """
-Summarise the overfitting check written by run_history.py (results/*_hist.json).
+Overfitting summary (report 4.3.3): reads the run_history.py results (results/*_hist.json).
 
 For every model (mean over its seeds): clean scores on train / validation / test families,
 the train-minus-validation and train-minus-test gaps (bigger gap = more overfitting),
 epochs trained (EarlyStopping) and the best epoch. Also draws the training curves.
-Writes only new files: results/overfitting_summary.csv, results/overfitting_curves.png.
+Writes results/overfitting_summary.csv, results/overfitting_per_run.csv, results/overfitting_curves.png
 """
 import glob
 import json
@@ -27,7 +27,7 @@ METRICS = ["avg_per_msa_corr", "pearson_r", "top50_percentage", "mse"]
 
 files = {Path(f).name[:-len("_hist.json")]: json.loads(Path(f).read_text()) for f in glob.glob("results/*_hist.json")}
 if not files:
-    raise SystemExit("no results/*_hist.json yet - run run_history.sh first")
+    raise SystemExit("no results/*_hist.json yet - run run_history.py first")
 names = [n for n in ORDER if n in files] + sorted(n for n in files if n not in ORDER)
 
 rows = []
@@ -62,7 +62,9 @@ show = pd.DataFrame({
 print(show.round(4).to_string())
 print("\ngap tr-val = train score minus validation score of the same network (bigger = more overfitting).")
 
-ncol = min(5, len(names)); nrow = int(np.ceil(len(names) / ncol))
+# training curves, one panel per model
+ncol = min(5, len(names))
+nrow = int(np.ceil(len(names) / ncol))
 fig, axes = plt.subplots(nrow, ncol, figsize=(4 * ncol, 3.2 * nrow), squeeze=False)
 for ax in axes.flat[len(names):]:
     ax.axis("off")
@@ -73,8 +75,12 @@ for ax, n in zip(axes, names):
         ep = np.arange(1, len(h["loss"]) + 1)
         ax.plot(ep, h["loss"], color="#4C72B0", alpha=.7, label="train loss" if seed == list(files[n]["runs"])[0] else None)
         ax.plot(ep, h["val_loss"], color="#DD8452", alpha=.7, label="validation loss" if seed == list(files[n]["runs"])[0] else None)
-    ax.set_title(LABEL.get(n, n)); ax.set_xlabel("epoch"); ax.grid(alpha=.3)
-axes[0].set_ylabel("Keras loss"); axes[0].legend(fontsize=8)
+    ax.set_title(LABEL.get(n, n))
+    ax.set_xlabel("epoch")
+    ax.grid(alpha=.3)
+axes[0].set_ylabel("Keras loss")
+axes[0].legend(fontsize=8)
 fig.suptitle("Training curves (train loss includes dropout; one line per seed)")
-fig.tight_layout(); fig.savefig("results/overfitting_curves.png", dpi=130)
+fig.tight_layout()
+fig.savefig("results/overfitting_curves.png", dpi=130)
 print("written: results/overfitting_summary.csv, results/overfitting_per_run.csv, results/overfitting_curves.png")

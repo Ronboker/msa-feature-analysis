@@ -36,6 +36,11 @@ class DataConfig:
     number_of_msas_threshold_simulated: int = 1
     number_of_msas_threshold_empirical: int = 1
 
+    # When True, rows are sorted by family (code1) before splitting, so the test and
+    # validation families depend only on the family ids + random_state, not on the
+    # row order of the features file. Default False keeps the original behavior.
+    split_by_family_id: bool = False
+
 
 @dataclass(frozen=True)
 class FeatureConfig:

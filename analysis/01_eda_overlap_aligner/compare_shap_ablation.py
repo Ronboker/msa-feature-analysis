@@ -1,4 +1,10 @@
-"""Compare SHAP attributions with ablation deltas.
+"""
+Compare SHAP vs Ablation feature rankings.
+
+Outputs (in ablation_output/):
+  comparison_scatter.png   — scatter: SHAP rank vs Ablation rank for all 153 features
+  comparison_bump.png      — bump chart: top 30 features showing rank shift between methods
+  comparison_table.csv     — full table with both ranks + agreement score
 """
 from __future__ import annotations
 from pathlib import Path

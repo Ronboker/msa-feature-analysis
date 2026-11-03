@@ -9,7 +9,8 @@ import tensorflow as tf
 from scipy.stats import pearsonr
 from sklearn.metrics import mean_squared_error
 
-from dl_model.config.config import DataConfig, FeatureConfig, OutputConfig
+from dl_model.config.config import DataConfig, FeatureConfig, OutputConfig, ShapExplainConfig
+from dl_model.evaluation.shap_explain import run_shap_keras
 from dl_model.data_processing.io import read_features
 from dl_model.data_processing.preprocess import DatasetPreprocessor
 from dl_model.data_processing.features_selector import FeatureSelector
@@ -46,6 +47,10 @@ class PretrainedPredictConfig:
 
     # optional evaluation
     compute_metrics_if_possible: bool = True
+
+    # SHAP
+    shap_enabled: bool = False
+    shap_sample_n: int = 500
 
 
 def _load_scaler(path: str, scaler_type_features: str):
@@ -162,6 +167,20 @@ class PretrainedPredictor:
 
             if self.cfg.verbose:
                 print(f"[pretrained] metrics: mse={mse:.6f}, pearson_r={r:.4f}")
+
+        if self.cfg.shap_enabled:
+            if self.cfg.verbose:
+                print(f"[pretrained] running SHAP (sample_n={self.cfg.shap_sample_n})...")
+            X_named = pd.DataFrame(X_scaled, columns=feature_names_out, index=df.index)
+            run_shap_keras(
+                model, X_named,
+                out_dir=self.cfg.out_dir,
+                sample_n=self.cfg.shap_sample_n,
+                run_id=self.cfg.run_id,
+                test_df=df,
+            )
+            if self.cfg.verbose:
+                print(f"[pretrained] SHAP saved to: {self.cfg.out_dir}")
 
         return {
             "predictions_csv": str(Path(self.cfg.out_dir) / pred_filename),

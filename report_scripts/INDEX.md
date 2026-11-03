@@ -1,17 +1,27 @@
 # Report scripts: one file per result
 
-Every result in the report ("Report v3", 31 Oct 2026) has one file here.
-By default it only re-runs the analysis on saved runs (minutes). With `--retrain` it also repeats the trainings (hours).
+Every result in the report has one file here, named after the section and the test.
+Each file re-runs the analysis that produces the number from the saved runs (minutes). With `--retrain` it also repeats the
+trainings behind it (hours, one training at a time). The files only call the real scripts, listed in the last column;
+nothing here changes the code or the data. The analysis scripts in `merge_feature/indel_experiment` write their summary
+files again into `indel_experiment/results/` (same content); the Ridge/LASSO files and the figures go to `report_scripts/results/`.
 
-## Which code to use
+## Where the code is
 
-- **Model code:** `sp_alternative_fixed/` in this repo = Nimrod’s MSA-DL code with our few fixes already inside (RankNet sign, ListNet/NDCG direction, aligner mask for within-aligner training). After `./setup.sh`, `./sp_alternative` is a symlink to that folder. You do **not** need to apply a patch to run.
-- **Experiment code:** `merge_feature/indel_experiment/` and `ridge_matrix/`.  
-  Ron’s features: `analysis/04_pair_counts/`, `analysis/05_consistency/` (also linked as `merge_feature/consistency`).  
-  Folder order under `analysis/` follows report §4 — see `analysis/README.md`.
-- **Data:** full CSVs stay outside git (~6 GB). On Ron’s machine they lived under `LAB1/csv/`; put them in `csv/` at the repo root (or keep the old `LAB1/csv` layout). Samples: `data/samples/`.
-
-`patches/` is only a record of the diff vs Nimrod’s public GitHub — optional.
+- **Model code: `sp_alternative`** = the code of Serok et al. 2026 (`model/sp_alternative`, github.com/nimrodSerokTAU/sp_alternative)
+  with our changes (listed in `model/CHANGES.md`). `setup.sh` makes the link `sp_alternative -> model/sp_alternative`
+  that the scripts use. The two changes that matter for the results:
+  1. `dl_model/modeling/losses.py`: the RankNet sign (`_ranknet_pairwise`), and the direction of ListNet / approximate NDCG (they gave the most weight to the worst MSAs).
+  2. `dl_model/batching/batch_generator.py`: with `per_aligner=True` the aligner labels were not limited to the train/validation families.
+- **Experiment code: `merge_feature/indel_experiment/`**
+  - tables: `build_model_datasets.py`, `export_full_csvs.py`, `build_b_total.py`, `build_balibase_tables.py`
+  - trainings: `run_history.py`, `run_fair.py`, `run_rf.py`, `run_optuna.py`
+  - scoring: `paper_metrics.py`; statistics: `compare_10seeds.py`, `family_bootstrap.py`, `equivalence_tests.py`
+  - saved runs: `indel_experiment/results/`
+- Other code: `analysis/05_consistency/` (consistency features, also linked as `merge_feature/consistency`), `ridge_matrix/` (Ridge/LASSO),
+  `analysis/02_feature_selection/` (backward elimination, run inside `sp_alternative/results_analyzer`), `report_scripts/figures/` (figures).
+  `analysis/` is ordered like the report sections, see `analysis/README.md`.
+- Data: `LAB1/csv/` next to the repository (feature tables; `csv/the data/` = the original tables of Serok et al.), see `data/README.md`.
 
 ## Index
 
@@ -36,14 +46,14 @@ By default it only re-runs the analysis on saved runs (minutes). With `--retrain
 | 4.4.4 + Table 3 empirical rows + Figure 8b | `r4_4_4_empirical_feature_sets.py` | Empirical: the 12 are not needed, the 210 counts hurt, the 21 gap pairs are enough (B at least as good as D, which beats A); C_gap21 picks as well as D. | family_bootstrap.py, within_aligner_compare.py |
 | 4.4.5 check 1 + Table 6 row 1 | `r4_4_5_gap_enrichment_true_alignments.py` | In the 294 BAliBASE references gaps face loop residues (P, N, D, G: 1.24-1.31) more and core residues (I, C, M, L, V: 0.62-0.71) less than expected. | gap_enrichment_reference.py |
 | 4.4.5 check 2 + Table 6 row 2 | `r4_4_5_gap_pairs_vs_dseq.py` | Within a family, more gaps facing core residues mean a worse MSA, only on empirical data. | gap_pair_composition.py, gap_pair_composition_wa.py |
-| 4.4.5 check 3 + Table 6 row 3 | `r4_4_5_ridge_B_vs_Btotal.py` | Ridge on B beats B_total only on empirical data (rho +0.0021 [0.0012, 0.0032]). | ridge_b_vs_btotal.py |
+| 4.4.5 check 3 + Table 6 row 3 | `r4_4_5_ridge_B_vs_Btotal.py` | Ridge on B beats B_total only on empirical data (rho +0.0021 [0.0012, 0.0032]); the network agrees (per-batch Pearson +0.0104 on empirical data). | ridge_b_vs_btotal.py, paper_metrics.py, family_bootstrap.py, within_aligner_compare.py |
 | 3.2.3 + 4.5 (building the consistency features) | `r4_5_consistency_features.py` | cons_respair, cons_respair_gap, cons_column; cons_respair equals the GUIDANCE score on default MAFFT/PRANK MSAs (Pearson 1.0000). | consistency_evaluate.py |
 | 4.5.1 + Table 3 rows 'D vs. D + consistency', 'E + consistency' + Figure 9 | `r4_5_1_sim_consistency_gain.py` | Simulated: success rate 82.5% to 86.0%, chosen d_seq 0.0320 to 0.0308, within-BAli-Phy rho 0.50 to 0.62. | eval_baliphy.py, family_bootstrap.py, paper_metrics.py |
 | 4.5.2 + Table 3 rows 'D_nostruct vs. D', 'D vs. D + our consistency' | `r4_5_2_empirical_structure_and_consistency.py` | Without the two structure scores the success rate falls by 10 points; our consistency then helps only ranking within MAFFT and BAli-Phy. | family_bootstrap.py, within_aligner_compare.py |
 | 4.6 (steps 1-3) + Table 4 steps 1-3 + Figure 10 | `r4_6_steps1to3_within_aligner.py` | Steps 1 and 2 improve rho in all four aligners, step 3 (consistency) in all but Muscle; BAli-Phy rho 0.50 to 0.66. | within_aligner_compare.py |
 | 4.6.1 + Table 4 step 4 rows | `r4_6_1_ranking_losses.py` | Kendall: best order (BAli-Phy rho 0.618 to 0.633); approximate NDCG: better pick (regret 0.398 to 0.377); weighted and hybrid weighted RankNet (BAli-Phy-only model): best pick (regret 0.386 to 0.324 and 0.311). | eval_baliphy.py, within_aligner_compare.py |
 | 4.6.2 + Table 5 + Figure 11 | `r4_6_2_two_stage_pipeline.py` | Model 2 picks the aligner, then that aligner's model picks the MSA: better than Model 2 alone; with consistency only the full pipeline helps (22% of the gap closed). | two_part_pick_al.py |
-| Table 7 (each model's own values) | `table7_model_values.py` | Mean of 10 seeds of success rate, chosen d_seq and within-family Pearson for every model. | this file |
-| Figures 1-11 | `figures_all.py` | Re-draws the report figures from the saved results. | this file |
+| Table 7 (each model's own values) | `table7_model_values.py` | Mean of 10 seeds of success rate, chosen d_seq and within-family Pearson for every model. | this file, paper_metrics.py |
+| Figures 1-11 | `figures_all.py` | Re-draws the report figures from the saved results into `results/figures/`. | figures/make_figures.py, make_fig01_named.py, make_fig01b.py, make_fig_v3.py |
 
 Name mapping (code to report): model_d = D, model_d_nosubst = D - 12, model_d_subst2pairs = E, model_d_unw2pairs = E - 4, model_e_learned = E-LearnedSoP, model_a/b/c = A/B/C, balibase_* = empirical, *_noguid = *_nostruct (without the 2 structure scores), *_cons = + consistency, *_wa = within-aligner training, *_wa_<aligner>only = one model per aligner, _hist = 10-seed run with train/validation history.

@@ -1,14 +1,15 @@
 """
-Build the BAliBASE feature tables with Ron's 231 pair counts (NEW files; the source is never touched):
+Build the BAliBASE feature tables with the 231 pair counts (new files; the source is not changed):
   lab/csv/balibase/BAliBASE_Merged.csv   = balibase_features_w_aligner_090426.csv (same rows, same order) + 231 pairs
-  lab/csv/balibase/BAliBASE_Model_E.csv  = Merged without the 12 pure-substitution SoP (= Ron's Model E on BAliBASE)
-  (Model D on BAliBASE = the source file itself; note it also has GUIDANCE's MEAN_RES_PAIR_SCORE / MEAN_COL_SCORE,
+  lab/csv/balibase/BAliBASE_Model_E.csv  = Merged without the 12 pure-substitution SoP (= Model E on BAliBASE)
+  (Model D on BAliBASE = the source file itself; note it also has the 2 FoldMason structure scores MEAN_RES_PAIR_SCORE / MEAN_COL_SCORE,
    which the lab pipeline uses as features -> D has 155 features, E 155 - 12 + 231 = 374.)
 Reads cache/<fam>.csv from stream_pairs_balibase.py. Checks: all families cached, one_to_one keys, same row
 count/order; MSAs without pair counts (broken/missing file) get the family x aligner median (report written).
 Usage: python build_balibase_csvs.py [--out-dir DIR] [--allow-missing-families]
 """
-import argparse, sys
+import argparse
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -27,7 +28,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out-dir", default=str(LAB / "csv" / "balibase"))
 ap.add_argument("--allow-missing-families", action="store_true", help="only for testing")
 a = ap.parse_args()
-out_dir = Path(a.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+out_dir = Path(a.out_dir)
+out_dir.mkdir(parents=True, exist_ok=True)
 outs = {"merged": out_dir / "BAliBASE_Merged.csv", "e": out_dir / "BAliBASE_Model_E.csv"}
 for p in outs.values():
     if p.exists():
@@ -61,7 +63,8 @@ for chunk in pd.read_csv(SRC, chunksize=50_000, dtype={"code1": str, "code": str
     first = False
 for k in outs:
     tmp[k].rename(outs[k])
-cols_m = pd.read_csv(outs["merged"], nrows=0).shape[1]; cols_e = pd.read_csv(outs["e"], nrows=0).shape[1]
+cols_m = pd.read_csv(outs["merged"], nrows=0).shape[1]
+cols_e = pd.read_csv(outs["e"], nrows=0).shape[1]
 print(f"{outs['merged'].name}: {n_in} rows, {cols_m} columns | {outs['e'].name}: {n_in} rows, {cols_e} columns")
 if report:
     pd.DataFrame(report).to_csv(out_dir / "pairs_missing_filled_report.csv", index=False)

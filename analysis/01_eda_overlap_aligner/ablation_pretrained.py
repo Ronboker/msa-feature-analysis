@@ -1,7 +1,15 @@
-"""Ablate each feature in a pre-trained model by zeroing its first-layer weights.
+"""
+Ablation study using the pre-trained model — no retraining.
+For each feature: zeros its row in the first Dense layer weights,
+runs inference on the extracted features (23410+348262), measures Pearson r drop.
 
-No retraining. Measures Pearson r drop on held-out MSAs. Writes
-ablation_summary.csv and prediction tables under ablation_output/.
+Outputs:
+  feature_list.csv          — numbered list of all 153 features
+  baseline_predictions.csv  — predicted score per MSA (no ablation)
+  ablated_predictions.csv   — predicted score per MSA for each ablated feature (wide format)
+  ablation_summary.csv      — per-feature Pearson r + delta, sorted by impact
+  ablation_weight_zeroing.png — bar chart of top 30 most impactful features
+  ablation_detailed.png     — scatter: baseline vs ablated predictions for top 6 features
 """
 from __future__ import annotations
 import sys

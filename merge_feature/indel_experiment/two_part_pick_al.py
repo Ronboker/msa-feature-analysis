@@ -1,14 +1,16 @@
 """
-Two-stage pipeline, full combination (30 Oct). New file - two_part_pick.py is not changed.
-  Stage 1: the NORMAL Model 2 (e.g. model_d_cons_hist) chooses the aligner = the aligner of its own top pick.
+Two-stage pipeline (report 4.6, Table 5, Figure 11):
+  Stage 1: the normal Model 2 (e.g. model_d_cons_hist) chooses the aligner = the aligner of its own top pick.
   Stage 2: a within-aligner model picks the MSA inside that aligner.
 A within tag may contain {al} (one model per aligner, e.g. model_d_cons_wa_{al}only_hybrid_weighted_ranknet_hist):
 the 4 per-aligner prediction files of a seed are merged (only seeds with all 4). Scores of different aligners are never
 compared with each other, so separate models per aligner are fine here.
-Usage: python two_part_pick_al.py NORMAL WITHIN_A WITHIN_B [WITHIN_C ...]
-  prints the normal Model 2, the SoP pick and every pipeline on the SAME seeds, and paired t-tests
-  (each pipeline vs normal, and each pipeline vs the first pipeline WITHIN_A). |t| > 2.26 for 10 seeds, 2.78 for 5.
-Writes only new files: results/within_aligner/pipeline_<normal>__<within...>.csv / .txt
+
+Usage: python two_part_pick_al.py NORMAL WITHIN_A [WITHIN_B ...]
+Prints the normal Model 2, the SoP pick and every pipeline on the same seeds, and paired t-tests
+(each pipeline vs normal, and each pipeline vs the first pipeline WITHIN_A). |t| > 2.26 for 10 seeds, 2.78 for 5.
+Writes results/within_aligner/pipeline_<normal>__<within...>.csv / .txt
+(two_part_pick.py is the first version, with one within-aligner model for all aligners.)
 """
 import glob
 import re
@@ -24,7 +26,8 @@ TRUE, SOP, PRED = "dseq_from_true", "sp_BLOSUM62_GO_-10_GE_-0.5", "predicted_sco
 BALI = next((p for p in (LAB / "the data" / "balibase_features_w_aligner_090426.csv",
                          LAB / "csv" / "the data" / "balibase_features_w_aligner_090426.csv") if p.exists()), None)
 ALIGNERS = ["mafft", "prank", "muscle", "baliphy"]
-OUT = Path("results/within_aligner"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path("results/within_aligner")
+OUT.mkdir(parents=True, exist_ok=True)
 truth = pd.concat([pd.read_csv(f, usecols=["code1", "code", TRUE, SOP, "aligner"],
                                dtype={"code1": str, "code": str, "aligner": str})
                    for f in (LAB / "csv" / "Model_D.csv", BALI)],

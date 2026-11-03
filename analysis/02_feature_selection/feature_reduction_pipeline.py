@@ -1,4 +1,24 @@
-"""Pipeline: cluster features, pick representatives, retrain/evaluate reduced sets.
+"""
+Feature Reduction Pipeline for MSA Quality Prediction
+======================================================
+Automates feature clustering, representative selection,
+model retraining, and mean-imputation ablation validation.
+
+Key findings motivating this pipeline:
+  1. 153 features have massive multicollinearity (|r| > 0.8 for 2875+ pairs).
+  2. Mean-imputation ablation is more reliable than zero-ablation because it
+     avoids injecting out-of-distribution values into the model.
+  3. Grouping correlated features into clusters and keeping one representative
+     per cluster preserves performance while drastically reducing redundancy.
+
+Pipeline stages:
+  A. Load data from both families + pre-computed importance scores
+  B. Compute 153x153 Pearson correlation on combined data
+  C. Hierarchical clustering at |r| > 0.8 → find redundant groups
+  D. Score each feature; pick best representative per cluster
+  E. Retrain a scikit-learn model on the reduced feature set
+  F. Validate with mean-imputation ablation on the held-out test set
+  G. Plot importance rankings under imputation for the reduced model
 """
 from __future__ import annotations
 

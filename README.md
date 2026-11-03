@@ -1,90 +1,141 @@
 # What does a deep-learning MSA quality score rely on?
 
-Lab project by **Ron Boker** (Tel Aviv University, 2026).  
-Supervisor: Tal Pupko · with Ksenia Polonsky · advisor: Nimrod Serok.
+Code, result tables and figures for the lab project of Ron Boker (Tel Aviv University, 2026; supervisors Prof. Tal Pupko
+and Ksenia Polonsky, with Nimrod Serok).
 
-We study the 153 features used by **MSA-DL** (Serok *et al.* 2026, *Mol. Biol. Evol.* [doi:10.1093/molbev/msag173](https://doi.org/10.1093/molbev/msag173)): which features matter, whether 231 pair counts can replace SoP, and whether new consistency / within-aligner ideas help.
+The project studies MSA-DL, the deep-learning score for multiple sequence alignments of Serok *et al.* (2026,
+*Mol. Biol. Evol.*, [doi:10.1093/molbev/msag173](https://doi.org/10.1093/molbev/msag173)). MSA-DL describes every
+alternative MSA with 153 hand-crafted features and has two models: Model 1 predicts the distance d_seq of an MSA from the
+true MSA, Model 2 ranks the MSAs inside a family. We asked which of the 153 features the models really use, whether
+simpler features can replace the sum-of-pairs (SoP) scores, and how the ranking inside one aligner can be improved.
 
-## Quick start
+## The research in order
+
+Data: simulated OrthoMaM families (340 families, about 545k MSAs, true alignment known) and empirical BAliBASE families
+(294 families, about 471k MSAs, structure-based reference alignment). Each family has alternative MSAs from four aligners
+(MAFFT, PRANK, Muscle, BAli-Phy). Families are split 64:16:20 into train, validation and test, so no family is in two parts.
+
+| Report section | Question | Main code |
+|---|---|---|
+| 4.1 | How are the 153 features related? Correlation clustering (d = 1 - \|r\|, cut at 0.3), how much the aligner explains (eta squared), features whose sign changes between aligners | `merge_feature/indel_experiment/cluster_check/`, `aligner_analysis.py`, `within_aligner_features.py` |
+| 4.2 | How many features are needed? Backward elimination with retraining | `analysis/02_feature_reduction/sequential_elimination_full.py` |
+| 4.3 | What do the 210 amino-acid pair counts encode? Ridge / LASSO learned substitution matrix vs BLOSUM62; overfitting checks (Optuna, learning curve, random forest) | `ridge_matrix/`, `run_optuna.py`, `learning_curve.py`, `run_rf.py` |
+| 4.4 | Can 231 residue-pair counts replace the SoP features? Feature sets A-E on simulated and empirical data; do gaps facing core residues mark a bad MSA? | `run_fair.py`, `run_history.py`, `build_balibase_tables.py`, `gap_*.py`, `ridge_b_vs_btotal.py` |
+| 4.5 | Does a GUIDANCE-like consistency score (agreement with the other alternative MSAs) help? | `merge_feature/consistency/` |
+| 4.6 | Better ranking inside one aligner: within-aligner training, one model per aligner, ranking losses, and a two-stage pipeline (Model 2 picks the aligner, the aligner's model picks the MSA) | `run_history.py --within-aligner`, `two_part_pick_al.py` |
+
+Every model comparison uses the same family split and 10 seeds, and is tested three ways: a paired t-test over seeds
+(`compare_10seeds.py`), a family bootstrap with 2,000 resamples (`family_bootstrap.py`) and, for "no difference" claims,
+a TOST equivalence test (`equivalence_tests.py`). `paper_metrics.py` scores every run with the measures of the paper
+(the "success rate" = % of MSA-batches where the model's pick is closer to the true MSA than the SoP pick).
+
+## Repository layout
+
+```
+msa-feature-analysis/
+├── README.md, REFERENCES.md, LICENSE, requirements.txt
+├── setup.sh                      # copies parts 1-2 into the model code and makes the sp_alternative link
+├── model/                        # the code of Serok et al. with our fixes and additions (see model/CHANGES.md)
+│   ├── sp_alternative/           #   Python: features, Model 1 / Model 2
+│   ├── sp_alternative_cpp/       #   C++: fast features and d_seq
+│   └── my_new_feature.py         #   the 231 pair-count features (used by both pipelines)
+├── report_scripts/               # one script per result of the report - start here (see INDEX.md)
+│   └── figures/                  #   the scripts that draw the report figures
+├── merge_feature/
+│   ├── indel_experiment/         # the main experiments: building the tables, trainings, statistics; saved results in results/
+│   ├── consistency/              # the consistency scores (report 4.5)
+│   ├── pairs_balibase/           # pair counts for the BAliBASE MSAs (read from the lab server)
+│   ├── gnn_poc/                  # graph neural network proof of concept (exploratory, not in the report)
+│   └── ...                       # the first pair-count experiments (ron_feature_experiment*, no_sop_experiment, run_on_*.py)
+├── ridge_matrix/                 # Ridge / LASSO learned substitution matrix (report 4.3)
+├── analysis/
+│   ├── 01_feature_importance/    # ablation, SHAP, bootstrap and clustering of the pre-trained model
+│   └── 02_feature_reduction/     # cluster representatives, backward elimination (SBFE), LOFO
+├── results/                      # result tables of parts 01-02
+├── figures/                      # figures of part 01
+└── data/                         # small samples of every table (see data/README.md)
+```
+
+Scripts in `analysis/01_*` and `analysis/02_*` locate their data relative to `sp_alternative/results_analyzer`;
+`setup.sh` copies them there, so run them from `model/sp_alternative/results_analyzer/`.
+
+## Data
+
+The full feature tables (about 6 GB) are not in the repository. The code expects them next to the repository folder:
+
+```
+LAB1/
+├── msa-feature-analysis/        # this repository
+└── csv/                         # the tables
+    ├── the data/                #   the original tables of Serok et al.: orthomam_ / balibase_features_w_aligner_090426.csv
+    ├── merged_features_ordered.csv, Model_A.csv ... Model_D.csv   # the simulated feature sets
+    ├── balibase/                #   the empirical feature sets
+    └── consistency/             #   the tables with the consistency scores
+```
+
+A link `LAB1/the data -> csv/the data` is also used by some scripts. Small samples of every table are in
+`data/samples/`; [data/README.md](data/README.md) says what each table contains and which script builds it.
+
+## Setup
 
 ```bash
 git clone https://github.com/Ronboker/msa-feature-analysis.git
 cd msa-feature-analysis
 conda create -n msa-features python=3.10 && conda activate msa-features
 pip install -r requirements.txt
-./setup.sh
-export PYTHONPATH="$(pwd)/sp_alternative_fixed:$PYTHONPATH"
+./setup.sh                                   # parts 1-2 scripts + the sp_alternative link
+export PYTHONPATH="$(pwd)/model/sp_alternative:$PYTHONPATH"
 ```
 
-`./setup.sh` points the experiments at **`sp_alternative_fixed/`** (Nimrod’s model code with our few bug fixes already inside). You do **not** need to apply a patch yourself.
+## Reproducing the results
 
-Small data samples: `data/samples/`.  
-Full tables (~6 GB) are not in git — see `data/README.md`.
+Every number in the report has one script in `report_scripts/`, named after its section (for example
+`r4_4_1_sim_E_vs_D.py`). [report_scripts/INDEX.md](report_scripts/INDEX.md) lists them with the result each one gives.
 
-## Where is what
+```bash
+cd report_scripts
+python r4_4_1_sim_E_vs_D.py              # re-runs the analysis from the saved runs (minutes)
+python r4_4_1_sim_E_vs_D.py --retrain    # also repeats the trainings behind it (hours)
+python figures_all.py                    # re-draws the figures into report_scripts/results/figures/
+```
 
-| What you want | Go here |
+The trainings in `merge_feature/indel_experiment` (`run_history.py`, `run_fair.py`) skip seeds that are already done,
+so a stopped run can simply be started again.
+
+### Names in the code and in the report
+
+| Code | Report |
 |---|---|
-| Numbers from the written report | `report_scripts/` (start with `INDEX.md`) |
-| Code ordered like the report (§4) | `analysis/` — see `analysis/README.md` |
-| **231 pair counts** (Ron) | `analysis/04_pair_counts/` |
-| **Consistency features** (Ron) | `analysis/05_consistency/` |
-| Main trainings | `merge_feature/indel_experiment/` — `python run_batch.py list` |
-| Ridge / LASSO (§4.3) | `ridge_matrix/` (also thin mirror in `analysis/03_linear_models/`) |
+| `model_d` | D (the original 153 features) |
+| `model_d_nosubst` | D - 12 (without the 12 substitution-only SoP features) |
+| `model_d_subst2pairs` | E (D - 12 + the 231 pair counts) |
+| `model_d_unw2pairs` | E - 4 |
+| `model_e_learned` | E-LearnedSoP (the pair counts replaced by one Ridge-learned score) |
+| `model_a`, `model_b`, `model_c` | A, B, C |
+| `balibase_*` | the same sets on the empirical data |
+| `*_noguid` | `*_nostruct` (without the 2 FoldMason structure scores of BAliBASE) |
+| `*_cons` | + our consistency scores |
+| `*_wa`, `*_wa_<aligner>only` | within-aligner training, one model per aligner |
+| `*_hist` | a `run_history.py` run (10 seeds, with train / validation history) |
 
-Report names: **D** = all 153 features; **E** = D without the 12 substitution-only SoP, plus 231 pair counts. See `report_scripts/INDEX.md`.
+## The model and credits
 
-## Folder layout (short)
+The MSA-quality model, its feature extraction and the datasets are **not** the work of this project. They were
+developed by **Nimrod Serok and Ksenia Polonsky** (equal contribution), Haim Ashkenazy, Itay Mayrose,
+Jeffrey L. Thorne and **Tal Pupko** (Tel Aviv University), and are described in:
 
-```
-msa-feature-analysis/
-├── setup.sh
-├── sp_alternative_fixed/     # Nimrod’s code + my fixes
-├── analysis/                 # ordered like report §4.1 → §4.6
-│   ├── 01_eda_overlap_aligner/
-│   ├── 02_feature_selection/
-│   ├── 03_linear_models/
-│   ├── 04_pair_counts/       # Ron feature
-│   ├── 05_consistency/       # Ron feature
-│   └── 06_within_aligner/    # pointer to experiment runners
-├── merge_feature/            # heavy trainings (indel_experiment, …)
-├── ridge_matrix/
-├── report_scripts/
-├── data/samples/
-├── results/ , figures/
-├── patches/                  # optional history vs Nimrod’s GitHub
-└── exploratory/gnn/
-```
+> Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. (2026)
+> A deep learning–based score to evaluate multiple sequence alignments.
+> *Mol. Biol. Evol.* 43:msag173. https://doi.org/10.1093/molbev/msag173
 
-## The model code (Nimrod) + our fixes
+Their code is copied into `model/` from the original repositories,
+[`sp_alternative`](https://github.com/nimrodSerokTAU/sp_alternative) (Python, commit 766a6a6) and
+[`sp_alternative_cpp`](https://github.com/nimrodSerokTAU/sp_alternative_cpp) (C++, commit 13e3c53), with our changes
+applied. [model/CHANGES.md](model/CHANGES.md) lists every change and why, and the git history has the original code,
+the bug fixes and our additions as three separate commits. The most important fixes are in `dl_model/modeling/losses.py`
+(the RankNet sign, and the direction of the ListNet / approximate-NDCG losses) and `dl_model/batching/batch_generator.py`
+(with `per_aligner=True` the aligner labels were not limited to the training families).
 
-Almost all MSA-DL training/feature code is from **Nimrod Serok** (and co-authors):
-
-- https://github.com/nimrodSerokTAU/sp_alternative  
-- https://github.com/nimrodSerokTAU/sp_alternative_cpp  
-
-We keep that code here as **`sp_alternative_fixed/`**, with a few bug fixes already applied:
-
-1. **RankNet loss** — pairwise sign was reversed  
-2. **ListNet / approx-NDCG** — weighted the worst MSAs instead of the best  
-3. **Within-aligner training** — aligner labels were not filtered to train/validation families  
-
-`patches/` only documents those changes against Nimrod’s public repo. You don’t need it to run anything.
-
-**Our own work:** analyses, 231 pair counts, consistency features, experiment scripts, results/figures.
-
-## Data
-
-- In git: `data/samples/`  
-- Not in git: full ~6 GB tables (too big) — put under `csv/` locally; contact the author  
-
-## License
-
-- **Our code** (analysis, experiments): [MIT](LICENSE)  
-- **Nimrod’s model code**: still his; we ship it with the fixes above  
-
-## Citation
-
-Serok N., Polonsky K., Ashkenazy H., Mayrose I., Thorne J.L., Pupko T. (2026) A deep learning–based score to evaluate multiple sequence alignments. *Mol. Biol. Evol.* 43:msag173. https://doi.org/10.1093/molbev/msag173
-
-More papers: `REFERENCES.md`.
+This project's own contributions are the analyses, the pair-count and consistency features, the results and the figures.
+They are under the MIT license ([LICENSE](LICENSE)); the code in `model/` keeps the terms of its original repositories.
+See [REFERENCES.md](REFERENCES.md) for the background papers.

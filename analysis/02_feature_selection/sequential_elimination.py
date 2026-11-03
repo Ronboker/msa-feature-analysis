@@ -1,6 +1,23 @@
-"""Sequential backward feature elimination with retraining (shorter/pilot version).
+"""
+Sequential Backward Feature Elimination (SBFE) with Retraining
+==============================================================
+Usage:
+  python sequential_elimination.py --dataset balibase --model model2
+  python sequential_elimination.py --dataset orthomam --model model2
+  python sequential_elimination.py --dataset balibase --model model1
+  python sequential_elimination.py --dataset orthomam --model model1
 
-Prefer sequential_elimination_full.py for the report runs.
+Each round:
+  1. Train model from scratch with current feature set
+  2. Measure per-family metric on held-out test families
+  3. Check stopping criteria:
+       - Hard floor  : metric < FLOOR (0.85)
+       - Tolerance   : metric dropped > TOLERANCE from best
+  4. Permutation importance on test set → find least important feature
+  5. Drop it permanently, go to next round
+
+MODEL1: loss=mse,         scaler=standard  → per-family Pearson r
+MODEL2: loss=custom_mse,  scaler=rank      → per-family Spearman ρ
 """
 from __future__ import annotations
 

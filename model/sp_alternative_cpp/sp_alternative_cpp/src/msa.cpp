@@ -9,6 +9,7 @@
 #include "tree_stats.h"
 #include "dist_labels_stats.h"
 #include "subs_matrix_counter.h"
+#include "ron_feature_stats.h"
 #include "utils.h"
 #include <fstream>
 #include <iostream>
@@ -365,6 +366,29 @@ void MSA::calc_and_print_stats(const MSA& true_msa, const Configuration& config,
                 stats_output_to_string(StatsOutput::SUBS_MATRIX), is_init_file, subs_matrix_counter_stats.get_ordered_col_names_with_labels_value(labels), "", 0, 0);
         }
     }
+
+    // Ron feature (my new_feature(Ron)) - column-pair counts, incl. matches and gaps
+    if (has_any(config.stats_output, {
+        StatsOutput::ALL,
+        StatsOutput::RON_FEATURE,
+        }))
+    {
+        auto start = std::chrono::steady_clock::now();
+        RonFeatureStats ron_feature_stats(dataset_name, get_taxa_num(), get_msa_len());
+        ron_feature_stats.calc_pair_counts(sequences);
+        if (config.is_unified_file) {
+            data.push_back(ron_feature_stats.get_my_features_as_list());
+            data_names.push_back(ron_feature_stats.get_ordered_col_names());
+        }
+        else {
+            print_stats_files(ron_feature_stats.get_my_features_as_list(), batch_name, output_dir_path,
+                stats_output_to_string(StatsOutput::RON_FEATURE), is_init_file, ron_feature_stats.get_ordered_col_names());
+        }
+        auto end = std::chrono::steady_clock::now();
+        std::cout << "Elapsed time for Ron feature: "
+                  << std::chrono::duration<double>(end - start).count() << " seconds" << std::endl;
+    }
+
     if (config.is_unified_file) {
         print_unified_stats_files(output_dir_path, batch_name, is_init_file, col_names_dict, data_names, data);
     }

@@ -9,15 +9,16 @@ model_a: + all 231 pair-count columns (210 aa/aa, 20 gap/aa, 1 gap/gap)
 model_b: + only the 21 gap pair columns (-_a ... -_y, -_-) - no aa/aa pairs,
          so the model has no match/mismatch information at all.
 model_c: all 88 "sp_" columns dropped + all 231 pair counts
-         (same content as no_sop_plus_ron.csv, run again on the fair split)
+
+export_full_csvs.py then writes the final tables in LAB1/csv/ (Model_A.csv, ...).
 
 Usage:
     python build_model_datasets.py
 """
-import time
-import pandas as pd
-
 import os
+import time
+
+import pandas as pd
 
 # merged_features.csv has lived in merge_feature/, lab/ and lab/the data/ - use whichever exists
 SRC = next(p for p in ["../merged_features.csv", "../../../merged_features.csv", "../../../the data/merged_features.csv"] if os.path.isfile(p))

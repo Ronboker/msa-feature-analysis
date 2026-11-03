@@ -1,4 +1,15 @@
-"""Find features where importance methods disagree strongly.
+"""
+Contradiction analysis: SHAP Z-score vs Ablation Z-score.
+
+Quadrant definitions:
+  Q1 top-right:    both agree → IMPORTANT  (z_abl > 0, z_shap > 0)
+  Q2 top-left:     SHAP says important, Ablation says noisy
+                   → feature correlates with quality but model doesn't need it
+                      (likely redundant with other features)
+  Q3 bottom-left:  both agree → NOISY      (z_abl < 0, z_shap < 0)
+  Q4 bottom-right: Ablation says important, SHAP says noisy
+                   → model depends on it but it doesn't correlate well with quality
+                      (may capture edge cases or acts as a stabilizer)
 """
 from __future__ import annotations
 from pathlib import Path

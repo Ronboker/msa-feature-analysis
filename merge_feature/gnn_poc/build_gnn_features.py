@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 LAB = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(LAB / "LAB2"))
+sys.path.insert(0, str(LAB.parent / "LAB2"))  # lab/LAB2: a copy of sp_alternative with classes/ from this folder
 
 MERGED = LAB / "csv" / "merged_features_ordered.csv"
 DEFAULT_OUT = LAB / "csv" / "merged_features_gnn.csv"

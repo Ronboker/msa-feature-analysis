@@ -1,4 +1,16 @@
-"""Compare RF vs DL on full vs cluster-representative feature sets.
+"""
+Architecture comparison: RF vs DL × 153 features vs 40 cluster reps.
+
+All 4 models trained on identical train/test split (SEED=42, TEST_SIZE=0.20).
+Same rank-scaled features from the pretrained scaler.
+
+2×2 grid:
+  ┌──────────────┬────────────┬────────────┐
+  │              │ 153 feat   │  40 feat   │
+  ├──────────────┼────────────┼────────────┤
+  │ RF           │   A        │   B        │
+  │ DL (retrain) │   C        │   D        │
+  └──────────────┴────────────┴────────────┘
 """
 from __future__ import annotations
 import sys

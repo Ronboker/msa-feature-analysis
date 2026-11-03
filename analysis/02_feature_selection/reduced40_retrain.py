@@ -1,4 +1,9 @@
-"""Retrain using the 40 cluster-representative features.
+"""
+Retrain DL model from scratch: 153 features vs 40 cluster representatives.
+Same architecture, same train/test split, same hyperparameters as noisy_removal_test.py.
+
+Model A: 153 features (all clean MSA features)
+Model B:  40 features (cluster representatives, imputation-scored)
 """
 from __future__ import annotations
 import sys

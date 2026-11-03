@@ -1,4 +1,9 @@
-"""Validate feature-importance rankings against held-out performance.
+"""
+Validate feature importance rankings against actual model performance.
+
+Two experiments:
+  1. Learning curve — add features one-by-one in Z_mean4 order, track RF Pearson r
+  2. RF built-in importance vs 4-method Z-scores (do they agree?)
 """
 from __future__ import annotations
 import sys

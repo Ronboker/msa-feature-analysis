@@ -1,4 +1,11 @@
-"""Investigate contradictory importance signals for specific SoP/gap features.
+"""
+Deep investigation of sp_ge's contradiction:
+  Perturbation (Zero/Imputation): rank ~2  → model treats it as very important
+  Bootstrap / SHAP:               rank ~38 → model doesn't need it beyond neighbors
+
+Core hypothesis: sp_ge is almost a sign-flipped duplicate of sp_mismatch_count
+(r=-0.95). Perturbation breaks their joint correlation → model confused.
+Bootstrap/SHAP: sp_mismatch_count substitutes perfectly → sp_ge adds nothing marginal.
 """
 from __future__ import annotations
 import sys

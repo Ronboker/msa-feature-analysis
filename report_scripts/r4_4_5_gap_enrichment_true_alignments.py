@@ -5,8 +5,7 @@ Result: In the 294 BAliBASE references gaps face loop residues (P, N, D, G: 1.24
 Reads: BAliBASE reference alignments
 Writes: results/gap_pairs/
 
-Run: python r4_4_5_gap_enrichment_true_alignments.py            (analysis only, uses the saved runs)
-     python r4_4_5_gap_enrichment_true_alignments.py --retrain  (also repeats the trainings; hours)
+Run: python r4_4_5_gap_enrichment_true_alignments.py   (no training needed)
 """
 from _run import *
 run(['gap_enrichment_reference.py'])

@@ -1,5 +1,5 @@
 """
-Ron's 231 pair-count features (my_new_feature.py), computed fast - SAME numbers, different arithmetic.
+The 231 pair-count features of my_new_feature.py, computed fast: the same numbers, different arithmetic.
 
 my_new_feature.py loops over every pair of sequences (i < j) and every column and counts the unordered
 character pair (20 amino acids + '-', characters like X/B/Z skipped). Equivalent per column: if character
@@ -25,7 +25,8 @@ def _all_keys():                      # identical order to my_new_feature._all_p
         for b in ALPHABET:
             k = _key(a, b)
             if k not in seen:
-                seen.add(k); keys.append(k)
+                seen.add(k)
+                keys.append(k)
     return keys
 
 

@@ -11,18 +11,20 @@
 | `Model_A.csv` | 1,000 x 306 | 65 base + 4 indel SoP columns + 231 pair counts |
 | `Model_B.csv` | 1,000 x 96 | 65 base + 4 indel SoP columns + 21 gap pairs |
 | `Model_C.csv` | 1,000 x 302 | 65 base + 231 pair counts (no SoP) |
-| `Model_D.csv` | 1,000 x 159 | 65 base + all 88 SoP columns |
+| `Model_D.csv` | 1,000 x 159 | 65 base + all 88 SoP columns (the original 153 features) |
 | `balibase_features_sample.csv` | 1,000 x 161 | BAliBASE: 155 features + ids and labels |
 
 Ids: `code1` = family, `code` = alternative MSA. Label: `dseq_from_true` (distance from the true/reference MSA; lower = better).
 
-## Full data (external — not in git)
+## Full data (not in the repository)
 
-The full tables are 0.3–1.1 GB each (**about 6 GB total**), so they stay outside the repository by design.
-They are produced by the `sp_alternative` pipeline from the OrthoMaM v12 and BAliBASE alignments of Serok et al.; the pair counts were computed with `analysis/04_pair_counts/pair_counts/my_new_feature.py`. Put them in `csv/` at the repository root (gitignored):
+The full tables are 0.3-1.1 GB each (about 6 GB in total). The original feature tables come from the `sp_alternative` pipeline of Serok et al. (OrthoMaM v12 and BAliBASE); the pair counts were computed with `model/my_new_feature.py`. The scripts expect a `csv/` folder **next to** the repository folder (`LAB1/csv`, with a link `LAB1/the data -> csv/the data`):
 
-- `orthomam_features_w_aligner_090426.csv` (545,700 rows), `balibase_features_w_aligner_090426.csv` (471,573 rows)
+- `the data/orthomam_features_w_aligner_090426.csv` (545,700 rows), `the data/balibase_features_w_aligner_090426.csv` (471,573 rows): the original tables
 - `merged_features_ordered.csv` (544,637 rows): OrthoMaM features joined with the pair counts
-- `Model_A.csv`, `Model_B.csv`, `Model_C.csv`, `Model_D.csv`, `orthomam_first_model.csv`: built from the merged table with `analysis/04_pair_counts/indel_experiment/build_model_datasets.py` and `export_full_csvs.py`
+- `orthomam_first_model.csv`, `Model_A.csv`, `Model_B.csv`, `Model_C.csv`: written by `merge_feature/indel_experiment/export_full_csvs.py` (with `build_model_datasets.py`). `Model_D.csv` is a copy of `orthomam_first_model.csv`.
+- `Model_B_total.csv` and `balibase/BAliBASE_Model_B_total.csv`: `build_b_total.py`
+- `balibase/`: the BAliBASE pair counts (`merge_feature/pairs_balibase/build_balibase_csvs.py`) and every empirical feature set (`merge_feature/indel_experiment/build_balibase_tables.py`)
+- `consistency/`: the tables with the consistency scores (`analysis/05_consistency/build_consistency_csv.py`)
 
 Access to the full data: contact the author.

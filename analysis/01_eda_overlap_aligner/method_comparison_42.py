@@ -1,7 +1,14 @@
-"""Compare four importance methods on the 40 cluster-representative features.
+"""
+4-method feature importance comparison for the 40 clean cluster representatives.
+Methods:
+  1. Zero ablation     — zero out the feature column, measure Pearson r drop
+  2. Mean imputation   — replace with column mean, measure Pearson r drop
+  3. Bootstrap         — random 50% subset sampling, mean(r|in) - mean(r|out)
+  4. SHAP              — Shapley game-theory attribution (mean_shap)
 
-Methods: zero ablation, mean imputation, bootstrap, SHAP. Scores are
-Z-scored before comparison. Excludes label-like columns (data leakage).
+All methods Z-score normalised to [same scale] before comparison.
+Note: features are the 40 cluster representatives from 153 true MSA features
+      (ssp_from_true / rf_from_true / dpos_from_true excluded as data leakage).
 """
 from __future__ import annotations
 from pathlib import Path

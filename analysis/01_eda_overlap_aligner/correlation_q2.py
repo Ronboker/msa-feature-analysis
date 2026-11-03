@@ -1,4 +1,15 @@
-"""Within-family correlation / multicollinearity checks for Model 2 features.
+"""
+Correlation analysis focused on Q2 contradiction features.
+Q2 = SHAP ranks high, Ablation ranks neutral/negative.
+
+Hypothesis: a Q2 feature is highly correlated with a truly important feature,
+so SHAP gives it credit (shared game-theory value), while Ablation sees no
+marginal drop because the important partner is still present and compensates.
+
+Outputs:
+  ablation_output/correlation_q2_heatmap.png  — heatmap Q2 features vs top partners
+  ablation_output/correlated_pairs.csv        — all pairs |r| > 0.7, sorted
+  ablation_output/q2_multicollinearity_bar.png
 """
 from __future__ import annotations
 import sys

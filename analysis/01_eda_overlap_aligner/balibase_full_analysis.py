@@ -1,4 +1,19 @@
-"""Run the full feature-importance stack on the BAliBASE table.
+"""
+BAliBASE Full Feature Importance Analysis
+==========================================
+Runs all 5 importance methods on balibase_features_w_aligner_090426.csv,
+then clusters features, computes Z_mean5/Z_mean3/Z_mean2, selects
+representatives, and compares RF performance.
+
+Methods
+-------
+1. Zero ablation   — zero out feature on test fold (no retrain)
+2. Mean imputation — replace with train-fold mean on test fold (no retrain)
+3. Bootstrap       — RF built-in feature_importances_ (averaged across folds)
+4. SHAP            — mean |SHAP| on test fold (TreeExplainer)
+5. LOFO            — loaded from lofo/lofo_balibase.csv (already computed)
+
+Output: results_analyzer/ablation_output/balibase_analysis/
 """
 from __future__ import annotations
 

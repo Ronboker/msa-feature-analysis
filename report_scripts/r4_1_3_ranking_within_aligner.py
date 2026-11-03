@@ -5,8 +5,7 @@ Result: Within BAli-Phy, Model 2 reached rho = 0.489, SoP 0.403; best single fea
 Reads: saved predictions + LAB1/csv
 Writes: results/within_aligner*/
 
-Run: python r4_1_3_ranking_within_aligner.py            (analysis only, uses the saved runs)
-     python r4_1_3_ranking_within_aligner.py --retrain  (also repeats the trainings; hours)
+Run: python r4_1_3_ranking_within_aligner.py   (no training needed)
 """
 from _run import *
 run(['sop_within_aligner.py'])

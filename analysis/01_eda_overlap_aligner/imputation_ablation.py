@@ -1,8 +1,20 @@
-"""Ablate features by replacing them with the training mean (not zero).
+"""
+Imputation-based ablation: instead of zeroing a feature, replace it with
+its training mean (the mean of its rank-scaled values ≈ 0.5).
 
-Mean imputation is less extreme than zeroing a rank-scaled feature.
-Negative delta means the feature carried signal. Writes
-imputation_ablation_results.csv and a scatter vs zero-ablation.
+Why imputation is better than zeroing:
+  Zero ablation   → sets feature to 0   (minimum rank = very unusual)
+  Imputation      → sets feature to mean (median rank = maximally uninformative)
+  Imputation sends a "you know nothing about this feature" signal without
+  injecting an extreme out-of-distribution value.
+
+delta_i = r_imputed_i − baseline_r
+Negative delta = feature carries real signal (its removal hurts).
+Positive delta = feature was adding noise (its removal helps).
+
+Outputs:
+  ablation_output/imputation_ablation_results.csv
+  ablation_output/imputation_vs_zero_scatter.png
 """
 from __future__ import annotations
 import sys

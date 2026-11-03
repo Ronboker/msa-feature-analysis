@@ -46,6 +46,11 @@ class RegressionExperiment:
         if self.out_cfg.save_features_csv:
             self.writer.save_features_csv(df, filename=f"features_w_aligner_{self.feat_cfg.mode}_{self.data_cfg.true_score_name}.csv")
 
+        if self.data_cfg.split_by_family_id:
+            # stable sort: rows inside a family keep their order; also makes the
+            # validation split in model_train (groups_train.unique()) order-independent
+            df = df.sort_values(GROUP_COL, kind="stable").reset_index(drop=True)
+
         codes = df[GROUP_COL].unique()
         train_codes, test_codes = train_test_split(
             codes, test_size=self.data_cfg.test_size, random_state=self.data_cfg.random_state

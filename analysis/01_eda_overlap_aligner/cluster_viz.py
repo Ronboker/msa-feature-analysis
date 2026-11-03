@@ -1,4 +1,8 @@
-"""Visualize feature correlation clusters and representatives.
+"""
+Visualise the 41 feature clusters:
+  Panel A — dendrogram (cut line at |r|=0.80)
+  Panel B — cluster size bar chart, coloured by representative's group
+  Panel C — heatmap of representative × representative correlation
 """
 from __future__ import annotations
 import sys

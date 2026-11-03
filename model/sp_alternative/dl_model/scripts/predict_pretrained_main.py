@@ -38,6 +38,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--run-id", default="0")
     p.add_argument("--no-metrics", action="store_true")
     p.add_argument("--quiet", action="store_true")
+    p.add_argument("--shap", action="store_true", help="Run SHAP explainability")
+    p.add_argument("--shap-sample-n", type=int, default=500, help="SHAP sample size (default 500)")
     return p
 
 
@@ -58,6 +60,8 @@ def main(argv=None) -> int:
         run_id=args.run_id,
         compute_metrics_if_possible=(not args.no_metrics),
         verbose=(not args.quiet),
+        shap_enabled=args.shap,
+        shap_sample_n=args.shap_sample_n,
     )
 
     out = PretrainedPredictor(cfg).run(custom_objects=None)

@@ -5,8 +5,7 @@ Result: Within a family, more gaps facing core residues mean a worse MSA, only o
 Reads: LAB1/csv (pair counts)
 Writes: results/gap_pairs/gap_pair_composition*.txt
 
-Run: python r4_4_5_gap_pairs_vs_dseq.py            (analysis only, uses the saved runs)
-     python r4_4_5_gap_pairs_vs_dseq.py --retrain  (also repeats the trainings; hours)
+Run: python r4_4_5_gap_pairs_vs_dseq.py   (no training needed)
 """
 from _run import *
 run(['gap_pair_composition.py'])

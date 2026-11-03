@@ -1,7 +1,0 @@
-
-============================================================
-model_e_learned [model1] - overfitting check - random_state=12345
-============================================================
--> avg per-batch r  train=0.9000  val=0.9052  test=0.8933  | epochs 3 (best 3)
-
-Saved to results/model_e_learned_model1_hist_quick.json

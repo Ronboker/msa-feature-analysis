@@ -13,6 +13,7 @@ from classes.kmer_stats import KMerStats
 from classes.msa_basic_stats import BasicStats
 from classes.neighbor_joining import NeighborJoining
 from classes.node import Node
+from classes.pair_stats import PairStats
 from classes.sop_stats import SopStats
 from classes.sp_score import SPScore
 from classes.tree_stats import TreeStats
@@ -225,6 +226,16 @@ class MSA:
             end_time = time.time()
             elapsed_time = end_time - start_time
             print(f"Elapsed time for Kmer: {elapsed_time:.4f} seconds")
+
+        if len({StatsOutput.ALL, StatsOutput.PAIR_COUNTS}.intersection(config.stats_output)) > 0:
+            start_time = time.time()
+            pair_stats = PairStats(self.dataset_name, self.get_taxa_num(), self.get_msa_len())
+            pair_stats.calc_pair_counts(self.sequences)
+            self.print_stats_file(pair_stats.get_my_features_as_list(), output_dir_path, StatsOutput.PAIR_COUNTS.value,
+                                  is_init_file, pair_stats.get_ordered_col_names())
+            end_time = time.time()
+            elapsed_time = end_time - start_time
+            print(f"Elapsed time for Pair counts: {elapsed_time:.4f} seconds")
 
         if len({StatsOutput.ALL, StatsOutput.TREE}.intersection(config.stats_output)) > 0:
             start_time = time.time()

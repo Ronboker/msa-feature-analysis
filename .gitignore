@@ -11,14 +11,13 @@ models/
 # environment / OS
 external/
 build/
-model/my_new_feature.py
 __pycache__/
 *.pyc
 .DS_Store
 .vscode/
 .idea/
 
-# symlink to the local, fixed copy of Nimrod's code (shared as patches/ instead)
+# link to the model code, made by setup.sh
 /sp_alternative
 
 # Files over 2 MB (feature tables), not in git
@@ -37,8 +36,7 @@ __pycache__/
 # Backup copies of edited scripts (kept on the Mac only)
 *.bak*
 
-# Local run noise (kept on the machine that trained)
+# Run logs (training output only; the results are saved in results/)
 **/logs/
 **/nohup.out
 *.log
-!report_scripts/**/*.md

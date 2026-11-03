@@ -1,4 +1,14 @@
-"""Correlation clustering of the 153 features (average linkage).
+"""
+Feature clustering based on correlation matrix.
+
+Distance = 1 - |r|  (so r=1 or r=-1 → distance=0, r=0 → distance=1)
+Hierarchical clustering with average linkage.
+
+Outputs:
+  cluster_dendrogram.png  — dendrogram with cluster coloring
+  cluster_heatmap.png     — reordered correlation heatmap
+  cluster_assignments.csv — feature → cluster mapping
+  cluster_summary.txt     — human-readable cluster descriptions
 """
 from __future__ import annotations
 import sys

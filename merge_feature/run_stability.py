@@ -1,4 +1,24 @@
-"""Multi-seed stability check for an early pair-count feature table.
+"""
+Runs the SAME MODEL2 config N times on ONE features file, changing ONLY
+random_state each time (so a different random 80/20 split of the 340
+families lands in train vs test). This checks whether a result is a real,
+stable signal or just luck of which families happened to end up in the
+test set for one particular split.
+
+For speed across N full runs, this disables the extras that don't affect
+the metrics (SHAP, saved plots, saved model, saved scaled csv) - only the
+metrics themselves are collected.
+
+Usage:
+    python run_stability.py <features_file> [--n 5] [--quick]
+
+Examples:
+    python run_stability.py merged_features.csv
+    python run_stability.py ron_feature_experiment_full/baseline_only.csv
+    python run_stability.py no_sop_experiment/no_sop_plus_ron.csv --n 5
+
+Output:
+    <name>_stability.json  - every run's metrics + mean/std summary
 """
 import sys
 import gc

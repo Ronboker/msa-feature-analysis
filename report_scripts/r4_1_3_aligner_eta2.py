@@ -5,8 +5,7 @@ Result: The aligner explains 54% of the variation in the true d_seq but 81-83% o
 Reads: saved Model 2 test predictions (results/)
 Writes: results/aligner/, results/aligner_balibase/
 
-Run: python r4_1_3_aligner_eta2.py            (analysis only, uses the saved runs)
-     python r4_1_3_aligner_eta2.py --retrain  (also repeats the trainings; hours)
+Run: python r4_1_3_aligner_eta2.py   (no training needed)
 """
 from _run import *
 run(['aligner_analysis.py'])

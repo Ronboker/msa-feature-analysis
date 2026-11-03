@@ -32,6 +32,7 @@ unordered_map<string, StatsOutput> str_to_enum_stats_output = {
     {"K_MER", StatsOutput::K_MER},
     {"W_SP", StatsOutput::W_SP },
     {"SUBS_MATRIX", StatsOutput::SUBS_MATRIX },
+    {"RON_FEATURE", StatsOutput::RON_FEATURE },
     {"DISTANCE_LABELS", StatsOutput::DISTANCE_LABELS },
     {"ALL", StatsOutput::ALL},
     {"ALL_NO_SUBS_MATRIX", StatsOutput::ALL_NO_SUBS_MATRIX},

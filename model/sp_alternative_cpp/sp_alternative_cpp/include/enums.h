@@ -37,6 +37,7 @@ enum class StatsOutput {
     K_MER,
     W_SP,
     SUBS_MATRIX,
+    RON_FEATURE,  // my new_feature(Ron)
     DISTANCE_LABELS,
     ALL,
     ALL_FEATURES,
@@ -60,6 +61,7 @@ inline std::string stats_output_to_string(StatsOutput s) {
         case StatsOutput::K_MER: return "k_mer";
         case StatsOutput::W_SP: return "w_sop";
         case StatsOutput::SUBS_MATRIX: return "subs_matrix";
+        case StatsOutput::RON_FEATURE: return "ron_feature";
         case StatsOutput::DISTANCE_LABELS: return "distances";
         case StatsOutput::ALL: return "all_stats";
         case StatsOutput::ALL_FEATURES: return "all_features";

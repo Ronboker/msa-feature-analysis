@@ -35,6 +35,7 @@ class StatsOutput(Enum):
     W_SP = 'w_sop'
     DISTANCE_LABELS = 'distances'
     RF_LABEL = 'rf'
+    PAIR_COUNTS = 'pair_counts'
     ALL = 'all_stats'
     ALL_FEATURES = 'all_features'
 

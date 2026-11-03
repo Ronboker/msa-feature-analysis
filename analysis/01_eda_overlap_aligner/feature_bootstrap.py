@@ -1,7 +1,21 @@
-"""Bootstrap feature importance by resampling random feature subsets.
+"""
+Feature Bootstrap Importance Analysis.
 
-For each feature, importance = mean r when it is in the subset minus mean r
-when it is out. Writes bootstrap_results.csv.
+Analogy to MSA bootstrap: instead of resampling alignment columns,
+we resample feature subsets. For each of N_ITER iterations:
+  - randomly select SUBSET_PCT of features
+  - zero out the rest in the scaled input
+  - run inference, measure Pearson r
+
+Per feature we track:
+  mean_r_in  = average r when this feature IS in the subset
+  mean_r_out = average r when this feature is NOT in the subset
+  importance = mean_r_in - mean_r_out
+  std        = sqrt(var_in/n_in + var_out/n_out)  (SE of difference)
+
+High importance + low std  → reliable, independently important
+High importance + high std → important but context-dependent (interactions)
+Low importance  + low std  → genuinely not needed
 """
 from __future__ import annotations
 import sys
