@@ -65,8 +65,7 @@ The data is not in git. It is one folder, `csv/`, which goes **next to** this re
 
 Each script in `report_scripts/` calls the code behind one result; [`report_scripts/INDEX.md`](report_scripts/INDEX.md)
 lists those files in its last column. The rest of `merge_feature/` (for example `ron_feature_experiment*`,
-`no_sop_experiment`, `gnn_poc`, `weighted_pairs`, `gappos`) and `analysis/03_linear_models/forward_selection/` are
-earlier experiments that are not part of the report.
+`no_sop_experiment`, `gnn_poc`, `weighted_pairs`, `gappos`) are earlier experiments that are not part of the report.
 
 Three steps read the alternative MSAs from the lab server, so they need server access; their outputs are already in `csv/`:
 building the feature tables themselves (`sp_alternative`), the BAliBASE pair counts (`merge_feature/pairs_balibase/`),
