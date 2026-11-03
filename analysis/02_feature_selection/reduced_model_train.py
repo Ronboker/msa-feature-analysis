@@ -1,4 +1,11 @@
-"""Train a model on a reduced feature set.
+"""
+Standalone experiment: train a fresh model on 31 cluster representatives only.
+
+Same architecture as the pretrained model (153→64→128→64→512→1).
+Input size changed to 31. Trained from scratch on features_23410.csv.
+80/20 train/test split. Nothing existing is overwritten.
+
+Outputs saved to: results_analyzer/ablation_output/reduced_experiment/
 """
 from __future__ import annotations
 import sys

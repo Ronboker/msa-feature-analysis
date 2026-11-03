@@ -1,13 +1,10 @@
 """
-קובץ בדיקה מקומי (לא הסקריפט ששולחים לקסניה!) - מטרתו להוכיח שהחישוב
-של הפיצ'ר עובד נכון על נתונים אמיתיים, לפני שמריצים את זה על כל
-הפרויקט בשרת.
+Local check of the pair-count feature on real data, before running it on the whole dataset on the server.
 
-מריץ את אותו חישוב פיצ'רים (בדיוק אותן פונקציות שכתבת ב-my_new_feature.py)
-על כל קבצי ה-MSA האמיתיים שכבר נמצאים על המחשב, עבור משפחה אחת ספציפית
-(23410), ומאחד את כל התוצאות לקובץ CSV אחד.
+Runs the same counting as my_new_feature.py on every MSA file of one family (23410) and writes all
+the results into one CSV.
 
-הרצה:
+Usage:
     python test_on_example_data.py
 """
 import os
@@ -22,7 +19,7 @@ ALPHABET = sorted(
 )
 ALPHABET_SET = set(ALPHABET)
 
-# אותן פונקציות בדיוק כמו ב-my_new_feature.py, בלי שום שינוי
+# the same functions as in my_new_feature.py, unchanged
 
 def _alphbetic_pair_key(a, b):
     if a <= b:
@@ -91,39 +88,33 @@ def build_feature_dict(fasta_path):
                 totals[k] += v
     return totals
 
-# זה החלק החדש: לולאה על כל הקבצים במשפחה אחת, ואיסוף לטבלה אחת
+# loop over all files of one family and collect one table
 
 def test_on_family(family_folder, code1, output_csv, flush_every=50, time_budget_sec=None):
     """
-    עובר על כל קובץ בתוך family_folder, מחשב לו פיצ'רים, ואוסף הכל
-    לרשימה אחת. קבצים שלא ניתן לחשב להם פיצ'רים (למשל קובץ עץ,
-    לא MSA תקין) פשוט מדלגים עליהם עם הודעה - בדיוק כמו שעשית ב-
-    build_all_files_dict המקורי שלך.
+    Computes the features of every file in family_folder. Files that are not a valid MSA
+    (for example a tree file) are skipped with a message, as in build_all_files_dict.
 
-    בגלל שיש 1,606 קבצים במשפחה הזו וזה עלול לקחת כמה דקות, הפונקציה
-    כותבת את התוצאות לדיסק בהדרגה (כל flush_every קבצים) ולא רק בסוף -
-    כך שאם ההרצה נעצרת באמצע (לדוגמה בגלל מגבלת זמן), אפשר פשוט
-    להריץ שוב ולהמשיך מאיפה שנעצרנו, במקום להתחיל מחדש. אם ניתן
-    time_budget_sec, הפונקציה עוצרת ביוזמתה כשעובר הזמן הזה, כדי
-    שלא ניקטע "באמצע" קובץ בודד.
+    The family has 1,606 files, so the results are written every flush_every files. A stopped run
+    continues where it stopped when started again. With time_budget_sec the function stops by itself
+    after that many seconds, between two files.
     """
     start = time.time()
     filenames = sorted(os.listdir(family_folder))
 
-    # שלב ה-resumability: אם כבר יש קובץ פלט מהרצה קודמת, נבדוק אילו
-    # קבצים כבר מופיעים בו (לפי עמודת code) ונדלג עליהם.
+    # files already in the output of an earlier run (by the code column) are skipped
     already_done = set()
     if os.path.isfile(output_csv):
         existing = pd.read_csv(output_csv, usecols=["code"])
         already_done = set(existing["code"])
-        print(f"נמצאו {len(already_done)} MSAs שכבר חושבו בעבר - נדלג עליהם.")
+        print(f"{len(already_done)} MSAs were already computed - skipping them.")
 
-    buffer = []          # שורות שממתינות להישמר
+    buffer = []          # rows not written yet
     processed = 0
     skipped = []
 
     def flush():
-        """כותבת את מה שנצבר ב-buffer לקובץ, ומרוקנת אותו."""
+        """Appends the rows in buffer to the output file and empties it."""
         nonlocal buffer
         if not buffer:
             return
@@ -137,7 +128,7 @@ def test_on_family(family_folder, code1, output_csv, flush_every=50, time_budget
             continue
 
         if time_budget_sec is not None and (time.time() - start) > time_budget_sec:
-            print(f"נגמר תקציב הזמן ({time_budget_sec} שניות) - עוצרים כאן, אפשר להריץ שוב כדי להמשיך.")
+            print(f"Time budget of {time_budget_sec} s used - stopping; run again to continue.")
             break
 
         fpath = os.path.join(family_folder, fname)
@@ -154,16 +145,16 @@ def test_on_family(family_folder, code1, output_csv, flush_every=50, time_budget
             flush()
 
         if i % 200 == 0:
-            print(f"...{i}/{len(filenames)} קבצים נבדקו")
+            print(f"...{i}/{len(filenames)} files checked")
 
-    flush()  # לשמור כל מה שנשאר ב-buffer בסוף
+    flush()
 
     elapsed = time.time() - start
-    print(f"\nבהרצה הזו: {processed} MSAs חדשים חושבו, {len(skipped)} דולגו.")
-    print(f"זמן ריצה: {elapsed:.1f} שניות")
-    print(f"נשמר ל: {output_csv}")
+    print(f"\nThis run: {processed} new MSAs computed, {len(skipped)} skipped.")
+    print(f"Run time: {elapsed:.1f} s")
+    print(f"Saved to: {output_csv}")
     if skipped:
-        print("קבצים שדולגו:")
+        print("Skipped files:")
         for fname, reason in skipped[:10]:
             print(f"  {fname}: {reason}")
     return output_csv
@@ -173,5 +164,5 @@ if __name__ == "__main__":
     FAMILY_FOLDER = "example_data/alternative_msas/23410"
     CODE1 = "23410"
     OUTPUT_CSV = "example_data_test_23410_features.csv"
-    # time_budget_sec: עוצרים אחרי כ-150 שניות ומשאירים המשך להרצה הבאה
+    # stops after about 150 s; the next run continues
     test_on_family(FAMILY_FOLDER, CODE1, OUTPUT_CSV, time_budget_sec=150)

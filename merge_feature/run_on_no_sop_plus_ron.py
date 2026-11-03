@@ -1,4 +1,23 @@
-"""Train/evaluate on the no-SoP + pair-count feature table (early experiment).
+"""
+Trains the SAME model (MODEL2 config, same 340 families, same random_state)
+on no_sop_experiment/no_sop_plus_ron.csv - ALL SoP-related features removed
+(88 columns: sp_match/sp_mismatch/sp_go/sp_ge and every BLOSUM62/PAM250 x
+gap-open x gap-extend combination, incl. HENIKOFF/CLUSTAL-weighted variants),
+but WITH your 231 pair-count columns and all other baseline features kept
+(entropy, gaps, k-mer, branch-length/parsimony, taxa_num, msa_length).
+
+296 features are actually fed to the model (231 pair-count + 63 non-SoP
+handcrafted features + taxa_num + msa_length), vs 384 in the full merged run
+and 153 in baseline_only - see build_no_sop_dataset.py for the exact column math.
+
+This tests the original hypothesis directly: can your pair-count feature stand
+in for the whole SoP family, not just add to it? Compare this run's metrics
+against merged_features_metrics.json (SoP + ron together) and
+baseline_only_metrics.json (SoP, no ron) to see.
+
+Usage:
+    python run_on_no_sop_plus_ron.py            # full official run (50 epochs, early stopping)
+    python run_on_no_sop_plus_ron.py --quick     # fast 3-epoch sanity check only
 """
 import sys
 import json

@@ -1,4 +1,15 @@
-"""Retraining ablation study for feature-reduction experiments.
+"""
+Ablation study: train the model from scratch 153+1 times.
+- Baseline: all 153 features
+- Per feature: remove it, train fresh model, record performance drop
+
+Usage:
+    conda run -n dl_model_env python results_analyzer/ablation_study.py
+
+Outputs (in results_analyzer/ablation_output/):
+    ablation_results.csv         - metrics for baseline + each feature removed
+    ablation_importance_bar.png  - bar chart sorted by importance
+    ablation_top10.png           - zoomed-in top/bottom 10
 """
 from __future__ import annotations
 import sys

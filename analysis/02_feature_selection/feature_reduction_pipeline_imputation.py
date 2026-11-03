@@ -1,4 +1,22 @@
-"""Feature-reduction pipeline variant that uses mean-imputation ablation scores.
+"""
+Feature Reduction Pipeline — Mean Imputation Scoring Variant
+=============================================================
+Identical pipeline to feature_reduction_pipeline.py with one key difference:
+
+  Representative selection uses ONLY mean-imputation ablation delta as the
+  scoring criterion, not the combined SHAP/zero-ablation/bootstrap score.
+
+Why: mean-imputation ablation is more reliable than zero-ablation (avoids
+out-of-distribution values) and more interpretable than SHAP under high
+multicollinearity. Using it as the sole scoring signal gives a cleaner
+feature ranking grounded entirely in the imputation-based importance.
+
+Representative = feature with the MOST NEGATIVE delta_imputation
+in each cluster (= removing it hurts performance the most = truly important).
+
+The ablation calculation is taken as-is from:
+  results_analyzer/ablation_output/imputation_ablation_results.csv
+(produced by imputation_ablation.py — not modified here).
 """
 from __future__ import annotations
 

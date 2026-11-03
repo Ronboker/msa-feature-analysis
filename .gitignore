@@ -11,14 +11,13 @@ models/
 # environment / OS
 external/
 build/
-model/my_new_feature.py
 __pycache__/
 *.pyc
 .DS_Store
 .vscode/
 .idea/
 
-# symlink to the local, fixed copy of Nimrod's code (shared as patches/ instead)
+# link to the model code, made by setup.sh
 /sp_alternative
 
 # Files over 2 MB (feature tables), not in git
@@ -34,11 +33,14 @@ __pycache__/
 /merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_348262.csv
 /merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_23410.csv
 
+# Caches rebuilt by the consistency scripts
+/analysis/**/cache/
+/analysis/**/cache_*/
+
 # Backup copies of edited scripts (kept on the Mac only)
 *.bak*
 
-# Local run noise (kept on the machine that trained)
+# Run logs (training output only; the results are saved in results/)
 **/logs/
 **/nohup.out
 *.log
-!report_scripts/**/*.md

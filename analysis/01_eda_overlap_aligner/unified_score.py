@@ -1,8 +1,26 @@
-"""Combine ablation, SHAP and bootstrap into one importance ranking.
+"""
+Unified feature importance score combining Ablation, SHAP, and Bootstrap.
 
-Uses percentile ranks (not raw Z-scores) because the three methods are on
-different scales and barely correlate. Also flags consensus / split /
-contradiction. Writes unified_scores.csv and ranking plots.
+For each feature we have 3 independent signals:
+  - Ablation Z-score  (causal: removal hurts model directly)
+  - SHAP Z-score      (correlative: game-theory attribution)
+  - Bootstrap Z-score (ensemble: average contribution across random subsets)
+
+Unified score = rank-based consensus (average of percentile ranks).
+Why ranks? The three methods are on incommensurable scales and barely
+correlate (r=0.39, -0.14, 0.005), so averaging raw Z-scores would be
+dominated by whichever method has larger variance. Rank percentiles
+put all three on [0,1] and let each vote equally.
+
+Agreement flag:
+  "consensus"    — all 3 rank above 50th pct OR all below
+  "split"        — 2 agree, 1 disagrees
+  "contradiction" — one says top-third, another says bottom-third
+
+Outputs:
+  unified_scores.csv      — full table
+  unified_ranking.png     — bar chart sorted by unified score
+  method_agreement.png    — per-feature agreement heatmap (top 50 + bottom 50)
 """
 from __future__ import annotations
 import sys

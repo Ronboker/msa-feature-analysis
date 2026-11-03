@@ -1,4 +1,10 @@
-"""Figures for presenting feature-importance and reduction results.
+"""
+Presentation-quality summary plots for the MSA feature reduction study.
+
+Three figures:
+  1. presentation_performance.png  — Feature count vs Pearson r (bar + line)
+  2. presentation_power.png        — Feature importance power distribution (pie + bar)
+  3. presentation_agreement.png    — DL vs RF rank agreement heatmap
 """
 from __future__ import annotations
 from pathlib import Path

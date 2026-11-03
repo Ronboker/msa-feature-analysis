@@ -1,17 +1,18 @@
 """
-Step B (Ksenia, 23 Oct): do the EXISTING 153 features (Model D) already tell good from bad MSAs
-INSIDE one aligner? No training of the network - only correlations + a small linear check.
+Do the 153 features of Model D already tell good from bad MSAs inside one aligner? (report 4.1.3, Table 4, Figure 5)
+No training of the network - only correlations and a small linear check.
 
 A group = one family x one aligner (~400 alternative MSAs of the same aligner).
   1. For every feature and every aligner: Spearman(feature, d_seq) inside each group,
      then mean / median over the 340 families, and sign consistency (% groups with the majority sign).
+     A feature whose sign differs between aligners is a "sign flip" (Figure 5).
   2. Linear check (Ridge, 5-fold split by family): features rank-scaled inside each group
      (like Model 2), prediction scored by within-group Spearman with d_seq.
        a. one Ridge per aligner (trained only on that aligner's MSAs)
        b. one Ridge on all aligners together, evaluated inside each aligner
-     Compare with Model 2 Model D within-aligner Spearman (results/aligner/aligner_summary.csv).
-Reads lab/csv/Model_D.csv only. Writes only new files: results/within_aligner_features/
-Usage: python within_aligner_features.py
+     Compared with Model 2 (Model D) within-aligner Spearman (results/aligner/aligner_summary.csv).
+Reads LAB1/csv/Model_D.csv (or the BAliBASE table). Writes results/within_aligner_features[_balibase]/
+Usage: python within_aligner_features.py [--dataset balibase]
 """
 from pathlib import Path
 
@@ -22,17 +23,14 @@ from sklearn.model_selection import GroupKFold
 
 LAB = Path(__file__).resolve().parents[3]
 import sys
-BALI = "--dataset" in sys.argv and sys.argv[sys.argv.index("--dataset") + 1] == "balibase"   # 27 Oct: BAliBASE D (155 features)
+BALI = "--dataset" in sys.argv and sys.argv[sys.argv.index("--dataset") + 1] == "balibase"   # BAliBASE D (155 features)
 SRC = LAB / "the data" / "balibase_features_w_aligner_090426.csv" if BALI else LAB / "csv" / "Model_D.csv"
-OUT = Path("results/within_aligner_features_balibase" if BALI else "results/within_aligner_features"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path("results/within_aligner_features_balibase" if BALI else "results/within_aligner_features")
+OUT.mkdir(parents=True, exist_ok=True)
 Y = "dseq_from_true"
 NOT_FEAT = {"code", "code1", "ssp_from_true", "dseq_from_true", "dpos_from_true", "aligner"}
 ALIGNERS = ["mafft", "prank", "muscle", "baliphy"]
-try:
-    import pyarrow  # noqa: F401  (faster CSV reading if installed)
-    ENGINE = "c"   # pyarrow ran out of memory in the 3.8 GB VM
-except ImportError:
-    ENGINE = "c"
+ENGINE = "c"   # the pyarrow CSV engine ran out of memory on these tables
 
 cols = pd.read_csv(SRC, nrows=0).columns
 FEATS = [c for c in cols if c not in NOT_FEAT]
@@ -44,7 +42,7 @@ df[FEATS] = df[FEATS].fillna(0)
 keys = [df["code1"], df["aligner"]]
 print(f"{len(df)} MSAs, {df.groupby(keys).ngroups} groups (family x aligner)", flush=True)
 
-# ranks inside each group (Spearman = Pearson of ranks)
+# ---- ranks inside each group (Spearman = Pearson of ranks) ----
 R = df.groupby(keys)[FEATS].rank().astype(np.float32)
 ry = df.groupby(keys)[Y].rank().astype(np.float32)
 gid = df.groupby(keys).ngroup().to_numpy()
@@ -84,17 +82,20 @@ for al in ALIGNERS:
     print(al, " | ".join(f"{r.feature} {r.mean_rho:+.3f} ({r['same_sign_%']:.0f}% same sign)" for _, r in s.iterrows()))
     print(f"   features with |mean rho| > 0.3: {(per[per.aligner == al].abs_mean_rho > 0.3).sum()}, > 0.5: {(per[per.aligner == al].abs_mean_rho > 0.5).sum()}")
 
-# linear check: Ridge on group-rank-scaled features
+# ---- linear check: Ridge on group-rank-scaled features ----
 size = df.groupby(keys)[Y].transform("size").to_numpy(np.float32)
 X = ((R.to_numpy() - 1) / np.maximum(size[:, None] - 1, 1)).astype(np.float32)
 yr = ((ry.to_numpy() - 1) / np.maximum(size - 1, 1)).astype(np.float32)
-fam = df["code1"].to_numpy(); al_arr = df["aligner"].to_numpy()
+fam = df["code1"].to_numpy()
+al_arr = df["aligner"].to_numpy()
 del R, Rc, yc
 
 
 def within_spearman(pred, mask):
+    """mean over groups (family x aligner) of Spearman(pred, d_seq)"""
     d = pd.DataFrame({"g": gid[mask], "p": pred, "y": yr[mask]})
-    d["p"] = d.groupby("g")["p"].rank(); d["y"] = d.groupby("g")["y"].rank()
+    d["p"] = d.groupby("g")["p"].rank()
+    d["y"] = d.groupby("g")["y"].rank()
     return d.groupby("g").apply(lambda x: x["p"].corr(x["y"]), include_groups=False).mean()
 
 

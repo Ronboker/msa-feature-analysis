@@ -1,4 +1,11 @@
-"""Test removing features flagged as noisy by importance methods.
+"""
+Retrain-from-scratch experiment: does removing 26 consensus_noisy features improve performance?
+
+Model A: all 153 features  (baseline retrained)
+Model B: 127 features      (minus the 26 consensus_noisy features)
+
+Same architecture, same train/test split, same hyperparameters for fair comparison.
+Outputs saved to: results_analyzer/ablation_output/noisy_removal/
 """
 from __future__ import annotations
 import sys

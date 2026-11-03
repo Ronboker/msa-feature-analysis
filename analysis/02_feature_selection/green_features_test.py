@@ -1,7 +1,13 @@
-"""Compare all features vs LOFO "green" features (Performance_Drop > 0).
+"""
+Green Features Test
+===================
+Compares performance: all features vs green features only.
+Runs TWO models in parallel:
+  - RF  : trained fresh with 5-fold GroupKFold CV
+  - DL  : pre-trained BAliBASE model (green = zero-out non-green features)
 
-Runs a fresh RF (GroupKFold) and a pre-trained BAliBASE DL model with
-non-green features zeroed.
+Green = LOFO features where Performance_Drop > 0.
+Safe to run in parallel with balibase_full_analysis.py (~15 min).
 """
 from __future__ import annotations
 import sys

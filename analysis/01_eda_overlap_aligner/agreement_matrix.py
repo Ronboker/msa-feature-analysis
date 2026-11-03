@@ -1,4 +1,7 @@
-"""Agreement heatmap across feature-importance methods.
+"""
+Agreement matrix: SHAP group vs Ablation group.
+Shows how many features each pair of methods classify the same way,
+and how many they contradict.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -150,5 +153,5 @@ out = OUT_DIR / "agreement_matrix.png"
 plt.savefig(out, dpi=150, bbox_inches="tight")
 plt.close()
 print(f"Saved: {out}")
-print(f"\nסיכום: {agree} הסכמות | {mild} אי-הסכמה קלה | {conflict} סתירות")
+print(f"\nSummary: {agree} agreements | {mild} mild disagreements | {conflict} contradictions")
 print(matrix)

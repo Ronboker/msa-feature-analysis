@@ -1,4 +1,15 @@
-"""Evaluate a reduced-feature model.
+"""
+Standalone experiment: 31 cluster representatives vs 153 features.
+
+READ-ONLY — does not modify any project files.
+
+Method:
+  - Load existing cluster_assignments.csv (one representative per cluster = best z_combined)
+  - Load features + pretrained model + scaler (unchanged)
+  - Run inference twice:
+      (a) baseline: all 153 features
+      (b) reduced:  only the 31 cluster representatives (rest zeroed out)
+  - Compare Pearson r, MAE, rank correlation
 """
 from __future__ import annotations
 import sys

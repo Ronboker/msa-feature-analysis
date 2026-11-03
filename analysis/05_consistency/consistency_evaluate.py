@@ -1,12 +1,14 @@
 """
-Evaluate the Step C consistency scores on the families in cache/ (no server, no network training).
-Inside each aligner (group = family x aligner), "ranking" = Spearman with ACCURACY (= -d_seq), higher = better.
+Evaluate the consistency scores on the families in cache/ (report 4.5; no server, no network training).
+Inside each aligner (group = family x aligner), "ranking" = Spearman with accuracy (= -d_seq), higher = better.
   1. single scores: cons_respair, cons_respair_gap, cons_column vs SoP (default) and soft-gap SoP (GO -6, GE -0.2)
   2. Ridge, leave-one-family-out, features rank-scaled per family x aligner (like Model 2):
        Model D features | Model D + 3 consistency | Model E features | Model E + 3 consistency | consistency only
      -> does consistency add information beyond the existing features, and does E still match D with it?
-Writes only new files: results/ (in this folder)
+Writes results/consistency_eval_<n>fams.csv (results_balibase/ with --dataset balibase)
+Usage: python consistency_evaluate.py [--dataset orthomam|balibase]
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -15,11 +17,14 @@ from sklearn.linear_model import Ridge
 
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[2]
-import sys as _sys
-DATASET = _sys.argv[_sys.argv.index("--dataset") + 1] if "--dataset" in _sys.argv else "orthomam"
-D_CSV = LAB / "csv" / "Model_D.csv" if DATASET == "orthomam" else LAB / "the data" / "balibase_features_w_aligner_090426.csv"
+DATASET = sys.argv[sys.argv.index("--dataset") + 1] if "--dataset" in sys.argv else "orthomam"
+if DATASET == "orthomam":
+    D_CSV = LAB / "csv" / "Model_D.csv"
+else:
+    D_CSV = LAB / "the data" / "balibase_features_w_aligner_090426.csv"
 E_CSV = LAB / "csv" / "replace_unweighted_sop" / "Model_D_subst2pairs.csv"
-OUT = HERE / ("results" if DATASET == "orthomam" else "results_balibase"); OUT.mkdir(exist_ok=True)
+OUT = HERE / ("results" if DATASET == "orthomam" else "results_balibase")
+OUT.mkdir(exist_ok=True)
 CACHE_DIR = HERE / ("cache" if DATASET == "orthomam" else "cache_balibase")
 Y, SOP, SOFT = "dseq_from_true", "sp_BLOSUM62_GO_-10_GE_-0.5", "sp_BLOSUM62_GO_-6_GE_-0.2"
 CONS = ["cons_respair", "cons_respair_gap", "cons_column"]
@@ -39,8 +44,10 @@ def load(path):
 
 D = load(D_CSV)
 E = load(E_CSV) if DATASET == "orthomam" else D[["code1", "code"]].copy()   # BAliBASE: no pair counts yet -> no Model E
-FD = [c for c in D.columns if c not in NOT_FEAT]; FE = [c for c in E.columns if c not in NOT_FEAT]
-df = D.merge(cons, on=["code1", "code", "aligner"]).merge(E[["code1", "code"] + [c for c in FE if c not in FD]], on=["code1", "code"])
+FD = [c for c in D.columns if c not in NOT_FEAT]
+FE = [c for c in E.columns if c not in NOT_FEAT]
+df = D.merge(cons, on=["code1", "code", "aligner"])
+df = df.merge(E[["code1", "code"] + [c for c in FE if c not in FD]], on=["code1", "code"])
 print(f"merged {len(df)} MSAs; Model D {len(FD)} features, Model E {len(FE)} features", flush=True)
 keys = [df.code1, df.aligner]
 gid = df.groupby(keys).ngroup().to_numpy()
@@ -103,10 +110,12 @@ SETS = {"Model D (153)": X_D, "Model D + consistency": np.hstack([X_D, X_C]),
         "Model E (372)": X_E, "Model E + consistency": np.hstack([X_E, X_C]), "consistency only (3)": X_C}
 if DATASET != "orthomam":
     SETS = {k: v for k, v in SETS.items() if "Model E" not in k}
-famarr = df.code1.to_numpy(); res = {}
+famarr = df.code1.to_numpy()
+res = {}
 for name, X in SETS.items():
     for al in ALIGNERS:
-        m = (df.aligner == al).to_numpy(); Xm, ym, fm = X[m], y_r[m], famarr[m]
+        m = (df.aligner == al).to_numpy()
+        Xm, ym, fm = X[m], y_r[m], famarr[m]
         pred = np.zeros(m.sum(), np.float32)
         for f in np.unique(fm):                                     # leave one family out
             te = fm == f

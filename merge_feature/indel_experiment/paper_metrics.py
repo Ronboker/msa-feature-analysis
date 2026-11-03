@@ -1,6 +1,7 @@
 """
-Evaluate every trained run with the SAME scoring and names as the paper
-(Serok et al., "A deep-learning-based score to evaluate multiple sequence alignments").
+Scores every trained run with the same measures and names as the paper
+(Serok et al. 2026, "A deep learning-based score to evaluate multiple sequence alignments").
+The "success rate" of the report = closer_than_SoP_%.
 
 Paper metrics (test MSA-batches only):
   Model 2 - "pick-the-best-MSA": in each MSA-batch the model selects one MSA (lowest
@@ -13,9 +14,10 @@ Paper metrics (test MSA-batches only):
             % of MSA-batches where |r(model, d_seq)| > |r(SoP, d_seq)|.
 Both are computed for every run (model1 and model2 configs).
 
-Read-only inputs: predictions from run_fair.py (models/<tag>_seed<seed>/),
-csv/orthomam_first_model.csv (d_seq + SoP), the data/orthomam_features_w_aligner_090426.csv
-(d_seq of the default aligner MSAs). Writes only NEW files under results/paper_metrics/.
+Inputs: predictions of run_fair.py / run_history.py (models/<tag>_seed<seed>/),
+csv/orthomam_first_model.csv (d_seq + SoP), the data/*_features_w_aligner_090426.csv
+(d_seq of the default aligner MSAs). Writes results/paper_metrics/ (per_batch_<tag>_seed<seed>.csv
+is the per-family input of family_bootstrap.py and equivalence_tests.py).
 
 Usage:
   python paper_metrics.py                       # every run that has predictions
@@ -34,7 +36,7 @@ from scipy import stats
 LAB = Path(__file__).resolve().parents[3]          # .../lab
 TRUTH_CSV = LAB / "csv" / "orthomam_first_model.csv"
 DEFAULTS_CSV = LAB / "the data" / "orthomam_features_w_aligner_090426.csv"
-BALIBASE_CSV = LAB / "the data" / "balibase_features_w_aligner_090426.csv"   # 24 Oct: BAliBASE runs (balibase_*)
+BALIBASE_CSV = LAB / "the data" / "balibase_features_w_aligner_090426.csv"   # for the balibase_* runs
 TRUE, SOP, PRED = "dseq_from_true", "sp_BLOSUM62_GO_-10_GE_-0.5", "predicted_score"
 ALIGNERS = {"mafft": "MAFFT", "prank": "PRANK", "muscle": "Muscle", "baliphy": "BAli-Phy"}
 OUT = Path("results/paper_metrics")
@@ -46,7 +48,8 @@ def load_truth():
     t[SOP] = pd.to_numeric(t[SOP], errors="coerce")
     b = pd.read_csv(BALIBASE_CSV, usecols=["code1", "code", TRUE, SOP], dtype={"code1": str, "code": str})
     t = pd.concat([t, b], ignore_index=True)   # family names never collide (numbers vs BBA/BBS)
-    t[TRUE] = pd.to_numeric(t[TRUE], errors="coerce"); t[SOP] = pd.to_numeric(t[SOP], errors="coerce")
+    t[TRUE] = pd.to_numeric(t[TRUE], errors="coerce")
+    t[SOP] = pd.to_numeric(t[SOP], errors="coerce")
     t = t.dropna(subset=[TRUE, SOP])
     d = pd.concat([pd.read_csv(DEFAULTS_CSV, usecols=["code1", "code", TRUE, "aligner"], dtype=str),
                    pd.read_csv(BALIBASE_CSV, usecols=["code1", "code", TRUE, "aligner"], dtype=str)], ignore_index=True)

@@ -1,11 +1,11 @@
 """
-Optuna hyper-parameter search for one feature set (Ksenia, 2026-10-19).
+Optuna hyper-parameter search for one feature set (report 4.3.3: does re-tuning close the overfitting gap?).
 
 Why: the network's hyper-parameters (run_fair.py) were tuned for the original 153 features (Model D).
 Replacement models have more features (A: 300, D-12+pairs: 372) and may need e.g. stronger
 regularization (L1 = Lasso-type, L2 = Ridge-type), more dropout or another network size.
 
-Fair + no leakage:
+Fair and without leakage:
   - one fixed split (random_state 12345); the score Optuna optimizes is the Keras validation loss
     = the validation families inside the training set (model_train.py split). Test families are
     never used for choosing hyper-parameters.
@@ -16,7 +16,7 @@ learning rate 1e-5..1e-2, batch size, regularizer l1 / l2 / l1_l2 with strength 
 
 Resumable: the study is stored in results/optuna/<name>.journal; trials already done are kept.
 The current run_fair.py defaults are queued as trial 0, so the search can only match or beat them.
-Writes only new files under results/optuna/.
+Writes results/optuna/ (<name>_best.json is read by run_history.py --tuned).
 
 Usage:  python run_optuna.py <name> [--trials 25] [--max-new 4] [--cv] [--quick]
 """
@@ -44,7 +44,8 @@ TUNE_SEED = 12345
 # More robust than one split (the single-split search over-fitted Model E's settings). Study name <name>_cv.
 CV = "--cv" in sys.argv
 CV_SEEDS = [12345, 1, 2] if CV else [TUNE_SEED]
-OUT = Path("results/optuna"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path("results/optuna")
+OUT.mkdir(parents=True, exist_ok=True)
 STUDY = (f"{NAME}_quick" if QUICK else NAME) + ("_cv" if CV else "")
 LAYER = [8, 16, 32, 64, 128, 256, 512]
 
@@ -89,7 +90,7 @@ def one_split(trial, hp, seed):
         h = out["results"]["history"].history
         best_val = float(min(h["val_loss"]))          # EarlyStopping restores these weights
         trial.set_user_attr("epochs_run", len(h["val_loss"]))
-        # test scores only logged for information - NOT used to choose
+        # test scores are only logged for information, they are not used to choose
         for k in ("pearson_r", "avg_per_msa_corr", "top50_percentage"):
             trial.set_user_attr(f"test_{k}_seed{seed}_info_only", float(out["metrics"][k]))
         print(f"-> best val_loss {best_val:.5f} ({len(h['val_loss'])} epochs)", flush=True)
@@ -109,8 +110,8 @@ if len(study.trials) == 0:   # trial 0 = the current defaults (run_fair.py)
                          "lr": d["learning_rate"], "batch_size": d["batch_size"], "l2": d["l2"]})
 done = len([t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE])
 left = max(0, N_TRIALS - done)
-# --max-new K: run at most K trials in this process, then exit (a fresh process per few trials keeps
-# memory from piling up - the Mac killed long runs with "Killed: 9"); run_optuna_resume.sh loops.
+# --max-new K: run at most K trials in this process, then exit. A fresh process every few trials keeps
+# memory from piling up (the Mac killed long runs with "Killed: 9"); run the script again to continue.
 if "--max-new" in sys.argv:
     left = min(left, int(sys.argv[sys.argv.index("--max-new") + 1]))
 print(f"{STUDY}: {done} trials done, running {left} more", flush=True)

@@ -15,4 +15,4 @@ Scripts for report §4.6 (within-aligner ranking, SoP-within-aligner, two-stage 
 Training still uses `merge_feature/indel_experiment/run_history.py --within-aligner`.  
 Those filenames are **symlinked** back into `merge_feature/indel_experiment/` so old commands keep working.
 
-Report replay: `report_scripts/r4_6_*.py`.
+Report replay: `report_scripts/4.6_within_aligner/`.
