@@ -46,7 +46,7 @@ msa-feature-analysis/
 │   ├── 03_linear_models/
 │   ├── 04_pair_counts/       # Ron feature
 │   ├── 05_consistency/       # Ron feature
-│   └── 06_within_aligner/    # pointer to experiment runners
+│   └── 06_within_aligner/    # §4.6 within-aligner / two-stage scripts
 ├── merge_feature/            # heavy trainings (indel_experiment, …)
 ├── ridge_matrix/
 ├── report_scripts/
