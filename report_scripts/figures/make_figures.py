@@ -160,7 +160,7 @@ ax.text(150, .872, "dotted lines = all features", fontsize=8, color=GREY)
 ax.set_title("Accuracy holds down to about 20 features (Model 2, backward elimination with retraining)", loc="left")
 save(fig, "fig07_sbfe_curve.png")
 
-# ---- Figure 8: Ridge + LASSO (values from ridge_matrix/results.txt, aa_groups_results.txt, lasso_results.txt)
+# ---- Figure 8: Ridge + LASSO (values from analysis/03_linear_models/results.txt, aa_groups_results.txt, lasso_results.txt)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1.15, 1]})
 r = [("Learned 210 pairs", .8609), ("BLOSUM62", .8623), ("PAM250", .8624), ("Dayhoff 6 groups", .8573),
      ("Hydrophobic / polar", .8566), ("3 charge classes", .8547), ("Identical / different", .8484),

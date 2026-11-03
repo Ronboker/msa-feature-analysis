@@ -1,11 +1,11 @@
-"""Task 1: compare the Ridge-learned pair weights (ridge_matrix/learned_matrix.csv) with
+"""Task 1: compare the Ridge-learned pair weights (analysis/03_linear_models/learned_matrix.csv) with
 LG log-odds (the simulator's model), BLOSUM62 and PAM250. No training, no server."""
 import os, sys, numpy as np, pandas as pd
 from scipy.stats import pearsonr, spearmanr
 from Bio.Align import substitution_matrices as sm
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lg_matrix import logodds, as_dict, ORDER
-LEARNED = sys.argv[1] if len(sys.argv) > 1 else "../../../../ridge_matrix/learned_matrix.csv"
+LEARNED = sys.argv[1] if len(sys.argv) > 1 else "../../../../analysis/03_linear_models/learned_matrix.csv"
 L = pd.read_csv(LEARNED, index_col=0)
 keys = [(a, b) for i, a in enumerate(ORDER) for b in ORDER[i:]]          # 210 = 20 diag + 190 off
 off = [k for k in keys if k[0] != k[1]]

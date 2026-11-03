@@ -13,7 +13,7 @@ import time
 import numpy as np
 import pandas as pd
 
-DEFAULT_SRC = "../../csv/merged_features_ordered.csv"
+DEFAULT_SRC = "../../../csv/merged_features_ordered.csv"
 LABEL, FAM = "dseq_from_true", "code1"
 AAS = list("AGPSTDENQHKRILMVFWYC")   # Dayhoff group order: small | acid/amide | basic | hydrophobic | aromatic | C
 

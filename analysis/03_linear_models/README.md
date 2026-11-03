@@ -1,7 +1,14 @@
-# §4.3 — Linear models (analysis mirror)
+# §4.3 — Linear models (Ridge / LASSO)
 
-**For the written report** (Ridge learned matrix, LASSO path, B vs B_total), prefer:
+Report scripts and saved outputs for the learned substitution matrix, LASSO path, and related checks.
 
-- `ridge_matrix/` (scripts + saved outputs used by `report_scripts/4.3_linear_models/`)
+Main entry points:
 
-This folder is a thinner copy of the same Ridge/LASSO / linear A-vs-D scripts.
+- `ridge_matrix.py` — Ridge learned weights vs BLOSUM62 / identity
+- `lasso_matrix.py` — LASSO sparsity path
+- `ridge_common.py` — shared data load, demeaning and folds
+- `ridge_path.py`, `aa_groups_test.py` — related Ridge checks
+- `compare_AD.py`, `compare_AD_weights.py` — linear A vs D
+- `forward_selection/` — forward-selection feature orders
+
+Report replay: `report_scripts/4.3_linear_models/`.

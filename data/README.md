@@ -18,7 +18,7 @@ Ids: `code1` = family, `code` = alternative MSA. Label: `dseq_from_true` (distan
 
 ## Full data (not in the repository)
 
-The full tables are 0.3-1.1 GB each (about 6 GB in total). The original feature tables come from the `sp_alternative` pipeline of Serok et al. (OrthoMaM v12 and BAliBASE); the pair counts were computed with `model/my_new_feature.py`. The scripts expect a `csv/` folder **next to** the repository folder (`LAB1/csv`, with a link `LAB1/the data -> csv/the data`):
+The full tables are 0.3-1.1 GB each (about 6 GB in total). The original feature tables come from the `sp_alternative` pipeline of Serok et al. (OrthoMaM v12 and BAliBASE); the pair counts were computed with `model/my_new_feature.py` (also at `analysis/04_pair_counts/my_new_feature.py`). The scripts expect a `csv/` folder **next to** the repository folder (`LAB1/csv`, with a link `LAB1/the data -> csv/the data`):
 
 - `the data/orthomam_features_w_aligner_090426.csv` (545,700 rows), `the data/balibase_features_w_aligner_090426.csv` (471,573 rows): the original tables
 - `merged_features_ordered.csv` (544,637 rows): OrthoMaM features joined with the pair counts

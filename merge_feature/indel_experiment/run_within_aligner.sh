@@ -1,0 +1,1 @@
+../../analysis/06_within_aligner/run_within_aligner.sh

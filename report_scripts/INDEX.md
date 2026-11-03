@@ -18,8 +18,8 @@ files again into `indel_experiment/results/` (same content); the Ridge/LASSO fil
   - trainings: `run_history.py`, `run_fair.py`, `run_rf.py`, `run_optuna.py`
   - scoring: `paper_metrics.py`; statistics: `compare_10seeds.py`, `family_bootstrap.py`, `equivalence_tests.py`
   - saved runs: `indel_experiment/results/`
-- Other code: `analysis/05_consistency/` (consistency features, also linked as `merge_feature/consistency`), `ridge_matrix/` (Ridge/LASSO),
-  `analysis/02_feature_selection/` (backward elimination, run inside `sp_alternative/results_analyzer`), `report_scripts/figures/` (figures).
+- Other code: `analysis/05_consistency/` (consistency features, also linked as `merge_feature/consistency`), `analysis/03_linear_models/` (Ridge/LASSO),
+  `analysis/02_feature_selection/` (backward elimination, run inside `sp_alternative/results_analyzer`), `analysis/04_pair_counts/`, `analysis/06_within_aligner/`, `report_scripts/figures/` (figures).
   `analysis/` is ordered like the report sections, see `analysis/README.md`.
 - Data: `LAB1/csv/` next to the repository (feature tables; `csv/the data/` = the original tables of Serok et al.), see `data/README.md`.
 
@@ -44,12 +44,14 @@ for example `python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py`.
 | --- | --- | --- | --- |
 | 4.2 + Figure 6 | `r4_2_backward_elimination.py` | Backward elimination keeps full accuracy down to about 20 features; best points 73 (simulated) and 59 (empirical) features. | sequential_elimination_full.py |
 
+
 ### 4.3 Linear models - `4.3_linear_models/`
 
 | Report | File | Result | Underlying script(s) |
 | --- | --- | --- | --- |
-| 4.3.1 + Figure 7a | `r4_3_1_ridge_learned_matrix.py` | Ridge: learned 210 weights rho 0.861, BLOSUM62 0.862, identity 0.848, none 0.795; learned vs BLOSUM62 r = 0.33. | ridge_matrix/aa_groups_test.py, ridge_matrix/ridge_matrix.py, ridge_matrix/ridge_path.py |
-| 4.3.2 + Figure 7b | `r4_3_2_lasso.py` | LASSO: with 72 of the 233 inputs rho is 0.861 (best 0.862). | ridge_matrix/lasso_matrix.py, ridge_matrix/ridge_matrix.py |
+| 4.3.1 + Figure 7a | `r4_3_1_ridge_learned_matrix.py` | Ridge: learned 210 weights rho 0.861, BLOSUM62 0.862, identity 0.848, none 0.795; learned vs BLOSUM62 r = 0.33. | analysis/03_linear_models/aa_groups_test.py, ridge_matrix.py, ridge_path.py |
+| 4.3.2 + Figure 7b | `r4_3_2_lasso.py` | LASSO: with 72 of the 233 inputs rho is 0.861 (best 0.862). | analysis/03_linear_models/lasso_matrix.py, ridge_matrix.py |
+
 | 4.3.3 (How much / How we checked it) | `r4_3_3_overfitting_gap.py` | Overfitting gap (train minus validation Pearson) 0.003 for D, 0.010 for E, up to 0.015 for C; Optuna, learning curve and random forest do not close it. | analyze_history.py, learning_curve.py, summarize_rf.py |
 | 4.3.3 (How we handled it) + Table 3 row E-LearnedSoP | `r4_3_3_e_learnedsop.py` | E-LearnedSoP: success 84.4% vs 82.5%, chosen d_seq -0.0001 [-0.0005, 0.0003], overfitting gap 0.0100 to 0.0044. | analyze_history.py, family_bootstrap.py, paper_metrics.py |
 
