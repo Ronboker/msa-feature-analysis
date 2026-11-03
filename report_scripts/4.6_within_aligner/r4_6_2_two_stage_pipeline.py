@@ -17,4 +17,4 @@ train(
     ['run_history.py', 'model_d_cons', '--within-aligner', '--aligner', 'muscle', '--loss', 'hybrid_weighted_ranknet_loss', '--seeds', '12345,1,2,3,4,5,6,7,8,9'],
     ['run_history.py', 'model_d_cons', '--within-aligner', '--aligner', 'baliphy', '--loss', 'hybrid_weighted_ranknet_loss', '--seeds', '12345,1,2,3,4,5,6,7,8,9'],
 )
-run(['two_part_pick_al.py', 'model_d_cons_hist', 'model_d_cons_wa_mafftonly_hybrid_weighted_ranknet_hist', 'model_d_cons_wa_prankonly_hybrid_weighted_ranknet_hist', 'model_d_cons_wa_muscleonly_hybrid_weighted_ranknet_hist', 'model_d_cons_wa_baliphyonly_hybrid_weighted_ranknet_hist'])
+run(['two_part_pick_al.py', 'model_d_cons_hist', 'model_d_cons_wa_hist', 'model_d_cons_wa_{al}only_hist', 'model_d_cons_wa_{al}only_hybrid_weighted_ranknet_hist'])
