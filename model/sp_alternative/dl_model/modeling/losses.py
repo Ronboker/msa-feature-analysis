@@ -60,7 +60,9 @@ def _ranknet_pairwise(y_true: tf.Tensor, y_pred: tf.Tensor, margin: float, eps: 
     diff_pred = tf.expand_dims(y_pred, 1) - tf.expand_dims(y_pred, 0)
 
     S = tf.cast(diff_true < 0, tf.float32)
-    P = tf.nn.sigmoid(diff_pred - tf.cast(margin, tf.float32))
+    # lower prediction = better MSA, so P(i before j) must grow when y_pred_i < y_pred_j
+    # (sigmoid(diff_pred - margin) rewarded the opposite order)
+    P = tf.nn.sigmoid(-diff_pred - tf.cast(margin, tf.float32))
 
     eps = tf.cast(eps, tf.float32)
     loss = -(S * tf.math.log(P + eps) + (1.0 - S) * tf.math.log(1.0 - P + eps))
@@ -79,8 +81,9 @@ def _kendall_smooth(y_true: tf.Tensor, y_pred: tf.Tensor) -> tf.Tensor:
 
 def _listnet(y_true: tf.Tensor, y_pred: tf.Tensor) -> tf.Tensor:
     y_true, y_pred = _flatten(y_true, y_pred)
-    true_prob = tf.nn.softmax(y_true, axis=-1)
-    pred_prob = tf.nn.softmax(y_pred, axis=-1)
+    # lower y = better MSA, so the top-probability mass must go to the lowest y (softmax(+y) favoured the worst MSAs)
+    true_prob = tf.nn.softmax(-y_true, axis=-1)
+    pred_prob = tf.nn.softmax(-y_pred, axis=-1)
     return -tf.reduce_sum(true_prob * tf.math.log(pred_prob + 1e-10))
 
 
@@ -88,14 +91,17 @@ def _approx_ndcg(y_true: tf.Tensor, y_pred: tf.Tensor, eps: float) -> tf.Tensor:
     y_true, y_pred = _flatten(y_true, y_pred)
     eps = tf.cast(eps, tf.float32)
 
+    # lower y / lower prediction = better MSA: rank 1 is the lowest prediction, and the biggest gain goes to the
+    # lowest y_true (relevance = max(y) - y). With gain 2^y - 1 and rank 1 = highest prediction, the worst MSAs counted most.
+    rel = tf.reduce_max(y_true) - y_true
     pred_diffs = tf.expand_dims(y_pred, 1) - tf.expand_dims(y_pred, 0)
-    soft_rank = tf.reduce_sum(tf.nn.sigmoid(-pred_diffs), axis=-1) + 1.0
+    soft_rank = tf.reduce_sum(tf.nn.sigmoid(pred_diffs), axis=-1) + 1.0
 
-    gains = tf.pow(2.0, y_true) - 1.0
+    gains = tf.pow(2.0, rel) - 1.0
     discounts = 1.0 / (tf.math.log(1.0 + soft_rank) / tf.math.log(2.0))
     dcg = tf.reduce_sum(gains * discounts)
 
-    sorted_true = tf.sort(y_true, direction="DESCENDING")
+    sorted_true = tf.sort(rel, direction="DESCENDING")
     ideal_gains = tf.pow(2.0, sorted_true) - 1.0
     ideal_discounts = 1.0 / (tf.math.log(1.0 + tf.range(1, tf.size(y_true) + 1, dtype=tf.float32)) / tf.math.log(2.0))
     idcg = tf.reduce_sum(ideal_gains * ideal_discounts)

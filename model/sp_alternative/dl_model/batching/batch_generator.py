@@ -1,4 +1,4 @@
-from tensorflow.keras.utils import Sequence
+from keras.api.utils import Sequence
 import numpy as np
 import pandas as pd
 from typing import Literal, List, Any, Iterator, Tuple, Optional
@@ -37,6 +37,8 @@ class BatchGenerator(Sequence):
         self.features_w_names = self.features_w_names[mask]
         self.features_w_names = self.features_w_names.reset_index(drop=True)
         self.msa_ids = self.msa_ids[mask]
+        if self.aligners is not None:  # the aligner labels must be filtered like the rows above
+            self.aligners = np.asarray(self.aligners)[mask]
         self.unique_msa_ids = np.unique(self.msa_ids)
         self.batches = self._precompute_batches()
 

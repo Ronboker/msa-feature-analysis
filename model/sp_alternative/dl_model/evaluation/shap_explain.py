@@ -14,7 +14,13 @@ def run_shap_keras(model, X_test: pd.DataFrame, out_dir: str, sample_n: int = 50
     X_subset = X_test.sample(n=min(sample_n, len(X_test)), random_state=42)
 
     explainer = shap.Explainer(model, X_subset)
-    shap_values = explainer(X_subset)
+    # PermutationExplainer needs max_evals >= 2 * num_features + 1; the SHAP
+    # default (500) is too low once there are more than ~249 features, which
+    # crashed here for the 384/296-feature runs. Compute it from the actual
+    # feature count instead of relying on the library default.
+    n_features = X_subset.shape[1]
+    max_evals = max(500, 2 * n_features + 1)
+    shap_values = explainer(X_subset, max_evals=max_evals)
 
     joblib.dump(explainer, f"{out_dir}/explainer_{run_id}.pkl")
     joblib.dump(shap_values, f"{out_dir}/shap_values_{run_id}.pkl")
