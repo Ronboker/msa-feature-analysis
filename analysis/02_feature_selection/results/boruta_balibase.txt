@@ -1,0 +1,26 @@
+Boruta on balibase (Model D features, 60 MSAs per family, 30 rounds, seed 1)
+confirmed 146, tentative 4, rejected 3 of 153
+random forest, within-family Spearman on test families: all features 0.889, confirmed only 0.889
+
+top 20 by hits:
+                                            feature  hits    status
+                          sp_mismatch_norm_BLOSUM62    30 confirmed
+      sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-0.5    30 confirmed
+                        sp_norm_PAM250_GO_-10_GE_-1    30 confirmed
+                              sp_PAM250_GO_-6_GE_-1    30 confirmed
+                         sp_norm_PAM250_GO_-6_GE_-1    30 confirmed
+                           sp_PAM250_GO_-10_GE_-0.2    30 confirmed
+                      sp_norm_PAM250_GO_-10_GE_-0.2    30 confirmed
+                            sp_PAM250_GO_-6_GE_-0.2    30 confirmed
+                       sp_norm_PAM250_GO_-6_GE_-0.2    30 confirmed
+   sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-0.5    30 confirmed
+                         sp_BLOSUM62_GO_-10_GE_-0.5    30 confirmed
+sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-10_GE_-0.5    30 confirmed
+sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-10_GE_-0.5    30 confirmed
+       sp_HENIKOFF_with_gaps_BLOSUM62_GO_-6_GE_-0.5    30 confirmed
+    sp_HENIKOFF_without_gaps_BLOSUM62_GO_-6_GE_-0.5    30 confirmed
+ sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-6_GE_-0.5    30 confirmed
+ sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-6_GE_-0.5    30 confirmed
+        sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-1    30 confirmed
+                             sp_PAM250_GO_-10_GE_-1    30 confirmed
+                       sp_norm_PAM250_GO_-6_GE_-0.5    30 confirmed

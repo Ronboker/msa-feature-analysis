@@ -1,0 +1,15 @@
+PCA on orthomam (Model D features rank-scaled in family, 150 non-constant features, 16320 training MSAs)
+components needed: 80% of the variance 3, 90% 15, 95% 29
+PC1 explains 52.9%, PC2 24.0%
+PC1 top features: sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-1, sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-1, sp_HENIKOFF_with_gaps_PAM250_GO_-10_GE_-1, sp_HENIKOFF_without_gaps_PAM250_GO_-10_GE_-0.5, sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-1
+PC2 top features: entropy_mean, constant_sites_pct, bl_sum, num_cols_all_gaps_except1, parsimony_mean
+
+Ridge, within-family Spearman on test families:
+  all features: 0.926
+  first   1 components: 0.626
+  first   2 components: 0.807
+  first   5 components: 0.887
+  first  10 components: 0.913
+  first  20 components: 0.914
+  first  40 components: 0.919
+  first  80 components: 0.927
