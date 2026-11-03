@@ -27,7 +27,7 @@ __pycache__/
 /merge_feature/ron_feature_experiment_full/baseline_only.csv
 /merge_feature/ron_feature_experiment/features/features_with_ron.csv
 /merge_feature/gnn_poc/poc_gnn.csv
-/ridge_matrix/forward_selection/fs_stats.npz
+/analysis/03_linear_models/forward_selection/fs_stats.npz
 /merge_feature/gnn_poc/poc_base.csv
 /merge_feature/ron_feature_experiment/features/features_without_ron.csv
 /merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_348262.csv
