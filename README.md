@@ -40,7 +40,7 @@ a TOST equivalence test (`equivalence_tests.py`). `paper_metrics.py` scores ever
 msa-feature-analysis/
 ├── README.md, REFERENCES.md, LICENSE, requirements.txt
 ├── setup.sh                      # copies parts 1-2 into the model code and makes the sp_alternative link
-├── model/                        # the code of Serok et al. with our fixes and additions (see model/CHANGES.md)
+├── model/                        # the code of Serok et al. with my fixes and additions (see model/CHANGES.md)
 │   ├── sp_alternative/           #   Python: features, Model 1 / Model 2
 │   ├── sp_alternative_cpp/       #   C++: fast features and d_seq
 │   └── my_new_feature.py         #   the 231 pair-count features (used by both pipelines)
@@ -140,7 +140,7 @@ Jeffrey L. Thorne and **Tal Pupko** (Tel Aviv University), and are described in:
 
 Their code is copied into `model/` from the original repositories,
 [`sp_alternative`](https://github.com/nimrodSerokTAU/sp_alternative) (Python, commit 766a6a6) and
-[`sp_alternative_cpp`](https://github.com/nimrodSerokTAU/sp_alternative_cpp) (C++, commit 13e3c53), with our changes
+[`sp_alternative_cpp`](https://github.com/nimrodSerokTAU/sp_alternative_cpp) (C++, commit 13e3c53), with my changes
 applied. [model/CHANGES.md](model/CHANGES.md) lists every change and why, and the git history has the original code,
 the bug fixes and our additions as three separate commits. The most important fixes are in `dl_model/modeling/losses.py`
 (the RankNet sign, and the direction of the ListNet / approximate-NDCG losses) and `dl_model/batching/batch_generator.py`
