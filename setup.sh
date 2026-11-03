@@ -13,7 +13,7 @@ ln -sfn sp_alternative_fixed sp_alternative
 cp analysis/01_eda_overlap_aligner/*.py analysis/02_feature_selection/*.py sp_alternative_fixed/results_analyzer/
 cp analysis/04_pair_counts/pipeline_plugins/python/pair_stats.py sp_alternative_fixed/classes/
 cp analysis/04_pair_counts/pipeline_plugins/python/test_on_example_data.py sp_alternative_fixed/
-cp analysis/04_pair_counts/pair_counts/my_new_feature.py .
+cp analysis/04_pair_counts/my_new_feature.py .
 
 # Optional: C++ feature tool (skip with SKIP_CPP=1)
 if [[ "${SKIP_CPP:-0}" != "1" ]]; then

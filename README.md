@@ -27,7 +27,7 @@ Full tables (~6 GB) are not in git — see `data/README.md`.
 |---|---|
 | Numbers from the written report | `report_scripts/` (start with `INDEX.md`) |
 | Code ordered like the report (§4) | `analysis/` — see `analysis/README.md` |
-| **231 pair counts** (Ron) | `analysis/04_pair_counts/` |
+| **231 pair counts** (Ron) | `analysis/04_pair_counts/my_new_feature.py` |
 | **Consistency features** (Ron) | `analysis/05_consistency/` |
 | Main trainings | `merge_feature/indel_experiment/` — `python run_batch.py list` |
 | Ridge / LASSO (§4.3) | `ridge_matrix/` (also thin mirror in `analysis/03_linear_models/`) |
