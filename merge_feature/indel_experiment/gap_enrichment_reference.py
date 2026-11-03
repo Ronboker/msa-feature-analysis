@@ -23,7 +23,7 @@ idx = {a: i for i, a in enumerate(AA)}
 HYD = set("ILVFMWCYA")
 LOOP = set("GPSND")
 codes = set(pd.read_csv("../../../csv/balibase/BAliBASE_Model_B.csv", usecols=["code1"]).code1.unique())
-base = "../../sp_alternative/family_seq"
+base = next(b for b in ("../../../csv/balibase_reference", "../../sp_alternative/family_seq") if os.path.isdir(b))
 
 files = {}
 for f in glob.glob(f"{base}/RV100/*.xml") + glob.glob(f"{base}/bb3_release/*/*.xml"):

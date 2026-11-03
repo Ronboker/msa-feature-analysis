@@ -43,6 +43,7 @@ for example `python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py`.
 | Report | File | Result | Underlying script(s) |
 | --- | --- | --- | --- |
 | 4.2 + Figure 6 | `r4_2_backward_elimination.py` | Backward elimination keeps full accuracy down to about 20 features; best points 73 (simulated) and 59 (empirical) features. | sequential_elimination_full.py |
+| 4.2 (forward selection) | `r4_2_forward_selection.py` | Greedy forward selection with Ridge over 384 features: test rho 0.912 with the first 10, 0.897 with all; Model 2 on the first 10/20/40/60 features: within-family Pearson 0.931 / 0.938 / 0.946 / 0.949. | analysis/03_linear_models/forward_selection/fs_prep.py, fs_run.py, fs_make_csvs.py, replace_subst_linear.py; run_fair.py |
 
 
 ### 4.3 Linear models - `4.3_linear_models/`

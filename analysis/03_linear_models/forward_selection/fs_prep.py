@@ -14,7 +14,8 @@ Outputs (in this folder): fs_stats.npz (small). Big cache (demeaned X for test-s
 """
 import os, time, numpy as np, pandas as pd
 t0 = time.time()
-SRC = "../../csv/merged_features_ordered.csv"
+CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../csv")   # LAB1/csv, next to the repository
+SRC = f"{CSV}/merged_features_ordered.csv"
 KEYS = {"code", "code1", "aligner", "ssp_from_true", "dseq_from_true", "dpos_from_true"}
 LABEL, FAM = "dseq_from_true", "code1"
 header = list(pd.read_csv(SRC, nrows=0).columns)

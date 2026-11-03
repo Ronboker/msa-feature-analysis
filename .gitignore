@@ -17,8 +17,9 @@ __pycache__/
 .vscode/
 .idea/
 
-# link to the model code, made by setup.sh
+# links made by setup.sh: the model code, and the saved runs in ../csv/saved_runs
 /sp_alternative
+/merge_feature/indel_experiment/models
 
 # Files over 2 MB (feature tables), not in git
 /merge_feature/ron_feature_experiment_full/combined_same_rows.csv

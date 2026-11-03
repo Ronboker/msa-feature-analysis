@@ -25,6 +25,12 @@ The full tables are 0.3-1.1 GB each (about 6 GB in total). The original feature 
 - `orthomam_first_model.csv`, `Model_A.csv`, `Model_B.csv`, `Model_C.csv`: written by `merge_feature/indel_experiment/export_full_csvs.py` (with `build_model_datasets.py`). `Model_D.csv` is a copy of `orthomam_first_model.csv`.
 - `Model_B_total.csv` and `balibase/BAliBASE_Model_B_total.csv`: `build_b_total.py`
 - `balibase/`: the BAliBASE pair counts (`merge_feature/pairs_balibase/build_balibase_csvs.py`) and every empirical feature set (`merge_feature/indel_experiment/build_balibase_tables.py`)
+- `forward_selection/Model_fs_top{10,20,40,60}.csv`: the first K features of the Ridge forward selection (`analysis/03_linear_models/forward_selection/fs_make_csvs.py`)
 - `consistency/`: the tables with the consistency scores (`analysis/05_consistency/build_consistency_csv.py`)
+- `saved_runs/`: one folder per trained model and seed (e.g. `model_d_hist_seed1/`) with its test predictions, written by
+  `run_history.py` / `run_fair.py`. `setup.sh` links it as `merge_feature/indel_experiment/models`, where the trainings
+  write and the analysis scripts read.
+- `balibase_reference/`: the BAliBASE reference alignments (`RV100/`, `bb3_release/`, XML), read by
+  `merge_feature/indel_experiment/gap_enrichment_reference.py`
 
 Access to the full data: contact the author.

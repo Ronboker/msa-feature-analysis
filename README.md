@@ -49,7 +49,27 @@ msa-feature-analysis/
 └── results/ , figures/
 ```
 
-Full feature tables (~6 GB) are not in git — put them in `LAB1/csv/` next to this repo (see `data/README.md`).
+## Data
+
+The data is not in git. It is one folder, `csv/`, which goes **next to** this repository (`LAB1/csv/` and
+`LAB1/msa-feature-analysis/`); `setup.sh` then makes the links the scripts use. `csv/` holds:
+
+- the feature tables (about 27 GB): the original tables of Serok et al. in `csv/the data/`, and every feature set built from them
+- `csv/saved_runs/` (7 GB): the predictions of every trained model and seed. The report scripts read these, so with
+  `csv/` every number of the report is reproduced in minutes; `--retrain` trains the models again instead.
+- `csv/balibase_reference/` (170 MB): the BAliBASE reference alignments (for the gap enrichment in 4.4.5)
+
+[`data/README.md`](data/README.md) lists every table and the script that builds it; `data/samples/` has small samples.
+
+### What the report uses
+
+Each script in `report_scripts/` calls the code behind one result; [`report_scripts/INDEX.md`](report_scripts/INDEX.md)
+lists those files in its last column. The rest of `merge_feature/` (for example `ron_feature_experiment*`,
+`no_sop_experiment`, `gnn_poc`, `weighted_pairs`, `gappos`) are earlier experiments that are not part of the report.
+
+Three steps read the alternative MSAs from the lab server, so they need server access; their outputs are already in `csv/`:
+building the feature tables themselves (`sp_alternative`), the BAliBASE pair counts (`merge_feature/pairs_balibase/`),
+and the consistency scores (`analysis/05_consistency/consistency_pilot.py`, which also feeds `r4_5_0`).
 
 ## Model and license
 

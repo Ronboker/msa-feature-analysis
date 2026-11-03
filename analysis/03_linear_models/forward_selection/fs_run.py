@@ -9,9 +9,10 @@ at checkpoints (fit on all training families) -> fs_<set>_results.txt + fs_<set>
 """
 import json, os, sys, time, numpy as np, pandas as pd
 t0 = time.time(); SET = sys.argv[1]; BUDGET = 150
+CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../csv")   # LAB1/csv, next to the repository
 S = np.load("fs_stats.npz"); feats = list(S["feats"]); XtX, Xty, yty, nrow = S["XtX"], S["Xty"], S["yty"], S["nrow"]
 if SET == "A":
-    a_cols = set(pd.read_csv("../../csv/Model_A.csv", nrows=0).columns)
+    a_cols = set(pd.read_csv(f"{CSV}/Model_A.csv", nrows=0).columns)
     pool = [i for i, f in enumerate(feats) if f in a_cols]
 else:
     pool = list(range(len(feats)))
