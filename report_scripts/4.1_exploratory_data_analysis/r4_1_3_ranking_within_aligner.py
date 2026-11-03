@@ -7,6 +7,7 @@ Writes: results/within_aligner*/
 
 Run: python r4_1_3_ranking_within_aligner.py   (no training needed)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 run(['sop_within_aligner.py'])
 run(['within_aligner_features.py'])

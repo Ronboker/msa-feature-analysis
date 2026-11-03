@@ -7,6 +7,7 @@ Writes: report_scripts/results/best_msa_aligner.txt
 
 Run: python r4_1_3_best_msa_aligner.py   (no training needed)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 import pandas as pd

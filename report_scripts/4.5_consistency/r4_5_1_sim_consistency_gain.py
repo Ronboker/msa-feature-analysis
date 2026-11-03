@@ -8,6 +8,7 @@ Writes: results/bootstrap/
 Run: python r4_5_1_sim_consistency_gain.py            (analysis only, uses the saved runs)
      python r4_5_1_sim_consistency_gain.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

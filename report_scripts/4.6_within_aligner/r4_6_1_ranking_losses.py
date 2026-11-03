@@ -8,6 +8,7 @@ Note: Losses: model/sp_alternative/dl_model/modeling/losses.py (RankNet sign and
 Run: python r4_6_1_ranking_losses.py            (analysis only, uses the saved runs)
      python r4_6_1_ranking_losses.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

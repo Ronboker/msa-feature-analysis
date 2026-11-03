@@ -8,6 +8,7 @@ Writes: results/bootstrap/model_d_hist__model_e_learned_hist.txt
 Run: python r4_3_3_e_learnedsop.py            (analysis only, uses the saved runs)
      python r4_3_3_e_learnedsop.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

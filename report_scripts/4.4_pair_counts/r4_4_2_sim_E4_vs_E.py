@@ -8,6 +8,7 @@ Writes: -
 Run: python r4_4_2_sim_E4_vs_E.py            (analysis only, uses the saved runs)
      python r4_4_2_sim_E4_vs_E.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

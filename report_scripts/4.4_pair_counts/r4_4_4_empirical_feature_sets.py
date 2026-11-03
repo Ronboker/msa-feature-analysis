@@ -8,6 +8,7 @@ Writes: results/bootstrap/balibase_*.txt
 Run: python r4_4_4_empirical_feature_sets.py            (analysis only, uses the saved runs)
      python r4_4_4_empirical_feature_sets.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

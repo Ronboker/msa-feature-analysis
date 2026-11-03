@@ -7,6 +7,7 @@ Writes: report_scripts/results/ridge_matrix/ (the originals in ridge_matrix/ are
 
 Run: python r4_3_1_ridge_learned_matrix.py   (no training needed)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 ROUT = HERE / 'results' / 'ridge_matrix'
 ROUT.mkdir(parents=True, exist_ok=True)

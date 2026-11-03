@@ -5,9 +5,10 @@ Result: cons_respair, cons_respair_gap, cons_column; cons_respair equals the GUI
 Reads: the alternative MSAs (via consistency_scores.py)
 Writes: LAB1/csv/consistency/*_cons.csv
 
-Run: python r4_5_consistency_features.py            (analysis only, uses the saved runs)
-     python r4_5_consistency_features.py --retrain  (also repeats the trainings; hours)
+Run: python r4_5_0_consistency_features.py            (analysis only, uses the saved runs)
+     python r4_5_0_consistency_features.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

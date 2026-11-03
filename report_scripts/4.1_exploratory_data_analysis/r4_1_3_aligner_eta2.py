@@ -7,6 +7,7 @@ Writes: results/aligner/, results/aligner_balibase/
 
 Run: python r4_1_3_aligner_eta2.py   (no training needed)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 run(['aligner_analysis.py'])
 run(['aligner_analysis.py', '--dataset', 'balibase'])

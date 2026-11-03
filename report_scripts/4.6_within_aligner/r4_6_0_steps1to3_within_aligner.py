@@ -5,9 +5,10 @@ Result: Steps 1 and 2 improve rho in all four aligners, step 3 (consistency) in 
 Reads: results/*_wa_*_hist.json, per_batch files
 Writes: results/within_aligner/
 
-Run: python r4_6_steps1to3_within_aligner.py            (analysis only, uses the saved runs)
-     python r4_6_steps1to3_within_aligner.py --retrain  (also repeats the trainings; hours)
+Run: python r4_6_0_steps1to3_within_aligner.py            (analysis only, uses the saved runs)
+     python r4_6_0_steps1to3_within_aligner.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

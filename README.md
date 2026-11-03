@@ -15,14 +15,20 @@ Data: simulated OrthoMaM families (340 families, about 545k MSAs, true alignment
 (294 families, about 471k MSAs, structure-based reference alignment). Each family has alternative MSAs from four aligners
 (MAFFT, PRANK, Muscle, BAli-Phy). Families are split 64:16:20 into train, validation and test, so no family is in two parts.
 
-| Report section | Question | Main code |
-|---|---|---|
-| 4.1 | How are the 153 features related? Correlation clustering (d = 1 - \|r\|, cut at 0.3), how much the aligner explains (eta squared), features whose sign changes between aligners | `merge_feature/indel_experiment/cluster_check/`, `aligner_analysis.py`, `within_aligner_features.py` |
-| 4.2 | How many features are needed? Backward elimination with retraining | `analysis/02_feature_reduction/sequential_elimination_full.py` |
-| 4.3 | What do the 210 amino-acid pair counts encode? Ridge / LASSO learned substitution matrix vs BLOSUM62; overfitting checks (Optuna, learning curve, random forest) | `ridge_matrix/`, `run_optuna.py`, `learning_curve.py`, `run_rf.py` |
-| 4.4 | Can 231 residue-pair counts replace the SoP features? Feature sets A-E on simulated and empirical data; do gaps facing core residues mark a bad MSA? | `run_fair.py`, `run_history.py`, `build_balibase_tables.py`, `gap_*.py`, `ridge_b_vs_btotal.py` |
-| 4.5 | Does a GUIDANCE-like consistency score (agreement with the other alternative MSAs) help? | `merge_feature/consistency/` |
-| 4.6 | Better ranking inside one aligner: within-aligner training, one model per aligner, ranking losses, and a two-stage pipeline (Model 2 picks the aligner, the aligner's model picks the MSA) | `run_history.py --within-aligner`, `two_part_pick_al.py` |
+| Report section | Question | Scripts (`report_scripts/`) | Main code |
+|---|---|---|---|
+| 3.1 Data | The feature tables and how they were built | - | `data/README.md`, `merge_feature/indel_experiment/build_*.py`, `merge_feature/pairs_balibase/` |
+| 3.2 Features, 3.4.1 Models | The original features, the 231 pair counts, Model 1 / Model 2 | - | `model/` (see `model/CHANGES.md`) |
+| 4.1 | How are the 153 features related? Correlation clustering (d = 1 - \|r\|, cut at 0.3), how much the aligner explains (eta squared), features whose sign changes between aligners | `4.1_exploratory_data_analysis/` | `merge_feature/indel_experiment/cluster_check/`, `aligner_analysis.py`, `within_aligner_features.py` |
+| 4.2 | How many features are needed? Backward elimination with retraining | `4.2_backward_elimination/` | `analysis/02_feature_reduction/sequential_elimination_full.py` |
+| 4.3 | What do the 210 amino-acid pair counts encode? Ridge / LASSO learned substitution matrix vs BLOSUM62; overfitting checks (Optuna, learning curve, random forest) | `4.3_linear_models/` | `ridge_matrix/`, `run_optuna.py`, `learning_curve.py`, `run_rf.py` |
+| 4.4 | Can 231 residue-pair counts replace the SoP features? Feature sets A-E on simulated and empirical data; do gaps facing core residues mark a bad MSA? | `4.4_pair_counts/` | `run_fair.py`, `run_history.py`, `build_balibase_tables.py`, `gap_*.py`, `ridge_b_vs_btotal.py` |
+| 4.5 | Does a GUIDANCE-like consistency score (agreement with the other alternative MSAs) help? | `4.5_consistency/` | `merge_feature/consistency/` |
+| 4.6 | Better ranking inside one aligner: within-aligner training, one model per aligner, ranking losses, and a two-stage pipeline (Model 2 picks the aligner, the aligner's model picks the MSA) | `4.6_within_aligner/` | `run_history.py --within-aligner`, `two_part_pick_al.py` |
+| Table 7, Figures 1-11 | Each model's own values; all figures | `table7_model_values.py`, `figures_all.py` | `report_scripts/figures/` |
+
+Before these, `analysis/01_feature_importance/` ranked the features of the pre-trained model (ablation, SHAP, bootstrap);
+it is the starting point of the project, not a section of the report.
 
 Every model comparison uses the same family split and 10 seeds, and is tested three ways: a paired t-test over seeds
 (`compare_10seeds.py`), a family bootstrap with 2,000 resamples (`family_bootstrap.py`) and, for "no difference" claims,
@@ -40,6 +46,7 @@ msa-feature-analysis/
 │   ├── sp_alternative_cpp/       #   C++: fast features and d_seq
 │   └── my_new_feature.py         #   the 231 pair-count features (used by both pipelines)
 ├── report_scripts/               # one script per result of the report - start here (see INDEX.md)
+│   ├── 4.1_exploratory_data_analysis/ ... 4.6_within_aligner/   # one folder per report section
 │   └── figures/                  #   the scripts that draw the report figures
 ├── merge_feature/
 │   ├── indel_experiment/         # the main experiments: building the tables, trainings, statistics; saved results in results/
@@ -89,14 +96,14 @@ export PYTHONPATH="$(pwd)/model/sp_alternative:$PYTHONPATH"
 
 ## Reproducing the results
 
-Every number in the report has one script in `report_scripts/`, named after its section (for example
-`r4_4_1_sim_E_vs_D.py`). [report_scripts/INDEX.md](report_scripts/INDEX.md) lists them with the result each one gives.
+Every number in the report has one script in `report_scripts/`, in one folder per report section and named after
+its subsection (for example `4.4_pair_counts/r4_4_1_sim_E_vs_D.py`). [report_scripts/INDEX.md](report_scripts/INDEX.md)
+lists them with the result each one gives.
 
 ```bash
-cd report_scripts
-python r4_4_1_sim_E_vs_D.py              # re-runs the analysis from the saved runs (minutes)
-python r4_4_1_sim_E_vs_D.py --retrain    # also repeats the trainings behind it (hours)
-python figures_all.py                    # re-draws the figures into report_scripts/results/figures/
+python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py              # re-runs the analysis from the saved runs (minutes)
+python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py --retrain    # also repeats the trainings behind it (hours)
+python report_scripts/figures_all.py                                     # re-draws the figures into report_scripts/results/figures/
 ```
 
 The trainings in `merge_feature/indel_experiment` (`run_history.py`, `run_fair.py`) skip seeds that are already done,

@@ -7,6 +7,7 @@ Writes: indel_experiment/cluster_check/clusters_*.csv
 
 Run: python r4_1_2_feature_clusters.py   (no training needed)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 run(['cluster_check.py', 'orthomam'], cwd=IE / 'cluster_check')
 run(['cluster_check.py', 'balibase'], cwd=IE / 'cluster_check')

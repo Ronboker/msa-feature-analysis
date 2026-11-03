@@ -9,6 +9,7 @@ Writes: results/gap_pairs/ridge_b_vs_btotal_*.txt, results/bootstrap/*b_total*, 
 Run: python r4_4_5_ridge_B_vs_Btotal.py            (analysis only, uses the saved runs)
      python r4_4_5_ridge_B_vs_Btotal.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 SEEDS = '12345,1,2,3,4,5,6,7,8,9'

@@ -8,6 +8,7 @@ Writes: results/overfitting_summary.csv, rf_summary.csv, learning_curve.csv
 Run: python r4_3_3_overfitting_gap.py            (analysis only, uses the saved runs)
      python r4_3_3_overfitting_gap.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

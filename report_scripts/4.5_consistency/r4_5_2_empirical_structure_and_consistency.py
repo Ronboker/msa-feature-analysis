@@ -8,6 +8,7 @@ Note: In the code the tables without the 2 structure scores are named *_noguid; 
 Run: python r4_5_2_empirical_structure_and_consistency.py            (analysis only, uses the saved runs)
      python r4_5_2_empirical_structure_and_consistency.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 train(

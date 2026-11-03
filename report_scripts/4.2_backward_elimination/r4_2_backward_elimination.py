@@ -8,6 +8,7 @@ Note: This script trains many models (hours). Without --retrain the saved histor
 Run: python r4_2_backward_elimination.py            (analysis only, uses the saved runs)
      python r4_2_backward_elimination.py --retrain  (also repeats the trainings; hours)
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))  # for _run.py
 from _run import *
 
 import pandas as pd
