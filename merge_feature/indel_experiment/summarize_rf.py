@@ -1,4 +1,6 @@
-"""Table of the Random Forest runs (results/*_rf.json): train / validation / test per-batch Pearson, gap, top50."""
+"""Table of the random forest runs of run_rf.py (results/*_rf.json): train / validation / test per-batch Pearson,
+the train - validation gap, and top50. Writes results/rf_summary.csv
+"""
 import json
 from pathlib import Path
 import pandas as pd

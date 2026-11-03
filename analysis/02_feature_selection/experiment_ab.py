@@ -1,4 +1,10 @@
-"""A/B comparison of candidate reduced feature sets.
+"""
+Experiment A (Conservative) and Experiment B (Aggressive) feature reduction.
+
+Experiment A: 22 consensus_important + 1 rep per cluster from 105 unclear (|r|>0.8)
+Experiment B: 22 consensus_important only
+
+Both use weight zeroing (same mechanism as ablation) — no retraining.
 """
 from __future__ import annotations
 import sys

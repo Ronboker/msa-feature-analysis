@@ -1,4 +1,16 @@
-"""Bar chart of per-feature impact percentages from ablation.
+"""
+Feature importance via Z-score normalization — SHAP, Ablation, and Combined.
+
+Both methods are first converted to Z-scores so they share the same scale:
+  z_ablation_i = (-delta_i - mean(-delta)) / std(-delta)
+                 positive → feature is important (removal hurts more than average)
+                 negative → feature is noisy (removal hurts less / helps)
+
+  z_shap_i     = (mean_shap_i - mean(mean_shap)) / std(mean_shap)
+                 signed: positive = pushes predictions up, negative = down
+
+  combined_z_i = (z_ablation_i + z_shap_i) / 2
+                 units: standard deviations from average feature importance
 """
 from __future__ import annotations
 from pathlib import Path

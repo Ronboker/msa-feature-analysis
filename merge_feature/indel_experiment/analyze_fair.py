@@ -1,4 +1,28 @@
-"""Summarize fair-run JSON metrics (mean ± std over seeds) and bar plots.
+"""
+Collects every run of run_fair.py (5 datasets x 2 configs x 5 seeds), checks
+the comparison is fair, and summarizes it as a table + one chart.
+
+Per run it computes, from the saved predictions + true scores:
+  pearson_r            - overall Pearson (from the run's own metrics)
+  avg_per_msa_corr     - Pearson inside each test family, averaged (run metrics)
+  per_family_spearman  - Spearman inside each test family, averaged (the ranking goal)
+
+No overall Spearman: Model 2 rank-scales labels within each family, so its
+predictions are not comparable across families - only within-family
+correlations are meaningful for both configs.
+  top50_percentage     - % families where the chosen MSA is among the 50 truly best (run metrics)
+  win_vs_sop_pct       - % families where the model's pick beats the max-SoP pick
+  mean_regret_model    - true score of the pick minus the family's best (lower = better)
+
+Outputs:
+  results/fair_summary.csv  - mean and std over seeds for every config x dataset x metric
+  results/fair_runs.csv     - every single run
+  results/fair_comparison.png      - both configs together (dots, mean ± std)
+  results/fair_bars_model1.png     - Model 1 only (bars, mean ± std)
+  results/fair_bars_model2.png     - Model 2 only (bars, mean ± std)
+
+Usage:
+    python analyze_fair.py
 """
 import json
 import sys

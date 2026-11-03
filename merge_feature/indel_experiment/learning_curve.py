@@ -1,10 +1,10 @@
 """
-Learning curve (Model 2): Model A and Model D trained on 25 / 50 / 75 / 100% of the training families
-(run_history.py --frac; 100% = the normal run). Validation and test families are always the same.
+Learning curve (Model 2, report 4.3.3): Model A and Model D trained on 25 / 50 / 75 / 100% of the training
+families (run_history.py --frac; 100% = the normal run). Validation and test families are always the same.
 Question: does more data close the gap between Model A and Model D, and how many families would be needed?
 Fits score(n) = a - b / n (n = number of training families) per model and extrapolates to 1.5x / 2x / 3x the
 current number of families. The extrapolation is a rough guide only (4 points, 3 seeds each).
-Writes only new files: results/learning_curve.csv, results/learning_curve.png
+Writes results/learning_curve.csv, results/learning_curve.png
 """
 import json
 from pathlib import Path
@@ -53,7 +53,8 @@ for label in MODELS.values():
         ex = ", ".join(f"{m}x ({int(m * n0)} fam): {a + b / (m * n0):.4f}" for m in (1, 1.5, 2, 3))
         print(f"  {label:8s} {what:5s}: limit (infinite data) {a:.4f} | {ex}")
 if ("Model A", "test") in pred and ("Model D", "test") in pred:
-    aA, bA = pred[("Model A", "test")]; aD, bD = pred[("Model D", "test")]
+    aA, bA = pred[("Model A", "test")]
+    aD, bD = pred[("Model D", "test")]
     n0 = t.n_families.max()
     print(f"\n  gap Model D - Model A on test: now {(aD + bD / n0) - (aA + bA / n0):.4f}, "
           f"at 2x {(aD + bD / (2 * n0)) - (aA + bA / (2 * n0)):.4f}, infinite data {aD - aA:.4f}")
@@ -67,9 +68,15 @@ for label, c in (("Model D", "#4C72B0"), ("Model A", "#DD8452")):
     s = t[t.model == label]
     ax[0].errorbar(s.n_families, s.test, yerr=s.test_sd, marker="o", color=c, label=label, capsize=3)
     ax[1].plot(s.n_families, s.gap, marker="o", color=c, label=label)
-ax[0].set_title("Test score vs number of training families"); ax[0].set_xlabel("training families"); ax[0].set_ylabel("per-batch Pearson (test)")
-ax[1].set_title("Overfitting gap (train - validation)"); ax[1].set_xlabel("training families"); ax[1].set_ylabel("gap")
+ax[0].set_title("Test score vs number of training families")
+ax[0].set_xlabel("training families")
+ax[0].set_ylabel("per-batch Pearson (test)")
+ax[1].set_title("Overfitting gap (train - validation)")
+ax[1].set_xlabel("training families")
+ax[1].set_ylabel("gap")
 for a_ in ax:
-    a_.grid(alpha=.3); a_.legend()
-fig.tight_layout(); fig.savefig("results/learning_curve.png", dpi=130)
+    a_.grid(alpha=.3)
+    a_.legend()
+fig.tight_layout()
+fig.savefig("results/learning_curve.png", dpi=130)
 print("written: results/learning_curve.csv, results/learning_curve.png")

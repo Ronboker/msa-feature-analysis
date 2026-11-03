@@ -2,6 +2,6 @@
 
 Scripts for feature correlations / clustering / importance views used around report §4.1  
 (and related lab checks). After `./setup.sh` they are also copied into  
-`sp_alternative_fixed/results_analyzer/`.
+`model/sp_alternative/results_analyzer/`.
 
-Report replay: `report_scripts/r4_1_*.py`.
+Report replay: `report_scripts/4.1_exploratory_data_analysis/`.

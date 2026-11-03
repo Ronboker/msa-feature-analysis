@@ -1,19 +1,19 @@
 """
-Per-aligner analysis (Ksenia, 2026-10-19): does the model just recognise WHICH ALIGNER produced an MSA?
+Does the model judge MSA quality, or does it mostly recognise which aligner made the MSA? (report 4.1.3)
 
 Every MSA-batch holds alternative MSAs from 4 aligners (MAFFT, PRANK, Muscle, BAli-Phy; ~400 each).
 For every test MSA-batch and every trained run (existing predictions - no training):
   1. within-aligner ranking: Spearman(prediction, d_seq) computed separately inside each aligner's MSAs
-     -> does the model rank MSAs of the SAME aligner, or only separate aligners from each other?
+     -> does the model rank MSAs of the same aligner, or only separate aligners from each other?
   2. aligner share of variance (eta^2): how much of the variation inside a batch is explained by
-     the aligner label - for the true d_seq and for the prediction. Prediction >> truth would mean the
-     model leans on aligner identity more than the data justifies.
+     the aligner label - for the true d_seq and for the prediction. If the prediction is much higher than
+     the truth, the model leans on the aligner more than the data justifies (report: 54% vs 81-83%).
   3. which aligner the picked MSA comes from: model pick vs SoP pick vs the truly best MSA,
      and % batches where the pick's aligner = the best MSA's aligner.
   4. pick-the-best inside each aligner (paper method restricted to one aligner's MSAs):
      % batches where the model's pick is closer to the reference than the SoP pick of the same aligner.
-Writes only new files: results/aligner/*.csv
-Usage: python aligner_analysis.py
+Writes results/aligner/*.csv (results/aligner_balibase/ with --dataset balibase)
+Usage: python aligner_analysis.py [--dataset balibase]
 """
 import glob
 import re
@@ -31,21 +31,25 @@ ALIGNERS = ["mafft", "prank", "muscle", "baliphy"]
 SETS = {"baseline_only": "OrthoMaM", "merged_features": "Merged", "model_a": "Model A",
         "model_b": "Model B", "model_c": "Model C", "model_d": "Model D"}
 import sys
-BALI = "--dataset" in sys.argv and sys.argv[sys.argv.index("--dataset") + 1] == "balibase"   # 27 Oct: BAliBASE runs
+BALI = "--dataset" in sys.argv and sys.argv[sys.argv.index("--dataset") + 1] == "balibase"
 if BALI:
     TRUTH = ALIGN = LAB / "the data" / "balibase_features_w_aligner_090426.csv"
     SETS = {"balibase_d": "BAliBASE D", "balibase_e": "BAliBASE E", "balibase_e_learned": "BAliBASE E-LearnedSoP"}
-OUT = Path("results/aligner_balibase" if BALI else "results/aligner"); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path("results/aligner_balibase" if BALI else "results/aligner")
+OUT.mkdir(parents=True, exist_ok=True)
 
 t = pd.read_csv(TRUTH, usecols=["code1", "code", TRUE, SOP], dtype={"code1": str, "code": str})
-t[TRUE] = pd.to_numeric(t[TRUE], errors="coerce"); t[SOP] = pd.to_numeric(t[SOP], errors="coerce")
+t[TRUE] = pd.to_numeric(t[TRUE], errors="coerce")
+t[SOP] = pd.to_numeric(t[SOP], errors="coerce")
 a = pd.read_csv(ALIGN, usecols=["code1", "code", "aligner"], dtype=str)
 truth = t.dropna().merge(a, on=["code1", "code"], how="left")
 truth = truth[truth["aligner"].isin(ALIGNERS)]
 
 
 def eta2(values, groups):
-    v = pd.Series(values); g = pd.Series(groups)
+    """share of the spread of values that the groups explain: sum n_g (mean_g - mean)^2 / sum (v - mean)^2"""
+    v = pd.Series(values)
+    g = pd.Series(groups)
     tot = ((v - v.mean()) ** 2).sum()
     if tot == 0:
         return np.nan

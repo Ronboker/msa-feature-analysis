@@ -1,6 +1,6 @@
 """
-GNN embeddings for every MSA, computed ON THE MAC while READING the raw MSAs from the cluster - without
-copying the dataset to the Mac and without writing anything on the server.
+GNN embeddings for every MSA, computed on the Mac while reading the raw MSAs from the lab server, without
+copying the whole dataset and without writing anything on the server.
 
 For each batch of families (default 6 = 6 CPU cores):
   1. read the batch's MSA files from the server into a small temporary folder (rsync, read-only on the server)
@@ -11,27 +11,33 @@ At any moment only ~one batch of raw MSAs is on the disk. Resumable: families al
 When every family is cached, the full table is built on the Mac (build_gnn_features.py, no server access).
 
 Usage (on the Mac, TAU VPN if off campus):
-  python stream_gnn_from_server.py --tag orthomam                       # OrthoMaM, Ksenia's folder
+  python stream_gnn_from_server.py --tag orthomam                       # OrthoMaM (DEFAULT_DIRS)
   python stream_gnn_from_server.py --tag orthomam --families 23410,348262   # quick test
   python stream_gnn_from_server.py --tag balibase --remote-dir <server path> \
          --features "../../../the data/balibase_features_w_aligner_090426.csv" --out ../../../csv/balibase_features_gnn.csv
 """
-import argparse, os, shutil, subprocess, sys, time
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
 from multiprocessing import Pool
 from pathlib import Path
+
 import pandas as pd
+
 import build_gnn_features as B
 
 REMOTE = "ronboker1@slurmlogin.tau.ac.il"
 DEFAULT_DIRS = {"orthomam": "/groups/pupko/kseniap/DataSets/OrthoMaM_v12a_new/SIM_DISTANT/ALL_MSAs"}
-SSH = ("ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPersist=15m "   # BatchMode: never wait for a password at night - fail fast instead
-       
-       "-o ControlPath=~/.ssh/cm_%r@%h_%p")   # one SSH connection reused for all families
+# BatchMode: fail instead of waiting for a password; ControlMaster: one SSH connection reused for all families
+SSH = ("ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPersist=15m "
+       "-o ControlPath=~/.ssh/cm_%r@%h_%p")
 
 def fetch(fam, remote_dir, tmp):
-    """read one family folder from the server into tmp/<fam> (read-only on the server side).
-    LAB RULE: the lab server is READ-ONLY - nothing is ever created, changed or deleted there.
-    rsync here always copies server -> Mac (the server side only reads); the destination must be local."""
+    """Copy one family folder from the server into tmp/<fam>.
+    The lab server is read-only for us: rsync only copies server -> Mac, so the destination must be local."""
     assert ":" not in str(tmp), "destination must be a folder on the Mac"
     r = subprocess.run(["rsync", "-a", "--partial", "--bwlimit=30000", "-e", SSH,
                         f"{REMOTE}:{remote_dir}/{fam}", f"{tmp}/"], capture_output=True, text=True)

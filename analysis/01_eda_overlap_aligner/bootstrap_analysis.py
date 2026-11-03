@@ -1,4 +1,21 @@
-"""Analyze and plot feature-bootstrap importance results.
+"""
+Bootstrap feature importance analysis.
+
+For each iteration:
+  - randomly sample 50% of features
+  - zero out the rest in the scaled input (same mechanism as ablation)
+  - run inference, measure Pearson r
+
+Per feature:
+  mean_importance = mean(r | in subset) - mean(r | not in subset)
+  std_importance  = SE of the difference
+  ci95_lo/hi      = 95% confidence interval
+  unstable        = std > 0.5 * |mean|   (high variance relative to signal)
+
+Outputs:
+  bootstrap_results.csv
+  bootstrap_variance_plot.png
+  bootstrap_vs_ablation_vs_shap.png
 """
 from __future__ import annotations
 import sys

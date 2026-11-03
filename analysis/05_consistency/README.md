@@ -10,4 +10,4 @@ Builders: `consistency_scores.py`, `build_consistency_csv.py`, `consistency_eval
 
 `merge_feature/consistency` is a **symlink** here so older experiment scripts keep working.
 
-Report replay: `report_scripts/r4_5_*.py`.
+Report replay: `report_scripts/4.5_consistency/`.

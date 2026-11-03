@@ -1,15 +1,15 @@
 """
-Check 2 (Ksenia): Random Forest instead of the neural network, same everything else.
+Random forest instead of the neural network, everything else the same (report 4.3.3).
 
 Same data, same family split, same rank scaling inside each MSA-batch, same metrics and the same
 prediction files as run_fair.py (Model 2 setup) - only the learner is swapped: Trainer.fit_predict is
 replaced at runtime by a RandomForestRegressor (nothing in dl_model is changed).
-  - The RF is trained on the train families only; the validation families (same split as the network,
+  - The forest is trained on the train families only; the validation families (same split as the network,
     model_train.py: train_test_split(..., random_state=42)) are held out, so train / validation / test
     scores are comparable with run_history.py (overfitting check).
   - Why: if Model A is also below Model D with a completely different learner, the gap comes from the
     features (missing information), not from the network or its hyper-parameters.
-Writes only new files: models/<name>_rf_seed<seed>/ (predictions -> paper_metrics.py works),
+Writes models/<name>_rf_seed<seed>/ (predictions, so paper_metrics.py works on them),
 results/<name>_rf.json, results/rf_feature_importance_<name>.csv
 Usage: python run_rf.py <name> [--seeds 12345,1,2] [--quick]
 """
@@ -36,10 +36,10 @@ CSV_DIR = "../../../csv"
 DATASETS = {"baseline_only": f"{CSV_DIR}/orthomam_first_model.csv", "merged_features": f"{CSV_DIR}/merged_features_ordered.csv",
             "model_a": f"{CSV_DIR}/Model_A.csv", "model_b": f"{CSV_DIR}/Model_B.csv",
             "model_c": f"{CSV_DIR}/Model_C.csv", "model_d": f"{CSV_DIR}/Model_D.csv",
-            # Model E and Model E with ONE learned-SoP feature instead of the 231 pairs (as in run_history.py)
+            # Model E and E-LearnedSoP (one learned-SoP feature instead of the 231 pairs, as in run_history.py)
             "model_e": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2pairs.csv",
             "model_e_learned": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2pairs.csv",
-            # night 27 Oct: BAliBASE (empirical, trained separately)
+            # BAliBASE (empirical, trained separately)
             "balibase_d": "../../../the data/balibase_features_w_aligner_090426.csv",
             "balibase_e": f"{CSV_DIR}/balibase/BAliBASE_Model_E.csv",
             "balibase_e_learned": f"{CSV_DIR}/balibase/BAliBASE_Model_E.csv",
@@ -70,7 +70,7 @@ _scaling.FeatureScaler.fit_transform_X = _capture
 
 
 def learned_sop(X, Xte, y, fit_rows):
-    """replace the 231 pair columns by ONE Ridge-learned substitution score (210 aa pairs, fitted on fit_rows)"""
+    """replace the 231 pair columns by one Ridge-learned substitution score (210 aa pairs, fitted on fit_rows)"""
     from sklearn.linear_model import Ridge
     names = NAMES["names"]
     pairs = np.array([i for i, n in enumerate(names) if re.match(r"^[a-z\-]_[a-z\-]$", n)])
@@ -84,7 +84,8 @@ def learned_sop(X, Xte, y, fit_rows):
 
 
 def scores(pred, y, groups, codes):
-    g = pd.Series(np.asarray(groups)); y = np.asarray(y, dtype=np.float64)
+    g = pd.Series(np.asarray(groups))
+    y = np.asarray(y, dtype=np.float64)
     out = {"mse": float(np.mean((pred - y) ** 2)), "pearson_r": float(pearsonr(y, pred)[0])}
     out.update(per_msa_correlations(g, pd.Series(y), pred, top_k=8))
     out["top50_percentage"] = top50_percentage(g, pd.Series(np.asarray(codes)), pd.Series(y), pred, top_n=50)
@@ -93,8 +94,11 @@ def scores(pred, y, groups, codes):
 
 def rf_fit_predict(self, X_train, y_train, X_test, y_test, train_cfg, train_df=None, groups_train=None,
                    aligners_train=None, **kw):
-    X = np.asarray(X_train, dtype=np.float32); y = np.asarray(y_train, dtype=np.float64)
-    g = np.asarray(groups_train); codes = train_df[CODE_COL].to_numpy()
+    """used instead of the network's Trainer.fit_predict: fits the forest and returns the same keys"""
+    X = np.asarray(X_train, dtype=np.float32)
+    y = np.asarray(y_train, dtype=np.float64)
+    g = np.asarray(groups_train)
+    codes = train_df[CODE_COL].to_numpy()
     tr_ids, va_ids = train_test_split(groups_train.unique(), test_size=0.2, random_state=42)
     tr, va = np.isin(g, tr_ids), np.isin(g, va_ids)
     if NAME in ("model_e_learned", "balibase_e_learned"):
@@ -121,13 +125,16 @@ done = json.loads(out_json.read_text()) if out_json.exists() else {"name": NAME,
 importances = []
 for seed in SEEDS:
     if str(seed) in done["runs"]:
-        print(f"{NAME} seed {seed}: already done, skipping", flush=True); continue
+        print(f"{NAME} seed {seed}: already done, skipping", flush=True)
+        continue
     print(f"\n{'=' * 60}\n{NAME} - Random Forest - random_state={seed}\n{'=' * 60}", flush=True)
-    EXTRA.clear(); EXTRA["seed"] = seed
+    EXTRA.clear()
+    EXTRA["seed"] = seed
     data_cfg = DataConfig(features_file=DATASETS[NAME], true_score_name="dseq_from_true", test_size=0.2, deduplicated=False,
                           empirical=NAME.startswith("balibase"), min_rows_per_code_after_dedup=1, number_of_msas_threshold_simulated=1,
                           number_of_msas_threshold_empirical=1, random_state=seed, split_by_family_id=True)
     feat_cfg = FeatureConfig(mode=1, remove_correlated_features=False, scaler_type_features="rank", scaler_type_labels="rank")
+    # the network settings are not used by the forest; they are only needed to build the experiment
     train_cfg = TrainConfig(epochs=1, batch_size=32, learning_rate=0.001, neurons=(64, 128, 64, 512), dropout_rate=0.24,
                             regularizer_name="l2", l2=1.65e-5, loss_fn="custom_mse", alpha=0, eps=0, top_k=8,
                             ranking_weight=1.33, margin=0.0, batch_generation="custom", repeats=1, mixed_portion=0.0,

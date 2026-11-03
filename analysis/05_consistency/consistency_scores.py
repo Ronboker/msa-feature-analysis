@@ -1,9 +1,9 @@
 """
-GUIDANCE-type consistency scores for alternative MSAs (Step C, 23 Oct 2026).
+GUIDANCE-type consistency scores for alternative MSAs (report 3.2.3).
 
 For one family x one aligner (~400 alternative MSAs of the same sequences), every MSA gets:
   cons_respair     - mean, over all residue pairs it aligns (residue k of seq i opposite residue l of seq j),
-                     of the fraction of the OTHER alternatives that align the same pair  (GUIDANCE-style
+                     of the fraction of the other alternatives that align the same pair  (GUIDANCE-style
                      residue-pair score; for BAli-Phy MCMC samples = posterior probability of the pair)
   cons_respair_gap - same, but also counting "residue k of seq i opposite a GAP in seq j" as an event
   cons_column      - mean, over its columns, of the fraction of the other alternatives that contain exactly
@@ -24,7 +24,8 @@ def read_fasta(path):
             if not line:
                 continue
             if line.startswith(">"):
-                name = line[1:].split()[0]; seqs[name] = []
+                name = line[1:].split()[0]
+                seqs[name] = []
             else:
                 seqs[name].append(line)
     return {k: "".join(v) for k, v in seqs.items()}
@@ -63,11 +64,13 @@ def family_scores(msas):
         k = np.arange(P.shape[1])[None, :, None]
         key = ((k * n + jj[None, None, :]) * (Lmax + 1) + (P + 1)).ravel()
         cnt = np.bincount(key, minlength=int(key.max()) + 1)[key].reshape(P.shape)
-        agree = (cnt - 1) / max(M - 1, 1)                               # fraction of the OTHER MSAs
+        agree = (cnt - 1) / max(M - 1, 1)                               # fraction of the other MSAs
         not_self = (jj != i)[None, None, :]
         res = (P >= 0) & not_self
-        rp_sum += (agree * res).sum(axis=(1, 2)); rp_cnt += res.sum(axis=(1, 2))
-        rg_sum += (agree * not_self).sum(axis=(1, 2)); rg_cnt += (n - 1) * P.shape[1]
+        rp_sum += (agree * res).sum(axis=(1, 2))
+        rp_cnt += res.sum(axis=(1, 2))
+        rg_sum += (agree * not_self).sum(axis=(1, 2))
+        rg_cnt += (n - 1) * P.shape[1]
     col_keys = [[r[:, c].tobytes() for c in range(r.shape[1]) if (r[:, c] >= 0).any()] for r in R]
     counts = Counter(c for ks in col_keys for c in set(ks))
     col = np.array([np.mean([(counts[c] - 1) / max(M - 1, 1) for c in ks]) for ks in col_keys])

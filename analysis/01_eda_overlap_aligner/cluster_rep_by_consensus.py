@@ -1,4 +1,11 @@
-"""Pick one representative per correlation cluster using importance consensus.
+"""
+Compare two representative-selection strategies for the 40 clusters:
+
+  Strategy A (current):  pick by most negative delta_imputation
+  Strategy B (new):      pick by highest Z_mean4 (4-method consensus)
+
+Then train RF + DL with each set of 40 reps and compare.
+Also runs the learning curve with B's ordering.
 """
 from __future__ import annotations
 import sys

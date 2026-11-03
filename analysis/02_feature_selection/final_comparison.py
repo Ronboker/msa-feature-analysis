@@ -1,4 +1,9 @@
-"""Final full-vs-reduced (153 vs ~41) comparison for RF and DL.
+"""
+Final clean comparison:
+  - Full model:  153 features
+  - Reduced:     41 cluster representatives (Z_mean4 selection)
+
+Both RF and DL, same train/test split.
 """
 from __future__ import annotations
 import sys

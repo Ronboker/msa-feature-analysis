@@ -1,7 +1,32 @@
-"""Train one dataset over fixed seeds with the same family split (split_by_family_id).
+"""
+Trains Model 1 or Model 2 of Serok et al. (2026) on one feature table, over several seeds.
 
-Datasets: merged_features, baseline_only, model_a/b/c/d.
-Writes results/<tag>_fair.json. Usage: python run_fair.py <name> [--config model1|model2]
+split_by_family_id=True, so for a given seed every feature table gets exactly the
+same train / validation / test families (the split does not depend on the row
+order of the CSV). This makes the comparison between feature sets fair.
+The network and its settings are the paper's; only the input table changes.
+
+Main tables (in LAB1/csv/, see export_full_csvs.py):
+  merged_features  - all features (SoP + 231 pairs)
+  baseline_only    - handcrafted features incl. SoP, no pairs
+  model_a          - SoP indel part only (sp_go/sp_ge) + 231 pairs
+  model_b          - SoP indel part only (sp_go/sp_ge) + 21 gap pairs
+  model_c          - no SoP at all + 231 pairs (= no_sop_plus_ron, fair split)
+  model_d          - merged minus the 231 pairs (all SoP, no pairs) - same data as merged
+
+Configs:
+  model2 (default) - ranking alternative MSAs: custom_mse loss, custom batches
+                     (one MSA-batch per mini-batch), rank scalers
+  model1           - standard regression: mse loss, standard batches, standard scalers
+
+Per seed it saves metrics + predictions (for pick_best_vs_sop.py / analyze_fair.py)
+under models/<tag>_seed<seed>/, and writes results/<tag>_fair.json with every
+run's metrics and the mean/std summary. <tag> is <name> for model2 and
+<name>_model1 for model1.
+
+Usage:
+    python run_fair.py <name> [--config model1|model2] [--n 5] [--seeds 5,6,7,8,9] [--quick]
+    --quick: 3 epochs, 1 seed, separate output - only to test that the script runs.
 """
 import gc
 import json
@@ -20,8 +45,7 @@ from dl_model.pipeline.experiment import RegressionExperiment
 
 logging.basicConfig(level=logging.INFO)
 
-# the user's full tables in lab/csv/ (written by export_full_csvs.py) - same rows and
-# values as the earlier merged_features / baseline_only / model_a/b/c files
+# the full feature tables live outside the repository, in LAB1/csv/
 CSV_DIR = "../../../csv"
 DATASETS = {
     "merged_features": f"{CSV_DIR}/merged_features_ordered.csv",
@@ -43,7 +67,7 @@ DATASETS = {
     "model_fs_top20": f"{CSV_DIR}/forward_selection/Model_fs_top20.csv",  # first 20 features of Ridge forward selection (ridge_matrix/forward_selection)
     "model_fs_top40": f"{CSV_DIR}/forward_selection/Model_fs_top40.csv",  # first 40 features of Ridge forward selection (ridge_matrix/forward_selection)
     "model_fs_top60": f"{CSV_DIR}/forward_selection/Model_fs_top60.csv",  # first 60 features of Ridge forward selection (ridge_matrix/forward_selection)
-    # Can pairs REPLACE the 12 pure-substitution SoP features (match/mismatch)? GO/GE SoP + gap-only kept (csv/replace_unweighted_sop)
+    # can the pairs replace the 12 substitution-only SoP features (match / mismatch)? (csv/replace_unweighted_sop)
     "model_d_nosubst": f"{CSV_DIR}/replace_unweighted_sop/Model_D_noSubstSoP.csv",          # D - 12 (141)
     "model_d_nounw": f"{CSV_DIR}/replace_unw16_sop/Model_D_noUnwSoP.csv",      # D - 16 (137)
     "model_d_unw2pairs": f"{CSV_DIR}/replace_unw16_sop/Model_D_unw2pairs.csv",  # D - 16 + 231 pairs (368)
@@ -145,7 +169,7 @@ for i, seed in enumerate(SEEDS, 1):
     print(f"-> pearson_r={m['pearson_r']:.4f}  top50%={m['top50_percentage']:.2f}  val_loss={m['val_loss']:.4f}",
           flush=True)
 
-    # free the previous model before building the next one (same as run_stability.py)
+    # free the previous model before building the next one (Keras leaks memory otherwise)
     del exp
     tf.keras.backend.clear_session()
     gc.collect()

@@ -1,6 +1,0 @@
-[submodule "model/sp_alternative"]
-	path = model/sp_alternative
-	url = https://github.com/nimrodSerokTAU/sp_alternative.git
-[submodule "model/sp_alternative_cpp"]
-	path = model/sp_alternative_cpp
-	url = https://github.com/nimrodSerokTAU/sp_alternative_cpp.git

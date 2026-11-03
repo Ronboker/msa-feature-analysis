@@ -1,26 +1,33 @@
 """
-Overfitting check (Ksenia, 2026-10-19): train vs validation vs test.
+Main training script of the report: trains Model 2 (or Model 1) on one feature table, over several seeds,
+and saves train / validation / test scores for every run.
 
-Same data, split and network as run_fair.py (Model 2 config), but for every run it also saves
-  - the per-epoch training curve (Keras loss / val_loss / lr),
-  - "clean" scores (no dropout, final weights) on the 3 family sets the network used:
-      train families, validation families (EarlyStopping / ReduceLROnPlateau watch these), test families.
-A model that overfits scores much better on its train families than on validation/test.
+It uses the same data, family split and network as run_fair.py, but for every run it also saves
+  - the training curve per epoch (Keras loss / val_loss / learning rate),
+  - "clean" scores (no dropout, final weights) on the three family sets the network used:
+    train families, validation families (watched by EarlyStopping / ReduceLROnPlateau) and test families.
+A model that overfits scores much better on its train families than on validation / test (report 3.4.4).
 
-Nothing in dl_model is changed: Trainer.fit_predict is wrapped at runtime only.
-Writes only NEW files: models/<name>_hist_seed<seed>/, results/<name>_hist.json.
+The lab code in dl_model is not edited. The options below are added by wrapping some of its functions
+at runtime (Trainer.fit_predict, FeatureScaler, make_loss, build_model, DatasetPreprocessor.preprocess).
 
-Usage:  python run_history.py <name> [--seeds 12345,1,2] [--config model1|model2] [--tuned] [--quick]
+Writes: models/<tag>_seed<seed>/ (predictions) and results/<tag>.json (one entry per seed; resumable).
 
---within-aligner (Model 2 only, 23 Oct, Ksenia): rank INSIDE one aligner. Every training batch holds MSAs of
-  ONE family x ONE aligner (dl_model's per_aligner option; its aligner-mask bug is fixed in batch_generator.py), and the
-  rank-scaling of features and of d_seq is done per family x aligner instead of per family. The train/val/test
-  split stays by FAMILY. Tag gets "_wa" (e.g. model_d_wa_hist).
---aligner-onehot (with --within-aligner; Step A2): + 4 aligner 0/1 columns, added AFTER scaling (inside a batch they
-  are constant, so they cannot help ranking by themselves - they only let the network read a feature differently per
-  aligner, e.g. mismatches are bad in MAFFT but good in PRANK). Tag "_oh".
---aligner X (Step A3, X = mafft|prank|muscle|baliphy): train and test only on that aligner's MSAs (one model per
-  aligner). Same families in train/val/test as the full run. Tag "_<X>only".
+Usage:  python run_history.py <name> [--seeds 12345,1,2] [--config model1|model2] [options] [--quick]
+
+Options (Model 2 only, each adds a part to the tag):
+  --within-aligner   rank inside one aligner (report 4.6, step 1). Every training batch holds the MSAs of
+                     one family x one aligner (dl_model's per_aligner option), and the rank scaling of the
+                     features and of d_seq is done per family x aligner. The split stays by family.   tag _wa
+  --aligner-onehot   with --within-aligner: add 4 aligner 0/1 columns after scaling. Inside a batch they
+                     are constant, so they only let the network read a feature differently per aligner. tag _oh
+  --aligner X        train and test only on aligner X's MSAs (mafft|prank|muscle|baliphy), i.e. one model
+                     per aligner (step 2). Same train/validation/test families as the full run.     tag _<X>only
+  --loss L           a ranking loss from the lab's losses.py instead of the Model 2 loss (step 4)    tag _<L>
+  --mix-rank W       the usual Model 2 loss + W x weighted RankNet                                   tag _mixrank<W>
+  --tuned / --hp-file F   hyper-parameters found by Optuna (run_optuna.py)                            tag _tuned
+  --frac F           train on a random fraction F of the training families (learning curve)          tag _frac<F%>
+  --quick            3 epochs, 1 seed, separate files - only to test that the script runs
 """
 import gc
 import json
@@ -41,6 +48,10 @@ from dl_model.pipeline.experiment import RegressionExperiment
 from dl_model.modeling import model_train
 from dl_model.evaluation.metrics import per_msa_correlations, top50_percentage
 
+# ---------------------------------------------------------------------------------------------
+# Feature tables. Names in the report: model_d = D, model_d_nosubst = D - 12, model_d_subst2pairs = E,
+# model_d_unw2pairs = E - 4, *_noguid = *_nostruct, *_cons = + consistency (see report_scripts/INDEX.md).
+# ---------------------------------------------------------------------------------------------
 CSV_DIR = "../../../csv"
 DATASETS = {   # same files as run_fair.py
     "baseline_only": f"{CSV_DIR}/orthomam_first_model.csv",        # OrthoMaM
@@ -54,63 +65,66 @@ DATASETS = {   # same files as run_fair.py
     "model_d_subst2pairs": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2pairs.csv",
     "model_d_unw2pairs": f"{CSV_DIR}/replace_unw16_sop/Model_D_unw2pairs.csv",
     "model_d_subst2dayhoff": f"{CSV_DIR}/replace_unweighted_sop/Model_D_subst2dayhoff.csv",
-    # Step C (23 Oct): + 3 GUIDANCE-type consistency columns (analysis/05_consistency/build_consistency_csv.py)
+    # + the 3 consistency columns (analysis/05_consistency/build_consistency_csv.py)
     "model_d_cons": f"{CSV_DIR}/consistency/Model_D_cons.csv",     # Model D + consistency (156 features)
     "model_e_cons": f"{CSV_DIR}/consistency/Model_E_cons.csv",     # Model E + consistency (375 features)
-    # BAliBASE (empirical, 294 families; trained SEPARATELY as in the paper; empirical=True = no taxa balancing)
-    # D = the lab's BAliBASE table (153 features + GUIDANCE MEAN_RES_PAIR_SCORE/MEAN_COL_SCORE = 155)
+    # BAliBASE (empirical, 294 families), trained separately as in the paper; empirical=True = no taxa balancing.
+    # D = the lab's BAliBASE table (153 features + the 2 structure scores MEAN_RES_PAIR_SCORE / MEAN_COL_SCORE = 155)
     "balibase_d": "../../../the data/balibase_features_w_aligner_090426.csv",
     "balibase_e": f"{CSV_DIR}/balibase/BAliBASE_Model_E.csv",          # D - 12 subst SoP + 231 pairs (374)
     "balibase_merged": f"{CSV_DIR}/balibase/BAliBASE_Merged.csv",     # D + 231 pairs (386)
     "balibase_d_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_D_cons.csv",  # D + 3 consistency
     "balibase_e_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_E_cons.csv",  # E + 3 consistency
-    # night 27 Oct: BAliBASE replication controls (build_balibase_controls.py)
+    # controls (built by build_balibase_tables.py, like all BAliBASE tables below)
     "balibase_d_m12": f"{CSV_DIR}/balibase/BAliBASE_Model_D_minus12.csv",    # D - 12 subst SoP, nothing added
     "balibase_e_unw": f"{CSV_DIR}/balibase/BAliBASE_Model_E_minus4gap.csv",  # E - 4 gap-only SoP (= D - 16 + pairs)
-    # 25 Oct: BAliBASE Model A ladder (build_balibase_a.py)
+    # Model A / B / C on BAliBASE
     "balibase_a": f"{CSV_DIR}/balibase/BAliBASE_Model_A.csv",            # no SoP except 4 gap-only + 231 pairs
     "balibase_a_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_A_cons.csv",  # A + 3 consistency
     "balibase_b": f"{CSV_DIR}/balibase/BAliBASE_Model_B.csv",            # A with only the 21 gap pairs
     "balibase_c": f"{CSV_DIR}/balibase/BAliBASE_Model_C.csv",            # no SoP at all + 231 pairs
-    "balibase_d_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_D_noguid.csv",  # D without the 2 GUIDANCE columns (OrthoMaM-like D)
-    "balibase_e_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_E_noguid.csv",  # E without the 2 GUIDANCE columns
+    "balibase_d_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_D_noguid.csv",  # D without the 2 structure scores
+    "balibase_e_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_E_noguid.csv",  # E without the 2 structure scores
     "balibase_e_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_E_gap21.csv",  # E with only the 21 gap pairs (D - 12 + 21 gap pairs)
-    # 30 Oct (build_balibase_nosop.py): does BAliBASE need any SoP, and is that thanks to the 2 GUIDANCE columns?
-    "balibase_c_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21.csv",              # no SoP at all + 21 gap pairs (+ GUIDANCE)
-    "balibase_c_gap21_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21_noguid.csv",# the same without GUIDANCE
-    "balibase_b_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_B_noguid.csv",            # B (4 gap-only SoP + 21 gap pairs) without GUIDANCE
-    # 31 Oct (build_b_total.py), test 1: B with the 20 residue-gap counts merged into ONE total (residue type hidden)
+    # does BAliBASE need any SoP, and is that thanks to the 2 structure scores?
+    "balibase_c_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21.csv",              # no SoP at all + 21 gap pairs (+ structure)
+    "balibase_c_gap21_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21_noguid.csv",# the same without structure
+    "balibase_b_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_B_noguid.csv",            # B (4 gap-only SoP + 21 gap pairs) without structure
+    # B with the 20 residue-gap counts merged into one total, so the residue type is hidden (build_b_total.py)
     "model_b_total": f"{CSV_DIR}/Model_B_total.csv",
     "balibase_b_total": f"{CSV_DIR}/balibase/BAliBASE_Model_B_total.csv",
-    # 31 Oct: our consistency without the 2 structure (FoldMason) scores (build_balibase_cons_nostruct.py)
+    # our consistency without the 2 structure scores
     "balibase_d_cons_nostruct": f"{CSV_DIR}/balibase/BAliBASE_Model_D_cons_nostruct.csv",
-    # 31 Oct (weighted_pairs/): pair counts with Henikoff sequence weights (w_i*w_j per pair), same columns as the unweighted sets
+    # pair counts with Henikoff sequence weights (w_i*w_j per pair, weighted_pairs/); not in the report
     "model_e_w": f"{CSV_DIR}/weighted_pairs/Model_E_w.csv",                         # E with weighted counts
     "model_a_w": f"{CSV_DIR}/weighted_pairs/Model_A_w.csv",                         # A with weighted counts
     "balibase_e_gap21_w": f"{CSV_DIR}/weighted_pairs/BAliBASE_Model_E_gap21_w.csv", # E_gap21 with weighted gap pairs
     "balibase_b_w": f"{CSV_DIR}/weighted_pairs/BAliBASE_Model_B_w.csv",             # B with weighted gap pairs
 }
-# Model E variants (ways to reduce Model E's overfitting). Model E = model_d_subst2pairs
-# (Model D without the 12 match/mismatch SoP + 231 pairs). Transforms happen INSIDE each split
-# (fitted on the training families only), so nothing leaks from validation/test.
+# Model E variants: ways to reduce Model E's overfitting (report 4.3.3). Model E = model_d_subst2pairs.
+# Each variant is (table, transform). The transforms are fitted inside each split on the training families
+# only (transform_features below), so nothing leaks from validation / test.
 VARIANTS = {
     "model_e_dayhoff": ("model_d_subst2dayhoff", None),   # 28 Dayhoff group pairs instead of 231 pairs (169 features)
     "model_e_210": ("model_d_subst2pairs", "aa210"),      # drop the 21 gap pairs, keep 210 amino-acid pairs (351)
-    "model_e_learned": ("model_d_subst2pairs", "learned"),# 231 pairs -> ONE learned-SoP feature (Ridge on 210 aa pairs) (142)
-    "model_e_learned231": ("model_d_subst2pairs", "learned231"),  # ONE learned-SoP feature from ALL 231 pairs (incl. gap pairs)
+    "model_e_learned": ("model_d_subst2pairs", "learned"),# E-LearnedSoP: 231 pairs -> one learned-SoP feature (Ridge on 210 aa pairs) (142)
+    "model_e_learned231": ("model_d_subst2pairs", "learned231"),  # one learned-SoP feature from all 231 pairs (incl. gap pairs)
     "model_e_lasso": ("model_d_subst2pairs", "lasso"),    # keep only the pairs a Lasso keeps (train families only)
-    "model_e_l1input": ("model_d_subst2pairs", "l1input"),# all 372 features, extra L1 on the INPUT layer (Lasso inside the net)
-    # 24 Oct (night 24->25):
-    "model_e_pairnorm": ("model_d_subst2pairs", "pairnorm"),   # Model E with each pair count / total pairs of the MSA (before scaling)
-    "model_e_learnedgap": ("model_d_unw2pairs", "learnedgap"),# E WITHOUT the 4 gap-only SoP + ONE learned gap score
+    "model_e_l1input": ("model_d_subst2pairs", "l1input"),# all 372 features, extra L1 on the input layer (Lasso inside the net)
+    "model_e_pairnorm": ("model_d_subst2pairs", "pairnorm"),   # each pair count / total pairs of the MSA (shares, report 4.4.3)
+    "model_e_learnedgap": ("model_d_unw2pairs", "learnedgap"),# E without the 4 gap-only SoP + one learned gap score
                                                                # (Ridge on train families over the 25 gap features + 21 gap pairs)
-    # night 27 Oct: the same variants on BAliBASE
+    # the same variants on BAliBASE
     "balibase_e_learned": ("balibase_e", "learned"),
     "balibase_e_pairnorm": ("balibase_e", "pairnorm"),
     "balibase_e_learnedgap": ("balibase_e_unw", "learnedgap"),
 }
 for _v, (_base, _t) in VARIANTS.items():
     DATASETS[_v] = DATASETS[_base]
+
+# ---------------------------------------------------------------------------------------------
+# Command line
+# ---------------------------------------------------------------------------------------------
 if len(sys.argv) < 2 or sys.argv[1] not in DATASETS:
     sys.exit(f"Usage: python run_history.py <{'|'.join(DATASETS)}> [--config model1|model2] [--seeds 12345,1,2]")
 NAME = sys.argv[1]
@@ -118,22 +132,21 @@ CONFIG = sys.argv[sys.argv.index("--config") + 1] if "--config" in sys.argv else
 CFG = {"model2": dict(loss_fn="custom_mse", batch_generation="custom", scaler="rank"),     # same as run_fair.py
        "model1": dict(loss_fn="mse", batch_generation="standard", scaler="standard")}[CONFIG]
 SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else [12345, 1, 2]
-QUICK = "--quick" in sys.argv          # 3 epochs, separate files: only to test that the script works
+QUICK = "--quick" in sys.argv
 WITHIN_ALIGNER = "--within-aligner" in sys.argv
 if WITHIN_ALIGNER and CONFIG != "model2":
     sys.exit("--within-aligner is for --config model2 only")
 ALIGNER_ONEHOT = "--aligner-onehot" in sys.argv
 ONLY_ALIGNER = sys.argv[sys.argv.index("--aligner") + 1] if "--aligner" in sys.argv else None
-# 25 Oct: optional ranking loss (lab dl_model losses.py; Model 2 only), tag _<loss>
+
+# ranking losses of the lab's losses.py (RankNet / ListNet / NDCG direction fixed by our patch), with their settings
 LOSS = sys.argv[sys.argv.index("--loss") + 1] if "--loss" in sys.argv else None
 LOSS_KW = {"weighted_ranknet_loss": dict(eps=1e-6), "hybrid_weighted_ranknet_loss": dict(alpha=0.5, margin=0.2, eps=1e-6),
            "ranknet_loss": dict(eps=1e-6), "listnet_loss": {}, "approx_ndcg_loss": dict(eps=1e-10),
-           # 25 Oct: the other lab losses (RankNet / ListNet / NDCG direction fixed in LAB1 losses.py)
            "hybrid_mse_ranknet_loss": dict(alpha=0.5, eps=1e-6), "kendall_loss": {},
            "hybrid_mse_approx_ndcg_loss": dict(alpha=0.5, eps=1e-10)}
 if LOSS and (CONFIG != "model2" or LOSS not in LOSS_KW):
     sys.exit(f"--loss is for --config model2, one of {list(LOSS_KW)}")
-# 25 Oct: --mix-rank W = the usual loss PLUS W x weighted RankNet (pairwise, top-weighted), tag _mixrank<W>
 MIX_RANK = float(sys.argv[sys.argv.index("--mix-rank") + 1]) if "--mix-rank" in sys.argv else None
 if MIX_RANK is not None and (LOSS or CONFIG != "model2"):
     sys.exit("--mix-rank goes with the usual Model 2 loss only (not with --loss / model1)")
@@ -142,7 +155,8 @@ if ALIGNER_ONEHOT and not WITHIN_ALIGNER:
     sys.exit("--aligner-onehot needs --within-aligner")
 if ONLY_ALIGNER and ONLY_ALIGNER not in ALIGNER_LIST:
     sys.exit(f"--aligner must be one of {ALIGNER_LIST}")
-# --tuned: use the hyper-parameters Optuna found (results/optuna/<name>_best.json) instead of run_fair.py's
+
+# network settings of run_fair.py (the paper's), or the ones Optuna found (results/optuna/<name>_best.json)
 TUNED = "--tuned" in sys.argv
 HP = dict(neurons=(64, 128, 64, 512), dropout_rate=0.24, learning_rate=0.0022, batch_size=32,
           regularizer_name="l2", l1=0.0, l2=1.65e-5)
@@ -152,14 +166,24 @@ if HP_FILE:
 if TUNED:
     HP = json.loads(Path(HP_FILE or f"results/optuna/{NAME}_best.json").read_text())["hp"]
     print(f"tuned hyper-parameters: {HP}", flush=True)
-# --frac F (learning curve): train on a random fraction F of the TRAINING families (Model 2 only);
-# validation and test families stay exactly the same as in the full run, so only the amount of data changes.
+
+# learning curve: validation and test families stay exactly as in the full run, only the training families shrink
 FRAC = float(sys.argv[sys.argv.index("--frac") + 1]) if "--frac" in sys.argv else 1.0
 if FRAC < 1.0 and (ALIGNER_ONEHOT or ONLY_ALIGNER):
     sys.exit("--frac cannot be combined with --aligner-onehot / --aligner")
 if FRAC < 1.0 and CONFIG != "model2":
     sys.exit("--frac is implemented for --config model2 only")
-TAG = (f"{NAME}" + (("_tunedcv" if HP_FILE and "_cv" in HP_FILE else "_tuned") if TUNED else "") + (f"_frac{int(round(FRAC * 100))}" if FRAC < 1.0 else "") + ("_wa" if WITHIN_ALIGNER else "") + ("_oh" if ALIGNER_ONEHOT else "") + (f"_{ONLY_ALIGNER}only" if ONLY_ALIGNER else "") + (f"_{LOSS.replace('_loss', '')}" if LOSS else "") + (f"_mixrank{MIX_RANK:g}" if MIX_RANK is not None else "") + ("_hist" if CONFIG == "model2" else "_model1_hist")
+
+# the tag names the result files, e.g. model_d_cons_wa_baliphyonly_hist
+TAG = (f"{NAME}"
+       + (("_tunedcv" if HP_FILE and "_cv" in HP_FILE else "_tuned") if TUNED else "")
+       + (f"_frac{int(round(FRAC * 100))}" if FRAC < 1.0 else "")
+       + ("_wa" if WITHIN_ALIGNER else "")
+       + ("_oh" if ALIGNER_ONEHOT else "")
+       + (f"_{ONLY_ALIGNER}only" if ONLY_ALIGNER else "")
+       + (f"_{LOSS.replace('_loss', '')}" if LOSS else "")
+       + (f"_mixrank{MIX_RANK:g}" if MIX_RANK is not None else "")
+       + ("_hist" if CONFIG == "model2" else "_model1_hist")
        + ("_quick" if QUICK else ""))
 if QUICK:
     SEEDS = SEEDS[:1]
@@ -177,6 +201,9 @@ def scores(model, X, y, groups, codes):
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# Wrappers around the lab code. Each one is active only when its option is given.
+# ---------------------------------------------------------------------------------------------
 import re
 from dl_model.data_processing import scaling as _scaling
 _orig_fit_transform_X = _scaling.FeatureScaler.fit_transform_X
@@ -200,6 +227,7 @@ def _pairnorm(df):
 
 
 def fit_transform_X_capture(self, *a, **k):
+    """the lab's feature scaling, plus: pair shares (pairnorm), per-aligner groups, and remembering the column names"""
     if VARIANTS.get(NAME, (None, None))[1] == "pairnorm":
         a = tuple(_pairnorm(x) for x in a[:4]) + tuple(a[4:])
     if WITHIN_ALIGNER:
@@ -211,12 +239,13 @@ def fit_transform_X_capture(self, *a, **k):
 
 _scaling.FeatureScaler.fit_transform_X = fit_transform_X_capture
 
-if MIX_RANK is not None:   # wrap the lab loss without editing the lab code: custom_mse (paper) + W x weighted RankNet
+if MIX_RANK is not None:   # Model 2 loss (custom_mse of the paper) + W x weighted RankNet
     from dl_model.modeling import losses as _L
 
     class MixedRankLoss(tf.keras.losses.Loss):
         def __init__(self, top_k=8, ranking_weight=1.33, w=0.1, decay=0.3, name="custom_mse_mixrank"):
-            super().__init__(name=name); self.top_k, self.ranking_weight, self.w, self.decay = top_k, ranking_weight, w, decay
+            super().__init__(name=name)
+            self.top_k, self.ranking_weight, self.w, self.decay = top_k, ranking_weight, w, decay
 
         def call(self, y_true, y_pred):
             y_true, y_pred = _L._flatten(y_true, y_pred)
@@ -233,7 +262,7 @@ if MIX_RANK is not None:   # wrap the lab loss without editing the lab code: cus
 
     model_train.make_loss = _make_loss_mixed
 
-if ONLY_ALIGNER:
+if ONLY_ALIGNER:   # one model per aligner: keep only that aligner's MSAs after the lab's preprocessing
     from dl_model.data_processing import preprocess as _prep
     _orig_preprocess = _prep.DatasetPreprocessor.preprocess
 
@@ -245,7 +274,7 @@ if ONLY_ALIGNER:
 
     _prep.DatasetPreprocessor.preprocess = preprocess_one_aligner
 
-if WITHIN_ALIGNER:
+if WITHIN_ALIGNER:   # rank-scale d_seq per family x aligner (the features are handled in fit_transform_X_capture)
     from dl_model.config.constants import ALIGNER_COL
     _orig_transform_y = _scaling.FeatureScaler.transform_y
     WA_GROUPS = {}   # train/test family|aligner labels, set from the data frames before transform_y
@@ -264,8 +293,11 @@ if WITHIN_ALIGNER:
 
     _scaling.FeatureScaler.fit_transform_X = fit_X_remember_aligner
 
-    # per_aligner=True relies on the aligner-mask fix in sp_alternative_fixed/dl_model/batching/batch_generator.py
-    # (original kept as batch_generator.py.bak_before_aligner_fix)
+    # per_aligner=True needs the aligner-mask fix in dl_model/batching/batch_generator.py (in our patch)
+
+# ---------------------------------------------------------------------------------------------
+# Model E variants (VARIANTS above): transforms of the pair columns, fitted on the training families only
+# ---------------------------------------------------------------------------------------------
 PAIR_RE = re.compile(r"^([a-z\-])_([a-z\-])$")
 GAP_FEATURES = {"num_gap_segments_norm", "av_gap_segment_length", "gaps_len_one", "gaps_len_two", "gaps_len_three",
                 "gaps_len_four_plus", "num_unique_gaps", "num_unique_gaps_norm", "avg_unique_gap_length",
@@ -301,6 +333,7 @@ def transform_features(X_train, X_test, y_train, groups_train, tr_ids, fit_mask=
         EXTRA["n_pairs_kept"] = int(len(aa))
         return Xtr[:, keep], Xte[:, keep]
     if TRANSFORM in ("learned", "learned231"):
+        # E-LearnedSoP: S = sum_ab w_ab * AA_ab, the SoP substitution formula with weights learned by Ridge (alpha = 10)
         from sklearn.linear_model import Ridge
         use = aa if TRANSFORM == "learned" else pairs     # 210 amino-acid pairs, or all 231 incl. gap pairs
         rg = Ridge(alpha=10.0).fit(Xtr[np.ix_(np.flatnonzero(fit_rows), use)], y[fit_rows])   # np.ix_: no full-width copy (memory)
@@ -316,8 +349,10 @@ def transform_features(X_train, X_test, y_train, groups_train, tr_ids, fit_mask=
         use = np.array([i for i, n in enumerate(names) if n in GAP_FEATURES or n.startswith("-_")])
         rg = Ridge(alpha=10.0).fit(Xtr[np.ix_(np.flatnonzero(fit_rows), use)], y[fit_rows])
         f_tr, f_te = Xtr[:, use] @ rg.coef_, Xte[:, use] @ rg.coef_
-        sd = f_tr[fit_rows].std() or 1.0; mu = f_tr[fit_rows].mean()
-        EXTRA["n_pairs_kept"] = int(len(pairs)); EXTRA["n_gap_inputs"] = int(len(use))
+        sd = f_tr[fit_rows].std() or 1.0
+        mu = f_tr[fit_rows].mean()
+        EXTRA["n_pairs_kept"] = int(len(pairs))
+        EXTRA["n_gap_inputs"] = int(len(use))
         EXTRA["learned_gap_weights"] = {names[i]: float(w) for i, w in zip(use, rg.coef_)}
         return (np.column_stack([Xtr, (f_tr - mu) / sd]), np.column_stack([Xte, (f_te - mu) / sd]))
     if TRANSFORM == "lasso":
@@ -331,7 +366,8 @@ def transform_features(X_train, X_test, y_train, groups_train, tr_ids, fit_mask=
         las = LassoCV(cv=GroupKFold(n_splits=3).split(Xp, y[idx], g), n_alphas=30,
                       max_iter=3000, n_jobs=2, random_state=0).fit(Xp, y[idx])
         sel = pairs[np.abs(las.coef_) > 1e-8]
-        EXTRA["n_pairs_kept"] = int(len(sel)); EXTRA["lasso_alpha"] = float(las.alpha_)
+        EXTRA["n_pairs_kept"] = int(len(sel))
+        EXTRA["lasso_alpha"] = float(las.alpha_)
         keep = np.sort(np.concatenate([others, sel]))
         return Xtr[:, keep], Xte[:, keep]
 
@@ -351,6 +387,10 @@ if TRANSFORM == "l1input":
 
     model_train.build_model = build_with_input_l1
 
+# ---------------------------------------------------------------------------------------------
+# Wrapper around Trainer.fit_predict: applies the options above, trains, then scores the
+# train / validation / test families
+# ---------------------------------------------------------------------------------------------
 _orig_fit_predict = model_train.Trainer.fit_predict
 _orig_split = model_train.train_test_split
 SPLIT = {}   # the (train ids, validation ids) model_train.py must use for this run (learning curve)
@@ -361,7 +401,7 @@ def split_for_model_train(codes, test_size=0.2, random_state=42):
 
 
 model_train.train_test_split = split_for_model_train
-EXTRA = {}
+EXTRA = {}   # extra values of the current run, saved to the json
 
 
 def fit_predict_with_scores(self, X_train, y_train, X_test, y_test, train_cfg, train_df=None,
@@ -383,32 +423,37 @@ def fit_predict_with_scores(self, X_train, y_train, X_test, y_test, train_cfg, t
     _tr_ids = SPLIT["ids"][0] if "ids" in SPLIT else _orig_split(groups_train.unique(), test_size=0.2, random_state=42)[0]
     _fit_mask = None
     if train_cfg.batch_generation != "custom":
-        # Model 1: Keras validation = the LAST 20% of the training rows -> fit transforms on the first 80% only
-        _n = len(np.asarray(y_train)); _fit_mask = np.zeros(_n, dtype=bool)
+        # Model 1: Keras validation = the last 20% of the training rows -> fit transforms on the first 80% only
+        _n = len(np.asarray(y_train))
+        _fit_mask = np.zeros(_n, dtype=bool)
         _fit_mask[: int(np.ceil(_n * (1 - train_cfg.validation_split)))] = True
     X_train, X_test = transform_features(X_train, X_test, y_train, groups_train, _tr_ids, _fit_mask)
     if ALIGNER_ONEHOT:
-        a_tr = np.asarray(WA_GROUPS["train"]).astype(str); a_te = np.asarray(WA_GROUPS["test"]).astype(str)
+        a_tr = np.asarray(WA_GROUPS["train"]).astype(str)
+        a_te = np.asarray(WA_GROUPS["test"]).astype(str)
         assert len(a_tr) == len(np.asarray(X_train)) and len(a_te) == len(np.asarray(X_test))
         oh = lambda a: (a[:, None] == np.array(ALIGNER_LIST)[None, :]).astype(np.float64)
         X_train = np.column_stack([np.asarray(X_train, dtype=np.float64), oh(a_tr)])
         X_test = np.column_stack([np.asarray(X_test, dtype=np.float64), oh(a_te)])
     EXTRA["n_features"] = int(np.asarray(X_train).shape[1])
+
     res = _orig_fit_predict(self, X_train=X_train, y_train=y_train, X_test=X_test, y_test=y_test,
                             train_cfg=train_cfg, train_df=train_df, groups_train=groups_train,
                             aligners_train=aligners_train, **kw)
+
     gtr = np.asarray(groups_train)
     X_all = np.asarray(X_train, dtype=np.float64)
     codes = train_df[CODE_COL].to_numpy()
     y_tr = np.asarray(y_train)
     if train_cfg.batch_generation == "custom":
-        # Model 2: the same train/validation FAMILY split model_train.py uses (custom batches)
+        # Model 2: the same train/validation family split model_train.py uses (custom batches)
         tr_ids, va_ids = SPLIT["ids"] if "ids" in SPLIT else train_test_split(groups_train.unique(), test_size=0.2, random_state=42)
         masks = {"train": np.isin(gtr, tr_ids), "validation": np.isin(gtr, va_ids)}
     else:
-        # Model 1: Keras validation_split = the LAST 20% of the training rows (rows are sorted by family)
+        # Model 1: Keras validation_split = the last 20% of the training rows (rows are sorted by family)
         split_at = int(np.ceil(len(y_tr) * (1 - train_cfg.validation_split)))
-        va = np.zeros(len(y_tr), dtype=bool); va[split_at:] = True
+        va = np.zeros(len(y_tr), dtype=bool)
+        va[split_at:] = True
         masks = {"train": ~va, "validation": va}
         EXTRA["families_in_both_train_and_val"] = int(len(set(gtr[~va]) & set(gtr[va])))
     for part, m in masks.items():
@@ -422,6 +467,9 @@ def fit_predict_with_scores(self, X_train, y_train, X_test, y_test, train_cfg, t
 
 model_train.Trainer.fit_predict = fit_predict_with_scores
 
+# ---------------------------------------------------------------------------------------------
+# Training, one seed at a time. Seeds that are already in results/<tag>.json are skipped.
+# ---------------------------------------------------------------------------------------------
 Path("results").mkdir(exist_ok=True)
 out_json = Path(f"results/{TAG}.json")
 done = json.loads(out_json.read_text()) if out_json.exists() else {"name": NAME, "runs": {}}
@@ -445,7 +493,8 @@ for seed in SEEDS:
     out_cfg = OutputConfig(out_dir=f"models/{TAG}_seed{seed}", run_id=f"{TAG}_seed{seed}", verbose=False,
                            save_model=False, save_scaled_csv=False, save_predictions_csv=True,
                            save_plots=False, save_scaler=False, save_features_csv=False)
-    EXTRA.clear(); EXTRA["seed"] = seed
+    EXTRA.clear()
+    EXTRA["seed"] = seed
     exp = RegressionExperiment(data_cfg, feat_cfg, train_cfg, out_cfg, ShapExplainConfig(enabled=False))
     out = exp.run()
     m = out["metrics"]
@@ -457,7 +506,7 @@ for seed in SEEDS:
            "n_pairs_kept": EXTRA.get("n_pairs_kept"), "lasso_alpha": EXTRA.get("lasso_alpha"),
            "learned_gap_weights": EXTRA.get("learned_gap_weights"), "history": EXTRA["history"]}
     done["runs"][str(seed)] = run
-    out_json.write_text(json.dumps(done, indent=1))   # saved after every seed (resumable)
+    out_json.write_text(json.dumps(done, indent=1))   # saved after every seed, so a stopped run can be resumed
     print(f"-> avg per-batch r  train={run['train']['avg_per_msa_corr']:.4f}  "
           f"val={run['validation']['avg_per_msa_corr']:.4f}  test={test['avg_per_msa_corr']:.4f}  "
           f"| epochs {run['epochs_run']} (best {run['best_epoch']})", flush=True)

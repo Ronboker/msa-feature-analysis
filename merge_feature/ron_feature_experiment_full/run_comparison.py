@@ -1,4 +1,25 @@
-"""Early full-scale comparison of baseline vs pair-count feature variants.
+"""
+Fair 3-way comparison, all on the SAME 341 orthomam families / 544,638 MSAs
+(built by prepare_comparison_datasets.py):
+
+  baseline  -> baseline_only.csv         (the ~155 handcrafted features)
+  ron_only  -> ron_only.csv              (ONLY the 231 pair-count columns)
+  combined  -> combined_same_rows.csv    (155 handcrafted + 231 pair-count)
+
+Uses the lab's own training pipeline (dl_model.pipeline.experiment.RegressionExperiment)
+unmodified, so results are directly comparable to the paper/production numbers.
+Same DataConfig/TrainConfig/random_state for all three runs -> identical
+train/test family split every time, so the ONLY thing that differs between
+runs is which feature columns are available to the model.
+
+For 'ron_only', taxa_num is also excluded from the model's input features
+(it's only kept in the CSV because the pipeline's family-balancing step
+needs it) - otherwise it would sneak taxa_num in as a 232nd "extra" feature
+and the run would no longer be a pure "only the pair-count feature" test.
+
+Usage:
+    python run_comparison.py            # quick pilot (few epochs)
+    python run_comparison.py --full     # full run (matches paper hyperparameters)
 """
 import sys
 import json
