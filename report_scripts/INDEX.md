@@ -6,7 +6,7 @@ By default it only re-runs the analysis on saved runs (minutes). With `--retrain
 ## Which code to use
 
 - **Model code:** `sp_alternative_fixed/` in this repo = Nimrod’s MSA-DL code with our few fixes already inside (RankNet sign, ListNet/NDCG direction, aligner mask for within-aligner training). After `./setup.sh`, `./sp_alternative` is a symlink to that folder.
-- **Experiment code:** `merge_feature/indel_experiment/` and `analysis/03_linear_models/` (also linked as `ridge_matrix/`).  
+- **Experiment code:** `merge_feature/indel_experiment/` and `analysis/03_linear_models/`.  
   Ron’s features: `analysis/04_pair_counts/`, `analysis/05_consistency/` (also linked as `merge_feature/consistency`).  
   Folder order under `analysis/` follows report §4 — see `analysis/README.md`.
 - **Data:** full CSVs stay outside git (~6 GB). On Ron’s machine they lived under `LAB1/csv/`; put them in `csv/` at the repo root (or keep the old `LAB1/csv` layout). Samples: `data/samples/`.
@@ -22,8 +22,8 @@ By default it only re-runs the analysis on saved runs (minutes). With `--retrain
 | 4.1.3 (third bullet) + Table 4 (upper rows) + Figure 4b | `r4_1_3_ranking_within_aligner.py` | Within BAli-Phy, Model 2 reached rho = 0.489, SoP 0.403; best single feature, Model 1 and Ridge per aligner. | sop_within_aligner.py, within_aligner_compare.py, within_aligner_features.py |
 | 4.1.3 (fourth bullet) + Figure 5 | `r4_1_3_sign_flips.py` | 30 of 150 features change the sign of their Spearman rho with d_seq between aligners. | within_aligner_features.py |
 | 4.2 + Figure 6 | `r4_2_backward_elimination.py` | Backward elimination keeps full accuracy down to about 20 features; best points 73 (simulated) and 59 (empirical) features. | sequential_elimination_full.py |
-| 4.3.1 + Figure 7a | `r4_3_1_ridge_learned_matrix.py` | Ridge: learned 210 weights rho 0.861, BLOSUM62 0.862, identity 0.848, none 0.795; learned vs BLOSUM62 r = 0.33. | ridge_matrix/aa_groups_test.py, ridge_matrix/ridge_matrix.py, ridge_matrix/ridge_path.py |
-| 4.3.2 + Figure 7b | `r4_3_2_lasso.py` | LASSO: with 72 of the 233 inputs rho is 0.861 (best 0.862). | ridge_matrix/lasso_matrix.py, ridge_matrix/ridge_matrix.py |
+| 4.3.1 + Figure 7a | `r4_3_1_ridge_learned_matrix.py` | Ridge: learned 210 weights rho 0.861, BLOSUM62 0.862, identity 0.848, none 0.795; learned vs BLOSUM62 r = 0.33. | analysis/03_linear_models/aa_groups_test.py, ridge_matrix.py, ridge_path.py |
+| 4.3.2 + Figure 7b | `r4_3_2_lasso.py` | LASSO: with 72 of the 233 inputs rho is 0.861 (best 0.862). | analysis/03_linear_models/lasso_matrix.py, ridge_matrix.py |
 | 4.3.3 (How much / How we checked it) | `r4_3_3_overfitting_gap.py` | Overfitting gap (train minus validation Pearson) 0.003 for D, 0.010 for E, up to 0.015 for C; Optuna, learning curve and random forest do not close it. | analyze_history.py, learning_curve.py, summarize_rf.py |
 | 4.3.3 (How we handled it) + Table 3 row E-LearnedSoP | `r4_3_3_e_learnedsop.py` | E-LearnedSoP: success 84.4% vs 82.5%, chosen d_seq -0.0001 [-0.0005, 0.0003], overfitting gap 0.0100 to 0.0044. | analyze_history.py, family_bootstrap.py, paper_metrics.py |
 | 4.4.1 + Table 3 row 'D - 12 vs. D' | `r4_4_1_sim_D12_vs_D.py` | Without the 12 substitution SoP the chosen MSA is worse in 10/10 seeds (t = 4.98). | compare_10seeds.py, paper_metrics.py |

@@ -3,7 +3,7 @@
 Result: LASSO: with 72 of the 233 inputs rho is 0.861 (best 0.862).
 
 Reads: LAB1/csv/merged_features_ordered.csv
-Writes: report_scripts/results/ridge_matrix/ (the originals in ridge_matrix/ are not touched)
+Writes: report_scripts/results/ridge_matrix/ (the originals in analysis/03_linear_models/ are not touched)
 
 Run: python r4_3_2_lasso.py            (analysis only, uses the saved runs)
      python r4_3_2_lasso.py --retrain  (also repeats the trainings; hours)

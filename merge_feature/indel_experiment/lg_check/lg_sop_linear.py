@@ -57,5 +57,5 @@ for n, v in mats.items():
     print(rows[-1], f"{time.time()-t0:.0f}s", flush=True)
 res = pd.DataFrame(rows).round(4).sort_values("linear_with_gaps", ascending=False)
 pd.set_option("display.width", 200); print(res.to_string(index=False))
-print("\nreference (ridge_matrix/results.txt): learned 210 pairs + gaps = 0.8609, BLOSUM62 = 0.8623")
+print("\nreference (analysis/03_linear_models/results.txt): learned 210 pairs + gaps = 0.8609, BLOSUM62 = 0.8623")
 os.makedirs("results", exist_ok=True); res.to_csv("results/sop_lg_linear.csv", index=False)

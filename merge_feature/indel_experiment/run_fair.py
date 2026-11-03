@@ -39,10 +39,10 @@ DATASETS = {
     # Model_D (153 features incl. 88 SoP) + amino-acid group pair counts (csv/aa_groups_A/build_aa_groups_D.py)
     "model_d_hp": f"{CSV_DIR}/aa_groups_A/Model_D_hp.csv",            # 153 + 6
     "model_d_dayhoff": f"{CSV_DIR}/aa_groups_A/Model_D_dayhoff.csv",  # 153 + 28
-    "model_fs_top10": f"{CSV_DIR}/forward_selection/Model_fs_top10.csv",  # first 10 features of Ridge forward selection (ridge_matrix/forward_selection)
-    "model_fs_top20": f"{CSV_DIR}/forward_selection/Model_fs_top20.csv",  # first 20 features of Ridge forward selection (ridge_matrix/forward_selection)
-    "model_fs_top40": f"{CSV_DIR}/forward_selection/Model_fs_top40.csv",  # first 40 features of Ridge forward selection (ridge_matrix/forward_selection)
-    "model_fs_top60": f"{CSV_DIR}/forward_selection/Model_fs_top60.csv",  # first 60 features of Ridge forward selection (ridge_matrix/forward_selection)
+    "model_fs_top10": f"{CSV_DIR}/forward_selection/Model_fs_top10.csv",  # first 10 features of Ridge forward selection (analysis/03_linear_models/forward_selection)
+    "model_fs_top20": f"{CSV_DIR}/forward_selection/Model_fs_top20.csv",  # first 20 features of Ridge forward selection (analysis/03_linear_models/forward_selection)
+    "model_fs_top40": f"{CSV_DIR}/forward_selection/Model_fs_top40.csv",  # first 40 features of Ridge forward selection (analysis/03_linear_models/forward_selection)
+    "model_fs_top60": f"{CSV_DIR}/forward_selection/Model_fs_top60.csv",  # first 60 features of Ridge forward selection (analysis/03_linear_models/forward_selection)
     # Can pairs REPLACE the 12 pure-substitution SoP features (match/mismatch)? GO/GE SoP + gap-only kept (csv/replace_unweighted_sop)
     "model_d_nosubst": f"{CSV_DIR}/replace_unweighted_sop/Model_D_noSubstSoP.csv",          # D - 12 (141)
     "model_d_nounw": f"{CSV_DIR}/replace_unw16_sop/Model_D_noUnwSoP.csv",      # D - 16 (137)

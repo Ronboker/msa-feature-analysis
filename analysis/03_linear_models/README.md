@@ -10,6 +10,4 @@ Main entry points:
 - `compare_AD.py`, `compare_AD_weights.py` — linear A vs D
 - `forward_selection/` — forward-selection feature orders
 
-`ridge_matrix/` at the repo root is a **symlink** here (old path for `report_scripts/`).
-
 Report replay: `report_scripts/r4_3_*.py`.
