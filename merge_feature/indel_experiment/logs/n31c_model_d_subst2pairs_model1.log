@@ -1,0 +1,54 @@
+model_d_subst2pairs seed 12345: already done, skipping
+model_d_subst2pairs seed 1: already done, skipping
+model_d_subst2pairs seed 2: already done, skipping
+model_d_subst2pairs seed 3: already done, skipping
+model_d_subst2pairs seed 4: already done, skipping
+
+============================================================
+model_d_subst2pairs [model1] - overfitting check - random_state=5
+============================================================
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9140  val=0.9078  test=0.9128  | epochs 13 (best 8)
+
+============================================================
+model_d_subst2pairs [model1] - overfitting check - random_state=6
+============================================================
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9194  val=0.9129  test=0.9110  | epochs 14 (best 9)
+
+============================================================
+model_d_subst2pairs [model1] - overfitting check - random_state=7
+============================================================
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9163  val=0.9162  test=0.9266  | epochs 14 (best 9)
+
+============================================================
+model_d_subst2pairs [model1] - overfitting check - random_state=8
+============================================================
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9088  val=0.9029  test=0.8979  | epochs 13 (best 8)
+
+============================================================
+model_d_subst2pairs [model1] - overfitting check - random_state=9
+============================================================
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9010  val=0.8951  test=0.8989  | epochs 13 (best 8)
+
+Saved to results/model_d_subst2pairs_model1_hist.json

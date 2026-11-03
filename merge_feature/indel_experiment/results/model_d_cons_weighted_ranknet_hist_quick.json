@@ -1,0 +1,61 @@
+{
+ "name": "model_d_cons",
+ "runs": {
+  "12345": {
+   "train": {
+    "n_rows": 347591,
+    "n_batches": 217,
+    "mse": 15.667937542403516,
+    "pearson_r": 0.9317395640785985,
+    "avg_per_msa_corr": 0.9355905030085891,
+    "median_per_msa_corr": 0.9425490577906319,
+    "avg_per_msa_topk_corr": 0.20359941328250286,
+    "top50_percentage": 76.036866359447
+   },
+   "validation": {
+    "n_rows": 88110,
+    "n_batches": 55,
+    "mse": 15.356428876935338,
+    "pearson_r": 0.9264855560695602,
+    "avg_per_msa_corr": 0.9296077153297267,
+    "median_per_msa_corr": 0.9400218437326305,
+    "avg_per_msa_topk_corr": 0.1492251626532898,
+    "top50_percentage": 76.36363636363637
+   },
+   "test": {
+    "mse": 15.648388495552545,
+    "pearson_r": 0.9339491104169727,
+    "avg_per_msa_corr": 0.9385873652995427,
+    "median_per_msa_corr": 0.9489698477464333,
+    "top50_percentage": 85.29411764705883
+   },
+   "keras_val_loss_last": 0.20197327435016632,
+   "keras_test_loss": 0.39113035798072815,
+   "epochs_run": 3,
+   "best_epoch": 1,
+   "frac": 1.0,
+   "n_train_families": 218,
+   "n_features": 156,
+   "n_pairs_kept": null,
+   "lasso_alpha": null,
+   "learned_gap_weights": null,
+   "history": {
+    "loss": [
+     0.21334385871887207,
+     0.19783605635166168,
+     0.19512014091014862
+    ],
+    "val_loss": [
+     0.20123440027236938,
+     0.20314480364322662,
+     0.20197327435016632
+    ],
+    "learning_rate": [
+     0.002199999988079071,
+     0.002199999988079071,
+     0.002199999988079071
+    ]
+   }
+  }
+ }
+}

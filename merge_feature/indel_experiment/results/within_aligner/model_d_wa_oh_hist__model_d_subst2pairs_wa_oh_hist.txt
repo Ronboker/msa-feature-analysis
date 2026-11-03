@@ -1,0 +1,17 @@
+model_d_wa_oh_hist vs model_d_subst2pairs_wa_oh_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9059    0.9000   -0.0060   -2.46  1/5
+spearman_prank            0.9322    0.9239   -0.0082   -8.37  0/5
+spearman_muscle           0.8139    0.8056   -0.0083   -2.52  0/5
+spearman_baliphy          0.5184    0.5230   +0.0046    1.23  4/5
+closer_mafft             49.7059   48.2353   -1.4706   -0.65  1/5
+closer_prank             37.9412   37.3529   -0.5882   -0.30  2/5
+closer_muscle            57.6471   60.2941   +2.6471    1.29  3/5
+closer_baliphy           53.5294   55.0000   +1.4706    0.54  3/5
+closer_all               47.9412   42.9412   -5.0000   -2.31  1/5
+dseq_pick_mafft           0.0845    0.0847   +0.0002    0.85  2/5
+dseq_pick_prank           0.0770    0.0769   -0.0001   -0.29  4/5
+dseq_pick_muscle          0.0678    0.0675   -0.0003   -2.90  4/5
+dseq_pick_baliphy         0.0302    0.0303   +0.0001    0.29  3/5
+dseq_pick_all             0.0645    0.0691   +0.0046    6.15  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)

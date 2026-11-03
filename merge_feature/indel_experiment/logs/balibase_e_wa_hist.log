@@ -1,0 +1,59 @@
+
+============================================================
+balibase_e [model2] - overfitting check - random_state=12345
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.7520  val=0.7402  test=0.7489  | epochs 19 (best 14)
+
+============================================================
+balibase_e [model2] - overfitting check - random_state=1
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.7431  val=0.7292  test=0.7356  | epochs 14 (best 9)
+
+============================================================
+balibase_e [model2] - overfitting check - random_state=2
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.7524  val=0.7390  test=0.7492  | epochs 21 (best 16)
+
+============================================================
+balibase_e [model2] - overfitting check - random_state=3
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.7461  val=0.7462  test=0.7167  | epochs 17 (best 12)
+
+============================================================
+balibase_e [model2] - overfitting check - random_state=4
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.7408  val=0.7269  test=0.7314  | epochs 16 (best 11)
+
+Saved to results/balibase_e_wa_hist.json

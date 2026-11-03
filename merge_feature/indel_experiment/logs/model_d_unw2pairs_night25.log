@@ -1,0 +1,86 @@
+model_d_unw2pairs seed 12345: already done, skipping
+model_d_unw2pairs seed 1: already done, skipping
+model_d_unw2pairs seed 2: already done, skipping
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=3
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9588  val=0.9518  test=0.9515  | epochs 18 (best 13)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=4
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9591  val=0.9488  test=0.9467  | epochs 19 (best 14)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=5
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.9472  val=0.9522  test=0.9450  | epochs 11 (best 6)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=6
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9563  val=0.9528  test=0.9492  | epochs 19 (best 14)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=7
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9547  val=0.9527  test=0.9528  | epochs 16 (best 11)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=8
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9595  val=0.9527  test=0.9535  | epochs 15 (best 10)
+
+============================================================
+model_d_unw2pairs [model2] - overfitting check - random_state=9
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9576  val=0.9465  test=0.9525  | epochs 11 (best 6)
+
+Saved to results/model_d_unw2pairs_hist.json

@@ -1,0 +1,81 @@
+
+============================================================
+run 1/5 - poc_gnn [model1] (poc_gnn.csv) - random_state=12345
+============================================================
+INFO:dl_model.data_processing.preprocess:Remaining codes after balancing: 2
+INFO:dl_model.data_processing.preprocess:Codes after balancing: ['348262', '23410']
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+INFO:dl_model.pipeline.experiment:Final metrics: {'mse': 17.09031488460335, 'test_loss': 17.09728240966797, 'val_loss': 0.0075698900036513805, 'pearson_r': -0.814923127338979, 'pearson_p': '0.0000', 'avg_per_msa_corr': -0.814923127338979, 'median_per_msa_corr': -0.814923127338979, 'avg_per_msa_topk_corr': 0.2710997394109666, 'top50_percentage': 0.0}
+-> pearson_r=-0.8149  top50%=0.00  val_loss=0.0076
+
+============================================================
+run 2/5 - poc_gnn [model1] (poc_gnn.csv) - random_state=1
+============================================================
+INFO:dl_model.data_processing.preprocess:Remaining codes after balancing: 2
+INFO:dl_model.data_processing.preprocess:Codes after balancing: ['23410', '348262']
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 22: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+INFO:dl_model.pipeline.experiment:Final metrics: {'mse': 0.0164409307469193, 'test_loss': 0.023453012108802795, 'val_loss': 0.007056041155010462, 'pearson_r': 0.22170483981248085, 'pearson_p': '0.0000', 'avg_per_msa_corr': 0.22170483981248085, 'median_per_msa_corr': 0.22170483981248085, 'avg_per_msa_topk_corr': 0.18797747629505018, 'top50_percentage': 0.0}
+-> pearson_r=0.2217  top50%=0.00  val_loss=0.0071
+
+============================================================
+run 3/5 - poc_gnn [model1] (poc_gnn.csv) - random_state=2
+============================================================
+INFO:dl_model.data_processing.preprocess:Remaining codes after balancing: 2
+INFO:dl_model.data_processing.preprocess:Codes after balancing: ['348262', '23410']
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 6.874999962747097e-05.
+INFO:dl_model.pipeline.experiment:Final metrics: {'mse': 3.163414397118343, 'test_loss': 3.1703572273254395, 'val_loss': 0.0072376057505607605, 'pearson_r': -0.7578848656234742, 'pearson_p': '0.0000', 'avg_per_msa_corr': -0.7578848656234742, 'median_per_msa_corr': -0.7578848656234742, 'avg_per_msa_topk_corr': 0.11382718660605207, 'top50_percentage': 0.0}
+-> pearson_r=-0.7579  top50%=0.00  val_loss=0.0072
+
+============================================================
+run 4/5 - poc_gnn [model1] (poc_gnn.csv) - random_state=3
+============================================================
+INFO:dl_model.data_processing.preprocess:Remaining codes after balancing: 2
+INFO:dl_model.data_processing.preprocess:Codes after balancing: ['348262', '23410']
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+INFO:dl_model.pipeline.experiment:Final metrics: {'mse': 0.02578336925698779, 'test_loss': 0.032760750502347946, 'val_loss': 0.007404795847833157, 'pearson_r': 0.1518831346326782, 'pearson_p': '0.0000', 'avg_per_msa_corr': 0.1518831346326782, 'median_per_msa_corr': 0.1518831346326782, 'avg_per_msa_topk_corr': -0.016441204839549903, 'top50_percentage': 0.0}
+-> pearson_r=0.1519  top50%=0.00  val_loss=0.0074
+
+============================================================
+run 5/5 - poc_gnn [model1] (poc_gnn.csv) - random_state=4
+============================================================
+INFO:dl_model.data_processing.preprocess:Remaining codes after balancing: 2
+INFO:dl_model.data_processing.preprocess:Codes after balancing: ['348262', '23410']
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+INFO:dl_model.pipeline.experiment:Final metrics: {'mse': 0.16744653064112103, 'test_loss': 0.17439918220043182, 'val_loss': 0.009452568367123604, 'pearson_r': 0.3546423831800256, 'pearson_p': '0.0000', 'avg_per_msa_corr': 0.3546423831800256, 'median_per_msa_corr': 0.3546423831800256, 'avg_per_msa_topk_corr': 0.7450125799063263, 'top50_percentage': 0.0}
+-> pearson_r=0.3546  top50%=0.00  val_loss=0.0095
+
+============================================================
+=== poc_gnn [model1]: summary over 5 seeds ===
+pearson_r                  mean=-0.1689  std=0.5087  range=[-0.8149, 0.3546]
+avg_per_msa_corr           mean=-0.1689  std=0.5087  range=[-0.8149, 0.3546]
+median_per_msa_corr        mean=-0.1689  std=0.5087  range=[-0.8149, 0.3546]
+avg_per_msa_topk_corr      mean=0.2603  std=0.2601  range=[-0.0164, 0.7450]
+top50_percentage           mean=0.0000  std=0.0000  range=[0.0000, 0.0000]
+mse                        mean=4.0927  std=6.6086  range=[0.0164, 17.0903]
+test_loss                  mean=4.0997  std=6.6085  range=[0.0235, 17.0973]
+val_loss                   mean=0.0077  std=0.0009  range=[0.0071, 0.0095]
+
+Saved to results/poc_gnn_model1_fair.json

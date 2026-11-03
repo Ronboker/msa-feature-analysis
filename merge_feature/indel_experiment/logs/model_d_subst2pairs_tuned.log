@@ -1,0 +1,133 @@
+Usage: python run_tuned.py <name>  (needs results/optuna/model_d_subst2pairs_best.json from run_optuna.py)
+model_d_subst2pairs_tuned: hyper-parameters {'neurons': [256, 128, 512, 512], 'dropout_rate': 0.34243611386932515, 'learning_rate': 0.000794714742465374, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.149795789891587e-06, 'l2': 0.0}
+
+============================================================
+model_d_subst2pairs_tuned - random_state=12345
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 25: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+-> pearson_r=0.9399  top50%=66.18  val_loss=0.0434
+
+============================================================
+model_d_subst2pairs_tuned - random_state=1
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 23: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+
+Epoch 28: ReduceLROnPlateau reducing learning rate to 4.966967026120983e-05.
+
+Epoch 32: ReduceLROnPlateau reducing learning rate to 2.4834835130604915e-05.
+
+Epoch 39: ReduceLROnPlateau reducing learning rate to 1.2417417565302458e-05.
+-> pearson_r=0.9558  top50%=72.06  val_loss=0.0170
+
+============================================================
+model_d_subst2pairs_tuned - random_state=2
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 25: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+
+Epoch 33: ReduceLROnPlateau reducing learning rate to 4.966967026120983e-05.
+-> pearson_r=0.9556  top50%=60.29  val_loss=0.0160
+
+============================================================
+model_d_subst2pairs_tuned - random_state=3
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 24: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+-> pearson_r=0.9450  top50%=55.88  val_loss=0.0227
+
+============================================================
+model_d_subst2pairs_tuned - random_state=4
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+-> pearson_r=0.9430  top50%=61.76  val_loss=0.0203
+
+============================================================
+model_d_subst2pairs_tuned - random_state=5
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+-> pearson_r=0.9494  top50%=77.94  val_loss=0.0249
+
+============================================================
+model_d_subst2pairs_tuned - random_state=6
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 23: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 28: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+-> pearson_r=0.9507  top50%=66.18  val_loss=0.0188
+
+============================================================
+model_d_subst2pairs_tuned - random_state=7
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 24: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 32: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+-> pearson_r=0.9541  top50%=61.76  val_loss=0.0203
+
+============================================================
+model_d_subst2pairs_tuned - random_state=8
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 26: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+
+Epoch 30: ReduceLROnPlateau reducing learning rate to 4.966967026120983e-05.
+-> pearson_r=0.9520  top50%=64.71  val_loss=0.0185
+
+============================================================
+model_d_subst2pairs_tuned - random_state=9
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+-> pearson_r=0.9456  top50%=61.76  val_loss=0.0404
+Saved to results/model_d_subst2pairs_tuned_fair.json

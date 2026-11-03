@@ -17,3 +17,22 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# symlink to the local, fixed copy of Nimrod's code (shared as patches/ instead)
+/sp_alternative
+
+# Files over 2 MB (feature tables), not in git
+/merge_feature/ron_feature_experiment_full/combined_same_rows.csv
+/merge_feature/ron_feature_experiment_full/ron_only.csv
+/merge_feature/no_sop_experiment/no_sop_plus_ron.csv
+/merge_feature/ron_feature_experiment_full/baseline_only.csv
+/merge_feature/ron_feature_experiment/features/features_with_ron.csv
+/merge_feature/gnn_poc/poc_gnn.csv
+/ridge_matrix/forward_selection/fs_stats.npz
+/merge_feature/gnn_poc/poc_base.csv
+/merge_feature/ron_feature_experiment/features/features_without_ron.csv
+/merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_348262.csv
+/merge_feature/ron_feature_experiment/features/raw_cpp_output/unified_stats_23410.csv
+
+# Backup copies of edited scripts (kept on the Mac only)
+*.bak*

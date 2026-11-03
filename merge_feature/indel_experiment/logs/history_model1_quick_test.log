@@ -1,0 +1,7 @@
+
+============================================================
+model_d [model1] - overfitting check - random_state=12345
+============================================================
+-> avg per-batch r  train=0.9359  val=0.9408  test=0.9256  | epochs 3 (best 3)
+
+Saved to results/model_d_model1_hist_quick.json

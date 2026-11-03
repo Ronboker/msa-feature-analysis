@@ -1,0 +1,90 @@
+{
+ "name": "model_e",
+ "rf_params": {
+  "n_estimators": 300,
+  "min_samples_leaf": 50,
+  "max_features": 0.33,
+  "max_samples": 0.2,
+  "n_jobs": -1
+ },
+ "runs": {
+  "12345": {
+   "train": {
+    "mse": 0.0059541092688509,
+    "pearson_r": 0.9637916048805188,
+    "avg_per_msa_corr": 0.9637357336279371,
+    "median_per_msa_corr": 0.9745606775984449,
+    "avg_per_msa_topk_corr": 0.20034964994370374,
+    "top50_percentage": 76.95852534562212
+   },
+   "validation": {
+    "mse": 0.008735349033074113,
+    "pearson_r": 0.9461400604825065,
+    "avg_per_msa_corr": 0.9459215822222047,
+    "median_per_msa_corr": 0.9659482912330286,
+    "avg_per_msa_topk_corr": 0.10544148315723643,
+    "top50_percentage": 56.36363636363636
+   },
+   "test": {
+    "mse": 0.0074542550568834735,
+    "pearson_r": 0.9543331526701102,
+    "avg_per_msa_corr": 0.9542420952650772,
+    "median_per_msa_corr": 0.9708627938742422,
+    "top50_percentage": 58.82352941176471
+   },
+   "fit_minutes": 2.667821983496348
+  },
+  "1": {
+   "train": {
+    "mse": 0.006158232268274996,
+    "pearson_r": 0.9625427597831645,
+    "avg_per_msa_corr": 0.9625219149305804,
+    "median_per_msa_corr": 0.9733698206815435,
+    "avg_per_msa_topk_corr": 0.2025979906426992,
+    "top50_percentage": 74.19354838709677
+   },
+   "validation": {
+    "mse": 0.007985166532348828,
+    "pearson_r": 0.9510206261382713,
+    "avg_per_msa_corr": 0.9509396402346771,
+    "median_per_msa_corr": 0.971200871056241,
+    "avg_per_msa_topk_corr": 0.09953544047610237,
+    "top50_percentage": 61.81818181818181
+   },
+   "test": {
+    "mse": 0.006720011351797688,
+    "pearson_r": 0.9589917363065776,
+    "avg_per_msa_corr": 0.959294381605353,
+    "median_per_msa_corr": 0.9712310698236555,
+    "top50_percentage": 64.70588235294117
+   },
+   "fit_minutes": 2.8281118671099343
+  },
+  "2": {
+   "train": {
+    "mse": 0.006273560743672501,
+    "pearson_r": 0.9618246951318696,
+    "avg_per_msa_corr": 0.9617217799932023,
+    "median_per_msa_corr": 0.9738230756342832,
+    "avg_per_msa_topk_corr": 0.255114332468916,
+    "top50_percentage": 77.41935483870968
+   },
+   "validation": {
+    "mse": 0.007154066380069197,
+    "pearson_r": 0.9562062916796666,
+    "avg_per_msa_corr": 0.9560756381215352,
+    "median_per_msa_corr": 0.9710937132768138,
+    "avg_per_msa_topk_corr": 0.15818310186089868,
+    "top50_percentage": 72.72727272727273
+   },
+   "test": {
+    "mse": 0.007122574790966224,
+    "pearson_r": 0.9564676903058922,
+    "avg_per_msa_corr": 0.956701246560291,
+    "median_per_msa_corr": 0.9710009205569528,
+    "top50_percentage": 60.29411764705882
+   },
+   "fit_minutes": 3.135746967792511
+  }
+ }
+}

@@ -1,0 +1,54 @@
+=== Sat 22:00 training ===
+22:25 balibase_b_total done
+22:56 model_b done
+23:42 model_b_total done
+=== Sat 23:42 per-batch metrics, then comparisons ===
+--- balibase_b_hist balibase_b_total_hist ---
+balibase_b_hist vs balibase_b_total_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 590 test batches, 264 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         65.7828   95% CI [60.4039, 71.0545]
+  closer than SoP, % (new)                          65.7765   95% CI [60.2011, 70.8905]
+  closer than SoP, new - base (points)              -0.0063   95% CI [-3.8325, 3.7249]  P(new better) = 0.510
+  picked MSA d_seq, new - base (lower = better)     -0.0003   95% CI [-0.0017, 0.0010]  P(new better) = 0.686
+  per-batch Pearson, new - base                     -0.0104   95% CI [-0.0136, -0.0069]  P(new better) = 0.000
+balibase_b_hist vs balibase_b_total_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7862    0.7879   +0.0017    0.69  6/10
+spearman_prank            0.9345    0.9333   -0.0013   -0.61  3/10
+spearman_muscle           0.4109    0.4262   +0.0153    3.39  9/10
+spearman_baliphy          0.5856    0.5913   +0.0058    1.35  6/10
+closer_mafft             44.5763   45.0847   +0.5085    0.39  5/10
+closer_prank             32.3729   28.9831   -3.3898   -2.58  2/10
+closer_muscle            60.6780   60.0000   -0.6780   -0.60  4/10
+closer_baliphy           51.0169   51.0169   +0.0000    0.00  3/10
+closer_all               65.4237   65.5932   +0.1695    0.18  4/10
+dseq_pick_mafft           0.2398    0.2397   -0.0002   -0.32  6/10
+dseq_pick_prank           0.2806    0.2814   +0.0009    1.23  4/10
+dseq_pick_muscle          0.1988    0.1983   -0.0005   -1.24  6/10
+dseq_pick_baliphy         0.2455    0.2447   -0.0008   -0.35  3/10
+dseq_pick_all             0.1991    0.1985   -0.0005   -0.65  7/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- model_b_hist model_b_total_hist ---
+model_b_hist vs model_b_total_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 680 test batches, 305 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         79.8743   95% CI [75.3661, 84.1915]
+  closer than SoP, % (new)                          80.2787   95% CI [75.8023, 84.4596]
+  closer than SoP, new - base (points)               0.4044   95% CI [-2.1313, 2.7488]  P(new better) = 0.619
+  picked MSA d_seq, new - base (lower = better)      0.0000   95% CI [-0.0004, 0.0004]  P(new better) = 0.486
+  per-batch Pearson, new - base                      0.0001   95% CI [-0.0007, 0.0009]  P(new better) = 0.561
+model_b_hist vs model_b_total_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7135    0.7082   -0.0053   -1.17  2/10
+spearman_prank            0.8639    0.8640   +0.0002    0.18  4/10
+spearman_muscle           0.5584    0.5544   -0.0040   -0.62  3/10
+spearman_baliphy          0.3257    0.3294   +0.0038    0.43  4/10
+closer_mafft             28.9706   27.9412   -1.0294   -0.57  5/10
+closer_prank             22.9412   22.9412   +0.0000    0.00  5/10
+closer_muscle            38.8235   37.3529   -1.4706   -0.72  2/10
+closer_baliphy           33.5294   37.6471   +4.1176    2.58  7/10
+closer_all               78.8235   80.2941   +1.4706    2.24  7/10
+dseq_pick_mafft           0.0911    0.0908   -0.0003   -0.67  5/10
+dseq_pick_prank           0.0831    0.0828   -0.0004   -0.86  6/10
+dseq_pick_muscle          0.0698    0.0703   +0.0005    2.08  3/10
+dseq_pick_baliphy         0.0349    0.0347   -0.0002   -1.18  7/10
+dseq_pick_all             0.0348    0.0347   -0.0001   -0.81  6/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== Sat 23:46 all done ===

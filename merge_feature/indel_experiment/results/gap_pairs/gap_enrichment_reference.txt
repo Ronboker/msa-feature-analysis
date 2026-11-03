@@ -1,0 +1,23 @@
+TRUE BAliBASE references: 294 of 294 families found. Enrichment of residue X facing an internal gap (1 = as expected by composition).
+  P loop             median 1.31   families >1:  78.9%
+  N loop             median 1.28   families >1:  77.2%
+  D loop             median 1.25   families >1:  80.6%
+  G loop             median 1.24   families >1:  77.6%
+  E other            median 1.19   families >1:  71.4%
+  K other            median 1.16   families >1:  71.1%
+  S loop             median 1.16   families >1:  73.5%
+  Q other            median 1.09   families >1:  61.6%
+  T other            median 1.01   families >1:  51.4%
+  R other            median 0.94   families >1:  38.4%
+  A core/hydrophobic median 0.91   families >1:  32.7%
+  H other            median 0.88   families >1:  37.1%
+  Y core/hydrophobic median 0.79   families >1:  30.3%
+  F core/hydrophobic median 0.77   families >1:  23.5%
+  V core/hydrophobic median 0.71   families >1:  13.6%
+  W core/hydrophobic median 0.71   families >1:  35.7%
+  L core/hydrophobic median 0.70   families >1:  11.9%
+  M core/hydrophobic median 0.67   families >1:  20.7%
+  C core/hydrophobic median 0.63   families >1:  25.2%
+  I core/hydrophobic median 0.62   families >1:   4.8%
+  core/hydrophobic: median of family means 0.77
+  loop: median of family means 1.29

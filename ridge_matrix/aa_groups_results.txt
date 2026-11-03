@@ -1,0 +1,13 @@
+Amino-acid GROUP features vs full 210 pairs (Ridge, per-family demeaned, 5 family folds, label dseq_from_true)
+  charge (5): +, -, polar, hydrophobic, special: positive=KRH, negative=DE, polar=STNQ, hydrophobic=AVILMFWY, special=CGP
+  Dayhoff (6): small=AGPST, acid_amide=DENQ, basic=HKR, hydrophobic=ILMV, aromatic=FWY, cys=C
+  charge only (3): +, -, neutral: positive=KRH, negative=DE, neutral=AVILMFWYSTNQCGP
+  hydrophobic vs polar (2): hydrophobic=AVILMFWYC, polar=GPSTNQDEKRH
+
+full: 210 aa pairs + 21 gap pairs + go/ge          n_feat= 233  alpha=0.01  CV R2=0.7424  within-family Spearman=0.8609
+identity (same/different aa) + 21 gap pairs + go/ge n_feat=  25  alpha=0.1  CV R2=0.7359  within-family Spearman=0.8484
+no substitution info: 21 gap pairs + go/ge         n_feat=  23  alpha=0.1  CV R2=0.5881  within-family Spearman=0.7953
+groups charge (5): +, -, polar, hydrophobic, special n_feat=  23  alpha=0.001  CV R2=0.7424  within-family Spearman=0.8536
+groups Dayhoff (6)                                 n_feat=  30  alpha=0.1  CV R2=0.7411  within-family Spearman=0.8573
+groups charge only (3): +, -, neutral              n_feat=  12  alpha=0.001  CV R2=0.7418  within-family Spearman=0.8547
+groups hydrophobic vs polar (2)                    n_feat=   8  alpha=0.1  CV R2=0.7371  within-family Spearman=0.8566

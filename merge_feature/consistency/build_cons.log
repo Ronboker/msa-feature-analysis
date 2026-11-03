@@ -1,0 +1,4 @@
+cache: 340 families, 544637 MSAs; source: 340 families, 544637 MSAs
+Model_D_cons.csv: 544637 rows, 162 columns -> /Users/ronboker/Desktop/Computer science/cs-programs/lab/csv/consistency/Model_D_cons.csv
+Model_E_cons.csv: 544637 rows, 381 columns -> /Users/ronboker/Desktop/Computer science/cs-programs/lab/csv/consistency/Model_E_cons.csv
+every MSA has a consistency score

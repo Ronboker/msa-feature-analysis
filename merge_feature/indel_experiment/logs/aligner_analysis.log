@@ -1,0 +1,134 @@
+Model 2 OrthoMaM seed 1: done
+Model 2 OrthoMaM seed 12345: done
+Model 2 OrthoMaM seed 2: done
+Model 2 OrthoMaM seed 3: done
+Model 2 OrthoMaM seed 4: done
+Model 2 Merged seed 1: done
+Model 2 Merged seed 12345: done
+Model 2 Merged seed 2: done
+Model 2 Merged seed 3: done
+Model 2 Merged seed 4: done
+Model 2 Model A seed 1: done
+Model 2 Model A seed 12345: done
+Model 2 Model A seed 2: done
+Model 2 Model A seed 3: done
+Model 2 Model A seed 4: done
+Model 2 Model A seed 5: done
+Model 2 Model A seed 6: done
+Model 2 Model A seed 7: done
+Model 2 Model A seed 8: done
+Model 2 Model A seed 9: done
+Model 2 Model B seed 1: done
+Model 2 Model B seed 12345: done
+Model 2 Model B seed 2: done
+Model 2 Model B seed 3: done
+Model 2 Model B seed 4: done
+Model 2 Model C seed 1: done
+Model 2 Model C seed 12345: done
+Model 2 Model C seed 2: done
+Model 2 Model C seed 3: done
+Model 2 Model C seed 4: done
+Model 2 Model D seed 1: done
+Model 2 Model D seed 12345: done
+Model 2 Model D seed 2: done
+Model 2 Model D seed 3: done
+Model 2 Model D seed 4: done
+Model 2 Model D seed 5: done
+Model 2 Model D seed 6: done
+Model 2 Model D seed 7: done
+Model 2 Model D seed 8: done
+Model 2 Model D seed 9: done
+Model 1 OrthoMaM seed 1: done
+Model 1 OrthoMaM seed 12345: done
+Model 1 OrthoMaM seed 2: done
+Model 1 OrthoMaM seed 3: done
+Model 1 OrthoMaM seed 4: done
+Model 1 Merged seed 1: done
+Model 1 Merged seed 12345: done
+Model 1 Merged seed 2: done
+Model 1 Merged seed 3: done
+Model 1 Merged seed 4: done
+Model 1 Model A seed 1: done
+Model 1 Model A seed 12345: done
+Model 1 Model A seed 2: done
+Model 1 Model A seed 3: done
+Model 1 Model A seed 4: done
+Model 1 Model B seed 1: done
+Model 1 Model B seed 12345: done
+Model 1 Model B seed 2: done
+Model 1 Model B seed 3: done
+Model 1 Model B seed 4: done
+Model 1 Model C seed 1: done
+Model 1 Model C seed 12345: done
+Model 1 Model C seed 2: done
+Model 1 Model C seed 3: done
+Model 1 Model C seed 4: done
+Model 1 Model D seed 1: done
+Model 1 Model D seed 12345: done
+Model 1 Model D seed 2: done
+Model 1 Model D seed 3: done
+Model 1 Model D seed 4: done
+
+=== Ranking inside each aligner (Spearman, mean over test MSA-batches) ===
+                  n_seeds  spearman_all  spearman_mafft  spearman_prank  spearman_muscle  spearman_baliphy
+config  set                                                                                               
+Model 2 OrthoMaM        5         0.953           0.891           0.922            0.784             0.487
+        Merged          5         0.952           0.892           0.918            0.773             0.490
+        Model A        10         0.943           0.841           0.897            0.705             0.436
+        Model B         5         0.919           0.715           0.861            0.551             0.321
+        Model C         5         0.938           0.838           0.885            0.699             0.413
+        Model D        10         0.954           0.885           0.918            0.783             0.489
+Model 1 OrthoMaM        5         0.886           0.654           0.832            0.350             0.137
+        Merged          5         0.881           0.648           0.825            0.340             0.128
+        Model A         5         0.867           0.581           0.804            0.303             0.109
+        Model B         5         0.818           0.420           0.793            0.172             0.103
+        Model C         5         0.841           0.521           0.752            0.290             0.088
+        Model D         5         0.883           0.638           0.831            0.334             0.132
+
+=== Share of within-batch variance explained by the aligner (eta^2) ===
+                  eta2_true  eta2_pred
+config  set                           
+Model 2 OrthoMaM      0.544      0.810
+        Merged        0.544      0.824
+        Model A       0.543      0.829
+        Model B       0.544      0.823
+        Model C       0.544      0.823
+        Model D       0.543      0.813
+Model 1 OrthoMaM      0.544      0.356
+        Merged        0.544      0.349
+        Model A       0.544      0.385
+        Model B       0.544      0.442
+        Model C       0.544      0.356
+        Model D       0.544      0.394
+
+=== Which aligner the picked MSA comes from (%) ===
+                  best_from_mafft_%  best_from_prank_%  best_from_muscle_%  best_from_baliphy_%  pick_from_mafft_%  pick_from_prank_%  pick_from_muscle_%  pick_from_baliphy_%  pick_aligner_matches_best_%  sop_aligner_matches_best_%
+config  set                                                                                                                                                                                                                            
+Model 2 OrthoMaM              0.588                0.0                 0.0               99.412              0.000              0.000               0.882               99.118                       98.824                      33.235
+        Merged                0.588                0.0                 0.0               99.412              0.000              0.882               0.000               99.118                       99.118                      33.235
+        Model A               0.441                0.0                 0.0               99.559              0.000              0.294               0.294               99.412                       99.265                      28.676
+        Model B               0.588                0.0                 0.0               99.412              0.000              0.294               0.000               99.706                       99.412                      33.235
+        Model C               0.588                0.0                 0.0               99.412              0.000              0.588               0.294               99.118                       99.118                      33.235
+        Model D               0.441                0.0                 0.0               99.559              0.441              0.294               0.441               98.824                       98.676                      28.676
+Model 1 OrthoMaM              0.588                0.0                 0.0               99.412              0.882              1.176               1.765               96.176                       95.882                      33.235
+        Merged                0.588                0.0                 0.0               99.412              0.588              2.647               1.765               95.000                       95.000                      33.235
+        Model A               0.588                0.0                 0.0               99.412              0.588              1.765               2.353               95.294                       94.706                      33.235
+        Model B               0.588                0.0                 0.0               99.412              1.176              1.765               5.294               91.765                       91.176                      33.235
+        Model C               0.588                0.0                 0.0               99.412              1.765              2.353               1.471               94.412                       93.824                      33.235
+        Model D               0.588                0.0                 0.0               99.412              0.294              1.176               2.647               95.882                       95.588                      33.235
+
+=== Pick-the-best inside each aligner: closer than that aligner's SoP pick (%) ===
+                  closer_than_sop_mafft_%  closer_than_sop_prank_%  closer_than_sop_muscle_%  closer_than_sop_baliphy_%
+config  set                                                                                                            
+Model 2 OrthoMaM                   47.353                   30.882                    54.118                     47.941
+        Merged                     48.235                   35.588                    49.412                     48.235
+        Model A                    42.206                   35.294                    48.529                     49.118
+        Model B                    30.882                   22.941                    39.118                     33.824
+        Model C                    44.118                   31.471                    51.471                     46.471
+        Model D                    44.559                   33.235                    53.382                     48.382
+Model 1 OrthoMaM                   26.765                   20.588                    28.824                     25.882
+        Merged                     23.529                   20.000                    29.412                     21.471
+        Model A                    17.941                   16.765                    24.412                     23.529
+        Model B                    13.824                   15.000                    18.824                     23.824
+        Model C                    18.824                   15.000                    23.235                     19.706
+        Model D                    25.000                   17.941                    29.118                     25.000

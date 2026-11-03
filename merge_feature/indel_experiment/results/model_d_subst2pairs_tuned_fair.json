@@ -1,0 +1,152 @@
+{
+  "features_file": "../../../csv/replace_unweighted_sop/Model_D_subst2pairs.csv",
+  "config": "model2_tuned",
+  "hp": {
+    "neurons": [
+      256,
+      128,
+      512,
+      512
+    ],
+    "dropout_rate": 0.34243611386932515,
+    "learning_rate": 0.000794714742465374,
+    "batch_size": 256,
+    "regularizer_name": "l1",
+    "l1": 4.149795789891587e-06,
+    "l2": 0.0
+  },
+  "seeds": [
+    12345,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "runs": [
+    {
+      "mse": 0.010323913223047173,
+      "test_loss": 0.0298150684684515,
+      "val_loss": 0.04336650297045708,
+      "pearson_r": 0.939909193195234,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9426049301982393,
+      "median_per_msa_corr": 0.9521767448969641,
+      "avg_per_msa_topk_corr": 0.1899131754679445,
+      "top50_percentage": 66.17647058823529,
+      "random_state": 12345
+    },
+    {
+      "mse": 0.008553752499486004,
+      "test_loss": 0.02145981416106224,
+      "val_loss": 0.017045700922608376,
+      "pearson_r": 0.9557834144029769,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9582225137128895,
+      "median_per_msa_corr": 0.9651793306352242,
+      "avg_per_msa_topk_corr": 0.13900953247869474,
+      "top50_percentage": 72.05882352941177,
+      "random_state": 1
+    },
+    {
+      "mse": 0.008657999717813449,
+      "test_loss": 0.021878356114029884,
+      "val_loss": 0.01598837412893772,
+      "pearson_r": 0.9555563107083689,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9577041661517237,
+      "median_per_msa_corr": 0.9656650922959664,
+      "avg_per_msa_topk_corr": 0.11389393772888957,
+      "top50_percentage": 60.29411764705882,
+      "random_state": 2
+    },
+    {
+      "mse": 0.009905302422669305,
+      "test_loss": 0.027940543368458748,
+      "val_loss": 0.022664649412035942,
+      "pearson_r": 0.9450402799034933,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9472390125447502,
+      "median_per_msa_corr": 0.955774706377573,
+      "avg_per_msa_topk_corr": 0.14604156433395013,
+      "top50_percentage": 55.88235294117647,
+      "random_state": 3
+    },
+    {
+      "mse": 0.010018106574550803,
+      "test_loss": 0.028679627925157547,
+      "val_loss": 0.020307715982198715,
+      "pearson_r": 0.9430435378742563,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9445499347684179,
+      "median_per_msa_corr": 0.9612449321276286,
+      "avg_per_msa_topk_corr": 0.11685725922849714,
+      "top50_percentage": 61.76470588235294,
+      "random_state": 4
+    },
+    {
+      "mse": 0.008791928607927116,
+      "test_loss": 0.02732757292687893,
+      "val_loss": 0.024884406477212906,
+      "pearson_r": 0.949398658733666,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9523218688089086,
+      "median_per_msa_corr": 0.9595121899683192,
+      "avg_per_msa_topk_corr": 0.1646272320677952,
+      "top50_percentage": 77.94117647058823,
+      "random_state": 5
+    },
+    {
+      "mse": 0.009394175561072382,
+      "test_loss": 0.024336813017725945,
+      "val_loss": 0.018832577392458916,
+      "pearson_r": 0.9507227280627115,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9524835572460018,
+      "median_per_msa_corr": 0.9619640324894929,
+      "avg_per_msa_topk_corr": 0.16219143051337104,
+      "top50_percentage": 66.17647058823529,
+      "random_state": 6
+    },
+    {
+      "mse": 0.008930517002670006,
+      "test_loss": 0.023412123322486877,
+      "val_loss": 0.020344113931059837,
+      "pearson_r": 0.9540747816686557,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9558341763991505,
+      "median_per_msa_corr": 0.9671437868745303,
+      "avg_per_msa_topk_corr": 0.14540189240189064,
+      "top50_percentage": 61.76470588235294,
+      "random_state": 7
+    },
+    {
+      "mse": 0.009039552328143179,
+      "test_loss": 0.022741517052054405,
+      "val_loss": 0.018481366336345673,
+      "pearson_r": 0.9519596715185487,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9537681861866661,
+      "median_per_msa_corr": 0.9651912741306868,
+      "avg_per_msa_topk_corr": 0.19100870797385844,
+      "top50_percentage": 64.70588235294117,
+      "random_state": 8
+    },
+    {
+      "mse": 0.013128277224147828,
+      "test_loss": 0.035185784101486206,
+      "val_loss": 0.0403510220348835,
+      "pearson_r": 0.945618565721941,
+      "pearson_p": "0.0000",
+      "avg_per_msa_corr": 0.9487256880848375,
+      "median_per_msa_corr": 0.9573698198775936,
+      "avg_per_msa_topk_corr": 0.13637099364274521,
+      "top50_percentage": 61.76470588235294,
+      "random_state": 9
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+model_d_nosubst vs model_d  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+closer_than_SoP_%                     81.765      82.059   +0.294    0.32   0.758  5/10
+farther_than_SoP_%                    12.353      12.941   +0.588    0.33   0.747  5/10
+closer_than_BAli-Phy_%                13.529      10.294   -3.235   -2.58   0.030  2/10
+model1_outperformed_SoP_%             57.059      57.059   -0.000   -0.00   1.000  1/10
+mean_pick_dseq                         0.032       0.033   +0.001    4.98   0.001  0/10
+model_d_subst2dayhoff vs model_d  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+closer_than_SoP_%                     81.765      81.765   -0.000   -0.00   1.000  3/10
+farther_than_SoP_%                    12.353      13.088   +0.735    0.46   0.660  5/10
+closer_than_BAli-Phy_%                13.529      11.618   -1.912   -2.05   0.070  2/10
+model1_outperformed_SoP_%             57.059      56.765   -0.294   -1.50   0.168  0/10
+mean_pick_dseq                         0.032       0.032   +0.000    0.34   0.740  6/10
+model_a vs model_d  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+closer_than_SoP_%                     81.765      82.059   +0.294    0.26   0.801  5/10
+farther_than_SoP_%                    12.353      11.912   -0.441   -0.27   0.796  4/10
+closer_than_BAli-Phy_%                13.529      10.441   -3.088   -3.19   0.011  0/10
+model1_outperformed_SoP_%             57.059      55.735   -1.324   -2.38   0.041  1/10
+mean_pick_dseq                         0.032       0.033   +0.000    1.14   0.282  4/10
+model_a_dayhoff vs model_d  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+closer_than_SoP_%                     81.765      81.029   -0.735   -0.71   0.495  3/10
+farther_than_SoP_%                    12.353      12.353   -0.000   -0.00   1.000  4/10
+closer_than_BAli-Phy_%                13.529      10.735   -2.794   -3.14   0.012  1/10
+model1_outperformed_SoP_%             57.059      55.441   -1.618   -3.50   0.007  0/10
+mean_pick_dseq                         0.032       0.033   +0.001    3.71   0.005  3/10
+model_d_nounw vs model_d  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+closer_than_SoP_%                     81.765      80.735   -1.029   -1.08   0.310  3/10
+farther_than_SoP_%                    12.353      13.971   +1.618    1.05   0.321  3/10
+closer_than_BAli-Phy_%                13.529       9.559   -3.971   -3.10   0.013  1/10
+model1_outperformed_SoP_%             57.059      56.176   -0.882   -1.96   0.081  1/10
+mean_pick_dseq                         0.032       0.033   +0.001    5.68   0.000  0/10
+model_d_unw2pairs vs model_d  (paired, 6 common seeds: [1, 2, 3, 4, 5, 12345])
+closer_than_SoP_%                     78.431      78.922   +0.490    0.50   0.638  2/6
+farther_than_SoP_%                    15.196      15.196   -0.000   -0.00   1.000  2/6
+closer_than_BAli-Phy_%                13.725      11.029   -2.696   -1.61   0.168  1/6
+model1_outperformed_SoP_%             59.314      59.559   +0.245    0.54   0.611  2/6
+mean_pick_dseq                         0.032       0.032   +0.000    0.90   0.412  2/6

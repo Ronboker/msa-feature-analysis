@@ -1,0 +1,17 @@
+balibase_d_hist vs balibase_d_m12_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7993   +0.0006    0.21  4/10
+spearman_prank            0.9296    0.9338   +0.0042    1.72  8/10
+spearman_muscle           0.4153    0.4113   -0.0039   -0.68  5/10
+spearman_baliphy          0.6080    0.5999   -0.0081   -1.75  3/10
+closer_mafft             46.1017   46.6102   +0.5085    0.52  5/10
+closer_prank             29.4915   30.3390   +0.8475    0.89  3/10
+closer_muscle            58.8136   58.4746   -0.3390   -0.21  5/10
+closer_baliphy           46.9492   48.6441   +1.6949    1.43  6/10
+closer_all               64.7458   65.2542   +0.5085    0.32  6/10
+dseq_pick_mafft           0.2387    0.2379   -0.0008   -1.42  6/10
+dseq_pick_prank           0.2800    0.2800   -0.0001   -0.22  6/10
+dseq_pick_muscle          0.1981    0.1983   +0.0003    0.59  4/10
+dseq_pick_baliphy         0.2440    0.2435   -0.0005   -0.68  5/10
+dseq_pick_all             0.1983    0.1982   -0.0001   -0.08  6/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)

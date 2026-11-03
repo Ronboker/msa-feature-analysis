@@ -1,0 +1,16 @@
+
+============================================================
+merged_features - Random Forest - random_state=12345
+============================================================
+-> RF avg per-batch r  train=0.9655  val=0.9500  test=0.9564  top50 test=69.1  (2.9 min)
+
+============================================================
+merged_features - Random Forest - random_state=1
+============================================================
+-> RF avg per-batch r  train=0.9642  val=0.9534  test=0.9618  top50 test=66.2  (2.8 min)
+
+============================================================
+merged_features - Random Forest - random_state=2
+============================================================
+-> RF avg per-batch r  train=0.9634  val=0.9581  test=0.9600  top50 test=69.1  (2.8 min)
+Saved to results/merged_features_rf.json

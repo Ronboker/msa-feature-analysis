@@ -1,0 +1,18 @@
+                                       model  seeds  n_features  pairs_kept  train  validation   test    gap  top50_test  test vs E  t test vs E  gap vs E  test vs D  t test vs D  gap vs D
+                                     Model D     10         NaN         NaN 0.9561      0.9549 0.9554 0.0012     63.2353     0.0015       1.9798   -0.0074        NaN          NaN       NaN
+                                     Model E     10         NaN         NaN 0.9615      0.9529 0.9539 0.0086     65.1471        NaN          NaN       NaN    -0.0015      -1.9798    0.0074
+                  E-Dayhoff (28 group pairs)      5       169.0         NaN 0.9547      0.9501 0.9525 0.0046     59.7059    -0.0009      -0.4518   -0.0054    -0.0025      -3.2350    0.0011
+                        E-210 (no gap pairs)      5       351.0       210.0 0.9541      0.9466 0.9497 0.0075     58.5294    -0.0037      -3.2024   -0.0026    -0.0054      -3.1571    0.0040
+                    E-LearnedSoP (1 feature)     10       142.0         0.0 0.9545      0.9528 0.9534 0.0017     65.5882    -0.0005      -0.5678   -0.0069    -0.0020      -3.6518    0.0005
+E-LearnedSoP231 (1 feature, incl. gap pairs)      5       142.0         0.0 0.9543      0.9496 0.9534 0.0047     65.5882     0.0001       0.0546   -0.0054    -0.0016      -8.8479    0.0012
+                    E-Lasso (selected pairs)      5       286.0       145.0 0.9593      0.9506 0.9536 0.0087     61.1765     0.0003       0.3442   -0.0013    -0.0014      -1.7204    0.0052
+                    E-L1input (Lasso in net)      5       372.0         NaN 0.9498      0.9450 0.9484 0.0048     61.4706    -0.0049      -2.2030   -0.0053    -0.0066      -4.7860    0.0013
+                  E-Optuna3 (3-split tuning)      5       372.0         NaN 0.9653      0.9500 0.9542 0.0153     61.1765     0.0009       0.5937    0.0053    -0.0008      -1.3346    0.0119
+
+Goal: gap close to Model D's AND test not below Model E/D (t vs D not significantly negative; |t|>2.78 with 5 seeds, 2.26 with 10).
+                   model  seeds  n_features  pairs_kept  train  validation   test    gap  top50_test  test vs E  t test vs E  gap vs E  test vs D  t test vs D  gap vs D
+                 Model D      5         NaN         NaN 0.9188      0.9176 0.9159 0.0013     22.3529     0.0185       4.3251   -0.0059        NaN          NaN       NaN
+                 Model E      5       372.0         NaN 0.9064      0.8992 0.8974 0.0071     18.8235        NaN          NaN       NaN    -0.0185      -4.3251    0.0059
+E-LearnedSoP (1 feature)      5       142.0         0.0 0.9139      0.9135 0.9060 0.0003     19.4118     0.0086       1.1081   -0.0068    -0.0100      -2.1484   -0.0009
+
+Goal: gap close to Model D's AND test not below Model E/D (t vs D not significantly negative; |t|>2.78 with 5 seeds, 2.26 with 10).

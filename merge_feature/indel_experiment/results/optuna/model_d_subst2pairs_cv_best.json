@@ -1,0 +1,21 @@
+{
+ "name": "model_d_subst2pairs",
+ "best_trial": 10,
+ "best_val_loss": 0.01857304945588112,
+ "default_trial_val_loss": 0.019622601568698883,
+ "n_trials": 15,
+ "hp": {
+  "neurons": [
+   64,
+   8,
+   64,
+   512
+  ],
+  "dropout_rate": 0.11499227422224231,
+  "learning_rate": 0.00014199792293504636,
+  "batch_size": 32,
+  "regularizer_name": "l2",
+  "l1": 0.0,
+  "l2": 5.286022279488299e-05
+ }
+}

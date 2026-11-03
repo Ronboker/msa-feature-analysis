@@ -1,0 +1,9 @@
+== emp: Ridge (alpha 1), 5-fold by family, rank-scaled within family
+B: 92 features; within-family Spearman 0.9132; within family x aligner 0.6752
+B_total: 73 features; within-family Spearman 0.9111; within family x aligner 0.6737
+B - B_total, within family: +0.0021  95% CI [+0.0012, +0.0032]  B better in 63% of 294 families
+B - B_total, within family x aligner: +0.0015  95% CI [-0.0007, +0.0040]  B better in 60% of 294 families
+   baliphy  B 0.5810  B_total 0.5780  diff +0.0030
+   mafft    B 0.7671  B_total 0.7658  diff +0.0014
+   muscle   B 0.4257  B_total 0.4250  diff +0.0007
+   prank    B 0.9270  B_total 0.9259  diff +0.0011

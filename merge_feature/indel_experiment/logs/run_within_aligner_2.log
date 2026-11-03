@@ -1,0 +1,304 @@
+=== 16:57 quick tests A2 + A3 ===
+-> avg per-batch r  train=0.7955  val=0.7863  test=0.8078  | epochs 3 (best 2)
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+-> avg per-batch r  train=0.4999  val=0.5083  test=0.5260  | epochs 3 (best 3)
+=== 16:59 A2: aligner 0/1 columns, D and E, 5 seeds ===
+17:23 model_d A2 done
+-> avg per-batch r  train=0.7991  val=0.7885  test=0.8097  | epochs 19 (best 14)
+-> avg per-batch r  train=0.7939  val=0.7942  test=0.8113  | epochs 15 (best 10)
+-> avg per-batch r  train=0.7956  val=0.7947  test=0.8048  | epochs 19 (best 14)
+-> avg per-batch r  train=0.7973  val=0.8021  test=0.7911  | epochs 17 (best 12)
+-> avg per-batch r  train=0.7957  val=0.7967  test=0.7874  | epochs 9 (best 4)
+18:02 model_d_subst2pairs A2 done
+-> avg per-batch r  train=0.8119  val=0.7935  test=0.8085  | epochs 33 (best 28)
+-> avg per-batch r  train=0.7979  val=0.7911  test=0.8087  | epochs 14 (best 9)
+-> avg per-batch r  train=0.8020  val=0.7973  test=0.8052  | epochs 19 (best 14)
+-> avg per-batch r  train=0.7987  val=0.8032  test=0.7867  | epochs 8 (best 3)
+-> avg per-batch r  train=0.7931  val=0.7879  test=0.7827  | epochs 7 (best 2)
+--- A2: Model D vs Model E (main question) ---
+model_d_wa_oh_hist vs model_d_subst2pairs_wa_oh_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9059    0.9000   -0.0060   -2.46  1/5
+spearman_prank            0.9322    0.9239   -0.0082   -8.37  0/5
+spearman_muscle           0.8139    0.8056   -0.0083   -2.52  0/5
+spearman_baliphy          0.5184    0.5230   +0.0046    1.23  4/5
+closer_mafft             49.7059   48.2353   -1.4706   -0.65  1/5
+closer_prank             37.9412   37.3529   -0.5882   -0.30  2/5
+closer_muscle            57.6471   60.2941   +2.6471    1.29  3/5
+closer_baliphy           53.5294   55.0000   +1.4706    0.54  3/5
+closer_all               47.9412   42.9412   -5.0000   -2.31  1/5
+dseq_pick_mafft           0.0845    0.0847   +0.0002    0.85  2/5
+dseq_pick_prank           0.0770    0.0769   -0.0001   -0.29  4/5
+dseq_pick_muscle          0.0678    0.0675   -0.0003   -2.90  4/5
+dseq_pick_baliphy         0.0302    0.0303   +0.0001    0.29  3/5
+dseq_pick_all             0.0645    0.0691   +0.0046    6.15  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- A2 vs A (do the aligner columns help?) ---
+model_d_wa_hist vs model_d_wa_oh_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9057    0.9059   +0.0002    0.14  2/5
+spearman_prank            0.9318    0.9322   +0.0004    0.27  3/5
+spearman_muscle           0.8093    0.8139   +0.0046    2.37  5/5
+spearman_baliphy          0.5174    0.5184   +0.0009    0.45  2/5
+closer_mafft             48.8235   49.7059   +0.8824    0.47  2/5
+closer_prank             38.8235   37.9412   -0.8824   -0.58  3/5
+closer_muscle            56.4706   57.6471   +1.1765    0.47  4/5
+closer_baliphy           52.6471   53.5294   +0.8824    0.22  2/5
+closer_all               44.1176   47.9412   +3.8235    5.10  5/5
+dseq_pick_mafft           0.0847    0.0845   -0.0001   -0.29  2/5
+dseq_pick_prank           0.0768    0.0770   +0.0001    0.80  3/5
+dseq_pick_muscle          0.0678    0.0678   -0.0000   -0.76  4/5
+dseq_pick_baliphy         0.0305    0.0302   -0.0003   -1.46  4/5
+dseq_pick_all             0.0668    0.0645   -0.0022   -1.96  4/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+model_d_subst2pairs_wa_hist vs model_d_subst2pairs_wa_oh_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8978    0.9000   +0.0022    0.91  4/5
+spearman_prank            0.9249    0.9239   -0.0009   -0.90  1/5
+spearman_muscle           0.8098    0.8056   -0.0041   -3.09  0/5
+spearman_baliphy          0.5275    0.5230   -0.0045   -3.05  0/5
+closer_mafft             49.7059   48.2353   -1.4706   -0.95  2/5
+closer_prank             38.2353   37.3529   -0.8824   -0.65  2/5
+closer_muscle            59.7059   60.2941   +0.5882    0.31  2/5
+closer_baliphy           52.6471   55.0000   +2.3529    0.87  4/5
+closer_all               43.5294   42.9412   -0.5882   -0.19  2/5
+dseq_pick_mafft           0.0851    0.0847   -0.0004   -1.90  4/5
+dseq_pick_prank           0.0768    0.0769   +0.0001    0.27  2/5
+dseq_pick_muscle          0.0675    0.0675   -0.0000   -0.15  3/5
+dseq_pick_baliphy         0.0304    0.0303   -0.0001   -0.27  4/5
+dseq_pick_all             0.0684    0.0691   +0.0007    0.87  1/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== 18:02 Step A confirmation: seeds 5-9 for D and E within-aligner (-> 10 paired seeds, ~1 h) ===
+18:31 model_d wa seeds 5-9 done
+-> avg per-batch r  train=0.7930  val=0.8102  test=0.7968  | epochs 21 (best 16)
+-> avg per-batch r  train=0.7983  val=0.7965  test=0.7864  | epochs 25 (best 20)
+-> avg per-batch r  train=0.8013  val=0.7991  test=0.7936  | epochs 23 (best 18)
+-> avg per-batch r  train=0.7892  val=0.7945  test=0.7924  | epochs 15 (best 10)
+-> avg per-batch r  train=0.7904  val=0.7711  test=0.7795  | epochs 12 (best 7)
+19:26 model_d_subst2pairs wa seeds 5-9 done
+-> avg per-batch r  train=0.8051  val=0.8107  test=0.8000  | epochs 27 (best 22)
+-> avg per-batch r  train=0.8160  val=0.8043  test=0.7912  | epochs 37 (best 32)
+-> avg per-batch r  train=0.8039  val=0.7951  test=0.7924  | epochs 25 (best 20)
+-> avg per-batch r  train=0.8037  val=0.7972  test=0.8006  | epochs 30 (best 25)
+-> avg per-batch r  train=0.8072  val=0.7838  test=0.7917  | epochs 29 (best 24)
+--- Step A, 10 seeds: Model D vs Model E inside each aligner (main question; |t| > 2.26) ---
+model_d_wa_hist vs model_d_subst2pairs_wa_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9017    0.8969   -0.0048   -3.15  1/10
+spearman_prank            0.9309    0.9252   -0.0057   -5.33  0/10
+spearman_muscle           0.8053    0.8049   -0.0004   -0.20  4/10
+spearman_baliphy          0.5140    0.5222   +0.0082    2.57  7/10
+closer_mafft             48.6765   49.7059   +1.0294    0.60  6/10
+closer_prank             41.3235   41.0294   -0.2941   -0.29  3/10
+closer_muscle            55.8824   57.2059   +1.3235    0.82  8/10
+closer_baliphy           55.5882   55.7353   +0.1471    0.10  6/10
+closer_all               45.0000   43.0882   -1.9118   -1.40  2/10
+dseq_pick_mafft           0.0842    0.0851   +0.0008    3.55  1/10
+dseq_pick_prank           0.0767    0.0767   +0.0000    0.25  4/10
+dseq_pick_muscle          0.0673    0.0670   -0.0003   -4.03  9/10
+dseq_pick_baliphy         0.0314    0.0312   -0.0002   -1.43  6/10
+dseq_pick_all             0.0661    0.0678   +0.0017    2.07  4/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== 19:26 A3 waits for the night runs ===
+19:26 night runs still going - waiting 5 min
+19:31 night runs still going - waiting 5 min
+19:36 night runs still going - waiting 5 min
+19:41 night runs still going - waiting 5 min
+19:46 night runs still going - waiting 5 min
+19:51 night runs still going - waiting 5 min
+19:56 night runs still going - waiting 5 min
+20:01 night runs still going - waiting 5 min
+20:06 night runs still going - waiting 5 min
+20:11 night runs still going - waiting 5 min
+20:16 night runs still going - waiting 5 min
+20:21 night runs still going - waiting 5 min
+20:26 night runs still going - waiting 5 min
+20:31 night runs still going - waiting 5 min
+20:36 night runs still going - waiting 5 min
+20:41 night runs still going - waiting 5 min
+20:46 night runs still going - waiting 5 min
+20:51 night runs still going - waiting 5 min
+20:56 night runs still going - waiting 5 min
+21:01 night runs still going - waiting 5 min
+21:06 night runs still going - waiting 5 min
+21:11 night runs still going - waiting 5 min
+21:16 night runs still going - waiting 5 min
+21:21 night runs still going - waiting 5 min
+21:26 night runs still going - waiting 5 min
+21:31 night runs still going - waiting 5 min
+21:36 night runs still going - waiting 5 min
+21:41 night runs still going - waiting 5 min
+21:46 night runs still going - waiting 5 min
+21:51 night runs still going - waiting 5 min
+21:56 night runs still going - waiting 5 min
+22:01 night runs still going - waiting 5 min
+22:06 night runs still going - waiting 5 min
+22:11 night runs still going - waiting 5 min
+22:16 night runs still going - waiting 5 min
+22:21 night runs still going - waiting 5 min
+22:26 night runs still going - waiting 5 min
+22:31 night runs still going - waiting 5 min
+22:36 night runs still going - waiting 5 min
+22:41 night runs still going - waiting 5 min
+22:46 night runs still going - waiting 5 min
+22:51 night runs still going - waiting 5 min
+22:56 night runs still going - waiting 5 min
+23:01 night runs still going - waiting 5 min
+23:06 night runs still going - waiting 5 min
+23:11 night runs still going - waiting 5 min
+23:16 night runs still going - waiting 5 min
+23:21 night runs still going - waiting 5 min
+23:26 night runs still going - waiting 5 min
+23:31 night runs still going - waiting 5 min
+23:36 night runs still going - waiting 5 min
+23:41 night runs still going - waiting 5 min
+23:46 night runs still going - waiting 5 min
+23:51 night runs still going - waiting 5 min
+23:56 night runs still going - waiting 5 min
+00:01 night runs still going - waiting 5 min
+00:06 night runs still going - waiting 5 min
+00:11 night runs still going - waiting 5 min
+00:16 night runs still going - waiting 5 min
+00:21 night runs still going - waiting 5 min
+00:26 night runs still going - waiting 5 min
+00:31 night runs still going - waiting 5 min
+00:36 night runs still going - waiting 5 min
+00:41 night runs still going - waiting 5 min
+00:46 night runs still going - waiting 5 min
+00:51 night runs still going - waiting 5 min
+00:56 night runs still going - waiting 5 min
+01:01 night runs still going - waiting 5 min
+01:06 night runs still going - waiting 5 min
+01:11 night runs still going - waiting 5 min
+01:16 night runs still going - waiting 5 min
+01:21 night runs still going - waiting 5 min
+01:26 night runs still going - waiting 5 min
+01:31 night runs still going - waiting 5 min
+01:36 night runs still going - waiting 5 min
+01:41 night runs still going - waiting 5 min
+01:46 night runs still going - waiting 5 min
+01:51 night runs still going - waiting 5 min
+01:56 night runs still going - waiting 5 min
+02:01 night runs still going - waiting 5 min
+02:06 night runs still going - waiting 5 min
+02:11 night runs still going - waiting 5 min
+02:16 night runs still going - waiting 5 min
+02:21 night runs still going - waiting 5 min
+02:26 night runs still going - waiting 5 min
+02:31 night runs still going - waiting 5 min
+02:36 night runs still going - waiting 5 min
+02:41 night runs still going - waiting 5 min
+=== 02:46 A3: one model per aligner, D and E, 5 seeds ===
+02:55 model_d A3 baliphy done
+-> avg per-batch r  train=0.5384  val=0.5411  test=0.5582  | epochs 29 (best 24)
+-> avg per-batch r  train=0.5429  val=0.5367  test=0.5514  | epochs 28 (best 23)
+-> avg per-batch r  train=0.5266  val=0.5180  test=0.5199  | epochs 15 (best 10)
+-> avg per-batch r  train=0.5546  val=0.5471  test=0.5075  | epochs 29 (best 24)
+-> avg per-batch r  train=0.5254  val=0.5438  test=0.4965  | epochs 9 (best 4)
+03:06 model_d_subst2pairs A3 baliphy done
+-> avg per-batch r  train=0.5811  val=0.5399  test=0.5527  | epochs 25 (best 20)
+-> avg per-batch r  train=0.6101  val=0.5461  test=0.5620  | epochs 21 (best 16)
+-> avg per-batch r  train=0.6244  val=0.5461  test=0.5403  | epochs 27 (best 22)
+-> avg per-batch r  train=0.6043  val=0.5535  test=0.5117  | epochs 21 (best 16)
+-> avg per-batch r  train=0.6049  val=0.5558  test=0.5198  | epochs 24 (best 19)
+03:18 model_d A3 mafft done
+-> avg per-batch r  train=0.9090  val=0.8861  test=0.9124  | epochs 29 (best 24)
+-> avg per-batch r  train=0.9056  val=0.8948  test=0.9111  | epochs 33 (best 28)
+-> avg per-batch r  train=0.9003  val=0.8979  test=0.9124  | epochs 18 (best 13)
+-> avg per-batch r  train=0.9001  val=0.9169  test=0.9092  | epochs 31 (best 26)
+-> avg per-batch r  train=0.9102  val=0.9051  test=0.8915  | epochs 24 (best 19)
+03:27 model_d_subst2pairs A3 mafft done
+-> avg per-batch r  train=0.9166  val=0.8793  test=0.9080  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9211  val=0.8864  test=0.9051  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9298  val=0.8909  test=0.9079  | epochs 23 (best 18)
+-> avg per-batch r  train=0.9270  val=0.9118  test=0.9057  | epochs 21 (best 16)
+-> avg per-batch r  train=0.9131  val=0.8932  test=0.8842  | epochs 11 (best 6)
+03:36 model_d A3 prank done
+-> avg per-batch r  train=0.9391  val=0.9243  test=0.9304  | epochs 25 (best 20)
+-> avg per-batch r  train=0.9418  val=0.9114  test=0.9349  | epochs 18 (best 13)
+-> avg per-batch r  train=0.9329  val=0.9143  test=0.9369  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9369  val=0.9272  test=0.9301  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9370  val=0.9263  test=0.9407  | epochs 28 (best 23)
+03:45 model_d_subst2pairs A3 prank done
+-> avg per-batch r  train=0.9417  val=0.9255  test=0.9275  | epochs 17 (best 12)
+-> avg per-batch r  train=0.9422  val=0.9025  test=0.9325  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9383  val=0.9082  test=0.9303  | epochs 20 (best 15)
+-> avg per-batch r  train=0.9438  val=0.9218  test=0.9273  | epochs 22 (best 17)
+-> avg per-batch r  train=0.9317  val=0.9172  test=0.9299  | epochs 12 (best 7)
+03:53 model_d A3 muscle done
+-> avg per-batch r  train=0.8204  val=0.7956  test=0.8314  | epochs 13 (best 8)
+-> avg per-batch r  train=0.8088  val=0.8272  test=0.8481  | epochs 23 (best 18)
+-> avg per-batch r  train=0.7991  val=0.8232  test=0.8143  | epochs 8 (best 3)
+-> avg per-batch r  train=0.8228  val=0.8195  test=0.8147  | epochs 31 (best 26)
+-> avg per-batch r  train=0.8257  val=0.8142  test=0.8014  | epochs 19 (best 14)
+04:04 model_d_subst2pairs A3 muscle done
+-> avg per-batch r  train=0.8383  val=0.7960  test=0.8110  | epochs 26 (best 21)
+-> avg per-batch r  train=0.8203  val=0.8168  test=0.8273  | epochs 16 (best 11)
+-> avg per-batch r  train=0.8384  val=0.8237  test=0.8090  | epochs 24 (best 19)
+-> avg per-batch r  train=0.8410  val=0.8181  test=0.8025  | epochs 25 (best 20)
+-> avg per-batch r  train=0.8385  val=0.7985  test=0.7947  | epochs 24 (best 19)
+--- A3: Model D vs Model E (main question) ---
+model_d_wa_{al}only_hist vs model_d_subst2pairs_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9107    0.9059   -0.0048   -6.79  0/5
+spearman_prank            0.9361    0.9322   -0.0039   -3.87  0/5
+spearman_muscle           0.8251    0.8116   -0.0134   -4.72  0/5
+spearman_baliphy          0.5281    0.5424   +0.0142    4.05  5/5
+closer_mafft             53.5294   55.8824   +2.3529    1.43  3/5
+closer_prank             36.7647   38.2353   +1.4706    0.61  3/5
+closer_muscle            60.8824   58.5294   -2.3529   -1.43  1/5
+closer_baliphy           45.8824   48.8235   +2.9412    0.85  2/5
+closer_all               28.8235   39.7059  +10.8824    1.48  4/5
+dseq_pick_mafft           0.0838    0.0838   +0.0000    0.11  3/5
+dseq_pick_prank           0.0761    0.0761   +0.0001    0.35  2/5
+dseq_pick_muscle          0.0675    0.0673   -0.0002   -2.61  4/5
+dseq_pick_baliphy         0.0311    0.0310   -0.0001   -0.21  1/5
+dseq_pick_all             0.0763    0.0726   -0.0038   -1.16  4/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- A3 vs A ---
+model_d_wa_hist vs model_d_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9057    0.9107   +0.0050    4.19  5/5
+spearman_prank            0.9318    0.9361   +0.0043    3.55  5/5
+spearman_muscle           0.8093    0.8251   +0.0157    7.70  5/5
+spearman_baliphy          0.5174    0.5281   +0.0107    2.59  4/5
+closer_mafft             48.8235   53.5294   +4.7059    1.18  3/5
+closer_prank             38.8235   36.7647   -2.0588   -0.91  2/5
+closer_muscle            56.4706   60.8824   +4.4118    2.54  4/5
+closer_baliphy           52.6471   45.8824   -6.7647   -1.43  2/5
+closer_all               44.1176   28.8235  -15.2941   -3.16  1/5
+dseq_pick_mafft           0.0847    0.0838   -0.0009   -1.54  4/5
+dseq_pick_prank           0.0768    0.0761   -0.0007   -2.37  5/5
+dseq_pick_muscle          0.0678    0.0675   -0.0003   -2.68  4/5
+dseq_pick_baliphy         0.0305    0.0311   +0.0006    1.51  1/5
+dseq_pick_all             0.0668    0.0763   +0.0096    6.13  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+model_d_subst2pairs_wa_hist vs model_d_subst2pairs_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8978    0.9059   +0.0081    3.49  4/5
+spearman_prank            0.9249    0.9322   +0.0073    6.34  5/5
+spearman_muscle           0.8098    0.8116   +0.0019    0.69  3/5
+spearman_baliphy          0.5275    0.5424   +0.0149    3.01  5/5
+closer_mafft             49.7059   55.8824   +6.1765    2.64  4/5
+closer_prank             38.2353   38.2353   -0.0000   -0.00  3/5
+closer_muscle            59.7059   58.5294   -1.1765   -0.41  1/5
+closer_baliphy           52.6471   48.8235   -3.8235   -1.77  1/5
+closer_all               43.5294   39.7059   -3.8235   -1.49  1/5
+dseq_pick_mafft           0.0851    0.0838   -0.0013   -3.33  5/5
+dseq_pick_prank           0.0768    0.0761   -0.0007  -11.57  5/5
+dseq_pick_muscle          0.0675    0.0673   -0.0002   -1.84  3/5
+dseq_pick_baliphy         0.0304    0.0310   +0.0006    1.74  1/5
+dseq_pick_all             0.0684    0.0726   +0.0042    2.38  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- two-part pick on 10 seeds (normal Model 2 seeds 5-9 come from tonight's run_confirm_learned.sh) ---
+
+Part 1 = model_d_hist chooses the aligner, part 2 = model_d_wa_hist picks inside it (10 seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+  % closer than SoP pick (higher better)     normal 82.5000  two-part 84.4118  diff +1.9118  t=1.90  better 6/10
+  d_seq of the pick (lower better)           normal 0.0320  two-part 0.0314  diff -0.0006  t=-2.97  better 9/10
+  same MSA picked in 36.6% of batches; best possible d_seq 0.0267
+
+Part 1 = model_d_subst2pairs_hist chooses the aligner, part 2 = model_d_subst2pairs_wa_hist picks inside it (10 seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+  % closer than SoP pick (higher better)     normal 83.2353  two-part 83.5294  diff +0.2941  t=0.28  better 5/10
+  d_seq of the pick (lower better)           normal 0.0320  two-part 0.0312  diff -0.0008  t=-4.34  better 9/10
+  same MSA picked in 34.4% of batches; best possible d_seq 0.0267
+=== 04:04 all done ===

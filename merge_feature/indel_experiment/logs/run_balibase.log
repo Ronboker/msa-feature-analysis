@@ -1,0 +1,93 @@
+=== 10:54 quick tests ===
+-> avg per-batch r  train=0.9277  val=0.9034  test=0.9185  | epochs 3 (best 3)
+-> avg per-batch r  train=0.9341  val=0.8989  test=0.9155  | epochs 3 (best 2)
+=== 10:58 1. Model 2, D and E, 10 seeds ===
+11:32 balibase_d done
+-> avg per-batch r  train=0.9327  val=0.9051  test=0.9173  | epochs 15 (best 10)
+-> avg per-batch r  train=0.9265  val=0.9079  test=0.9333  | epochs 9 (best 4)
+-> avg per-batch r  train=0.9298  val=0.9308  test=0.9267  | epochs 9 (best 4)
+-> avg per-batch r  train=0.9302  val=0.9434  test=0.8989  | epochs 17 (best 12)
+-> avg per-batch r  train=0.9338  val=0.9364  test=0.9301  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9325  val=0.9160  test=0.9116  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9208  val=0.9382  test=0.9366  | epochs 8 (best 3)
+-> avg per-batch r  train=0.9300  val=0.9345  test=0.9214  | epochs 16 (best 11)
+-> avg per-batch r  train=0.9344  val=0.9266  test=0.9133  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9197  val=0.9290  test=0.9184  | epochs 11 (best 6)
+12:20 balibase_e done
+-> avg per-batch r  train=0.9409  val=0.9127  test=0.9159  | epochs 20 (best 15)
+-> avg per-batch r  train=0.9372  val=0.9028  test=0.9261  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9350  val=0.9266  test=0.9254  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9350  val=0.9403  test=0.9006  | epochs 13 (best 8)
+-> avg per-batch r  train=0.9409  val=0.9326  test=0.9332  | epochs 18 (best 13)
+-> avg per-batch r  train=0.9318  val=0.9156  test=0.9133  | epochs 7 (best 2)
+-> avg per-batch r  train=0.9324  val=0.9380  test=0.9365  | epochs 12 (best 7)
+-> avg per-batch r  train=0.9338  val=0.9297  test=0.9150  | epochs 12 (best 7)
+-> avg per-batch r  train=0.9401  val=0.9293  test=0.9170  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9305  val=0.9318  test=0.9290  | epochs 23 (best 18)
+=== 12:20 2. paper metrics + bootstrap ===
+balibase_e_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     64.746      62.881   -1.864   -1.04   0.326  3/10
+tie_SoP_%                              7.458       6.441   -1.017   -1.41   0.193  -
+farther_than_SoP_%                    27.797      30.678   +2.881    1.40   0.194  3/10
+closer_than_MAFFT_%                   90.508      91.186   +0.678    1.00   0.343  5/10
+closer_than_PRANK_%                   98.475      98.305   -0.169   -0.36   0.726  3/10
+closer_than_Muscle_%                  64.237      60.000   -4.237   -2.58   0.030  2/10
+closer_than_BAli-Phy_%                91.017      92.203   +1.186    1.41   0.191  5/10
+model1_outperformed_SoP_%             36.949      37.288   +0.339    0.29   0.775  6/10
+mean_batch_pearson_model               0.880       0.875   -0.004   -1.25   0.244  3/10
+mean_pick_dseq                         0.198       0.199   +0.000    0.36   0.727  4/10
+balibase_d_hist vs balibase_e_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 590 test batches, 264 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         63.7626   95% CI [58.2304, 68.7374]
+  closer than SoP, % (new)                          63.0619   95% CI [57.5947, 68.3589]
+  closer than SoP, new - base (points)              -0.7008   95% CI [-5.3668, 3.7251]  P(new better) = 0.384
+  picked MSA d_seq, new - base (lower = better)     -0.0002   95% CI [-0.0023, 0.0020]  P(new better) = 0.587
+  per-batch Pearson, new - base                     -0.0049   95% CI [-0.0077, -0.0022]  P(new better) = 0.001
+=== 12:22 3. within-aligner, D and E, 5 seeds ===
+12:42 balibase_d wa done
+13:13 balibase_e wa done
+balibase_d_hist vs balibase_d_wa_hist: 5 paired seeds [1, 2, 3, 4, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8069    0.8367   +0.0299    5.94  5/5
+spearman_prank            0.9268    0.9512   +0.0244   19.27  5/5
+spearman_muscle           0.4295    0.4503   +0.0208    4.39  5/5
+spearman_baliphy          0.6155    0.6712   +0.0557    7.68  5/5
+closer_mafft             46.7797   45.0847   -1.6949   -0.79  2/5
+closer_prank             30.1695   29.1525   -1.0169   -0.45  1/5
+closer_muscle            56.2712   57.2881   +1.0169    0.53  1/5
+closer_baliphy           48.4746   53.8983   +5.4237    1.97  3/5
+closer_all               64.0678   10.1695  -53.8983  -43.27  0/5
+dseq_pick_mafft           0.2375    0.2380   +0.0005    0.65  1/5
+dseq_pick_prank           0.2786    0.2806   +0.0020    2.08  1/5
+dseq_pick_muscle          0.1990    0.1978   -0.0012   -1.48  4/5
+dseq_pick_baliphy         0.2428    0.2401   -0.0027   -3.30  5/5
+dseq_pick_all             0.1986    0.2697   +0.0711   13.98  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+balibase_d_wa_hist vs balibase_e_wa_hist: 5 paired seeds [1, 2, 3, 4, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8367    0.8292   -0.0075   -4.19  0/5
+spearman_prank            0.9512    0.9501   -0.0011   -0.88  2/5
+spearman_muscle           0.4503    0.4422   -0.0081   -1.32  1/5
+spearman_baliphy          0.6712    0.6593   -0.0119   -2.47  1/5
+closer_mafft             45.0847   51.1864   +6.1017    2.64  4/5
+closer_prank             29.1525   32.2034   +3.0508    2.25  5/5
+closer_muscle            57.2881   57.6271   +0.3390    0.12  2/5
+closer_baliphy           53.8983   56.2712   +2.3729    1.51  3/5
+closer_all               10.1695    7.7966   -2.3729   -1.36  1/5
+dseq_pick_mafft           0.2380    0.2380   +0.0000    0.02  3/5
+dseq_pick_prank           0.2806    0.2804   -0.0003   -0.20  3/5
+dseq_pick_muscle          0.1978    0.1978   -0.0000   -0.08  3/5
+dseq_pick_baliphy         0.2401    0.2395   -0.0007   -1.44  4/5
+dseq_pick_all             0.2697    0.2780   +0.0083    3.39  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+
+Part 1 = balibase_d_hist chooses the aligner, part 2 = balibase_d_wa_hist picks inside it (5 seeds [1, 2, 3, 4, 12345])
+  % closer than SoP pick (higher better)     normal 64.0678  two-part 64.7458  diff +0.6780  t=0.78  better 2/5
+  d_seq of the pick (lower better)           normal 0.1986  two-part 0.1974  diff -0.0012  t=-1.74  better 4/5
+  same MSA picked in 26.8% of batches; best possible d_seq 0.1789
+
+Part 1 = balibase_e_hist chooses the aligner, part 2 = balibase_e_wa_hist picks inside it (5 seeds [1, 2, 3, 4, 12345])
+  % closer than SoP pick (higher better)     normal 60.3390  two-part 62.7119  diff +2.3729  t=0.86  better 4/5
+  d_seq of the pick (lower better)           normal 0.2005  two-part 0.1974  diff -0.0031  t=-4.08  better 5/5
+  same MSA picked in 18.0% of batches; best possible d_seq 0.1789
+=== 13:13 all done ===

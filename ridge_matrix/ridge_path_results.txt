@@ -1,0 +1,32 @@
+RIDGE path (alpha, CV R2, within-family Spearman, size of weight vector |w|), all 233 features always non-zero:
+   1.00e-06  R2=0.7311  Spearman=0.8504  |w|=   172.58
+   2.15e-06  R2=0.7312  Spearman=0.8504  |w|=   171.84
+   4.64e-06  R2=0.7313  Spearman=0.8506  |w|=   170.29
+   1.00e-05  R2=0.7316  Spearman=0.8509  |w|=   167.15
+   2.15e-05  R2=0.7322  Spearman=0.8514  |w|=   161.14
+   4.64e-05  R2=0.7332  Spearman=0.8524  |w|=   150.81
+   1.00e-04  R2=0.7347  Spearman=0.8539  |w|=   135.53
+   2.15e-04  R2=0.7367  Spearman=0.8559  |w|=   116.43
+   4.64e-04  R2=0.7390  Spearman=0.8581  |w|=    95.54
+   1.00e-03  R2=0.7410  Spearman=0.8601  |w|=    74.62
+   2.15e-03  R2=0.7422  Spearman=0.8615  |w|=    55.20
+   4.64e-03  R2=0.7425  Spearman=0.8618  |w|=    38.91  <- best CV R2
+   1.00e-02  R2=0.7424  Spearman=0.8609  |w|=    27.22
+   2.15e-02  R2=0.7421  Spearman=0.8596  |w|=    20.28
+   4.64e-02  R2=0.7414  Spearman=0.8579  |w|=    16.58
+   1.00e-01  R2=0.7396  Spearman=0.8552  |w|=    14.54
+   2.15e-01  R2=0.7355  Spearman=0.8510  |w|=    13.19
+   4.64e-01  R2=0.7247  Spearman=0.8442  |w|=    11.88
+   1.00e+00  R2=0.6966  Spearman=0.8313  |w|=    10.17
+   2.15e+00  R2=0.6384  Spearman=0.8058  |w|=     8.01
+   4.64e+00  R2=0.5471  Spearman=0.7641  |w|=     5.71
+   1.00e+01  R2=0.4412  Spearman=0.7154  |w|=     3.69
+   2.15e+01  R2=0.3468  Spearman=0.6645  |w|=     2.27
+   4.64e+01  R2=0.2715  Spearman=0.6060  |w|=     1.40
+   1.00e+02  R2=0.2100  Spearman=0.5221  |w|=     0.87
+   2.15e+02  R2=0.1598  Spearman=0.4408  |w|=     0.54
+   4.64e+02  R2=0.1182  Spearman=0.3907  |w|=     0.34
+   1.00e+03  R2=0.0810  Spearman=0.3645  |w|=     0.21
+
+best alpha=4.64e-03: R2=0.7425 Spearman=0.8618
+reference: LASSO best Spearman=0.8618 (88 features); gap pairs + go/ge only Spearman=0.7963

@@ -1,0 +1,31 @@
+balibase 471573 rows 294 families 155 features
+== balibase opt1_pooled_model1
+features used 155; constant (dropped) 0: []
+pairs 11935: |r|>=0.7 1594, >=0.8 1415, >=0.95 598, =1 3
+clusters 31; singletons 15; sizes [48, 15, 14, 12, 12, 7, 6, 4, 4, 4, 3, 3]
+adjusted Rand vs original 41 clusters (family 23410): 0.533
+  size 48 (SoP 48): ['sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-0.5', 'sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-0.5', 'sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-10_GE_-0.5', 'sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-10_GE_-0.5', 'sp_HENIKOFF_with_gaps_BLOSUM62_GO_-6_GE_-0.5', 'sp_HENIKOFF_without_gaps_BLOSUM62_GO_-6_GE_-0.5', 'sp_CLUSTAL_WEIGHTS_mid_root_BLOSUM62_GO_-6_GE_-0.5', 'sp_CLUSTAL_WEIGHTS_diff_sum_BLOSUM62_GO_-6_GE_-0.5', 'sp_HENIKOFF_with_gaps_BLOSUM62_GO_-10_GE_-1', 'sp_HENIKOFF_without_gaps_BLOSUM62_GO_-10_GE_-1'] ...
+  size 15 (SoP 15): ['sp_match_count_norm', 'sp_match_norm_BLOSUM62', 'sp_norm_BLOSUM62_GO_-10_GE_-0.5', 'sp_norm_BLOSUM62_GO_-6_GE_-0.5', 'sp_norm_BLOSUM62_GO_-10_GE_-1', 'sp_norm_BLOSUM62_GO_-6_GE_-1', 'sp_norm_BLOSUM62_GO_-10_GE_-0.2', 'sp_norm_BLOSUM62_GO_-6_GE_-0.2', 'sp_match_norm_PAM250', 'sp_norm_PAM250_GO_-10_GE_-0.5'] ...
+  size 14 (SoP 0): ['num_gap_segments_norm', 'gaps_len_one', 'gaps_len_two', 'gaps_len_three', 'gaps_len_four_plus', 'num_unique_gaps', 'gaps_1seq_len1', 'gaps_2seq_len1', 'gaps_1seq_len2', 'gaps_2seq_len2'] ...
+  size 12 (SoP 1): ['msa_length', 'num_cols_all_gaps_except1', 'k_mer_max_K5', 'k_mer_average_K5', 'kmer_sum_of_top_10_K5', 'k_mer_max_K10', 'k_mer_average_K10', 'kmer_sum_of_top_10_K10', 'k_mer_max_K20', 'k_mer_average_K20'] ...
+  size 12 (SoP 12): ['sp_BLOSUM62_GO_-10_GE_-0.5', 'sp_BLOSUM62_GO_-6_GE_-0.5', 'sp_BLOSUM62_GO_-10_GE_-1', 'sp_BLOSUM62_GO_-6_GE_-1', 'sp_BLOSUM62_GO_-10_GE_-0.2', 'sp_BLOSUM62_GO_-6_GE_-0.2', 'sp_PAM250_GO_-10_GE_-0.5', 'sp_PAM250_GO_-6_GE_-0.5', 'sp_PAM250_GO_-10_GE_-1', 'sp_PAM250_GO_-6_GE_-1'] ...
+  size 7 (SoP 5): ['taxa_num', 'parsimony_max', 'sp_match_count', 'sp_mismatch_count', 'sp_match_BLOSUM62', 'sp_mismatch_BLOSUM62', 'sp_match_PAM250']
+  size 6 (SoP 0): ['k_mer_95_pct_K5', 'k_mer_90_pct_K5', 'k_mer_95_pct_K10', 'k_mer_90_pct_K10', 'k_mer_95_pct_K20', 'k_mer_90_pct_K20']
+  size 4 (SoP 0): ['n_unique_sites', 'entropy_sum', 'seq_max_len', 'parsimony_sum']
+  size 4 (SoP 1): ['constant_sites_pct', 'entropy_mean', 'entropy_75_pct', 'sp_mismatch_count_norm']
+  size 4 (SoP 0): ['bl_mean', 'bl_25_pct', 'bl_75_pct', 'bl_min']
+== balibase opt2_withinfamily_model2
+features used 152; constant (dropped) 3: ['taxa_num', 'seq_max_len', 'seq_min_len']
+pairs 11476: |r|>=0.7 3921, >=0.8 2698, >=0.95 368, =1 1
+clusters 38; singletons 30; sizes [73, 24, 8, 7, 3, 3, 2, 2, 1, 1, 1, 1]
+adjusted Rand vs original 41 clusters (family 23410): 0.905
+  size 73 (SoP 73): ['sp_go', 'sp_BLOSUM62_GO_-10_GE_-0.5', 'sp_norm_BLOSUM62_GO_-10_GE_-0.5', 'sp_BLOSUM62_GO_-6_GE_-0.5', 'sp_norm_BLOSUM62_GO_-6_GE_-0.5', 'sp_BLOSUM62_GO_-10_GE_-1', 'sp_norm_BLOSUM62_GO_-10_GE_-1', 'sp_BLOSUM62_GO_-6_GE_-1', 'sp_norm_BLOSUM62_GO_-6_GE_-1', 'sp_BLOSUM62_GO_-10_GE_-0.2'] ...
+  size 24 (SoP 9): ['msa_length', 'constant_sites_pct', 'n_unique_sites', 'entropy_mean', 'entropy_75_pct', 'gaps_len_four_plus', 'num_cols_no_gaps', 'num_cols_all_gaps_except1', 'k_mer_average_K5', 'bl_sum'] ...
+  size 8 (SoP 0): ['k_mer_max_K5', 'kmer_sum_of_top_10_K5', 'k_mer_max_K10', 'k_mer_average_K10', 'kmer_sum_of_top_10_K10', 'k_mer_max_K20', 'k_mer_average_K20', 'kmer_sum_of_top_10_K20']
+  size 7 (SoP 0): ['num_gap_segments_norm', 'gaps_len_one', 'gaps_len_two', 'gaps_len_three', 'single_char_count', 'double_char_count', 'k_mer_95_pct_K5']
+  size 3 (SoP 3): ['sp_match_count', 'sp_match_BLOSUM62', 'sp_match_PAM250']
+  size 3 (SoP 0): ['num_unique_gaps', 'num_unique_gaps_norm', 'gaps_1seq_len4plus']
+  size 2 (SoP 0): ['k_mer_90_pct_K5', 'k_mer_95_pct_K10']
+  size 2 (SoP 0): ['entropy_25_pct', 'parsimony_25_pct']
+  size 1 (SoP 1): ['sp_go_norm']
+  size 1 (SoP 1): ['sp_ge_norm']

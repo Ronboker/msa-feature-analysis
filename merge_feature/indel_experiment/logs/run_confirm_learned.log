@@ -1,0 +1,102 @@
+=== 23:00 quick tests (Model 1 path + RF path) ===
+-> avg per-batch r  train=0.9000  val=0.9052  test=0.8933  | epochs 3 (best 3)
+-> RF avg per-batch r  train=0.9625  val=0.9463  test=0.9542  top50 test=60.3  (0.1 min)
+=== 23:03 1. Model 2, seeds 5-9 ===
+23:33 model_d done
+-> avg per-batch r  train=0.9530  val=0.9645  test=0.9585  | epochs 17 (best 12)
+-> avg per-batch r  train=0.9584  val=0.9583  test=0.9535  | epochs 31 (best 26)
+-> avg per-batch r  train=0.9525  val=0.9544  test=0.9548  | epochs 9 (best 4)
+-> avg per-batch r  train=0.9545  val=0.9560  test=0.9550  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9591  val=0.9499  test=0.9569  | epochs 29 (best 24)
+00:17 model_d_subst2pairs done
+-> avg per-batch r  train=0.9633  val=0.9623  test=0.9569  | epochs 25 (best 20)
+-> avg per-batch r  train=0.9607  val=0.9557  test=0.9523  | epochs 22 (best 17)
+-> avg per-batch r  train=0.9601  val=0.9552  test=0.9557  | epochs 24 (best 19)
+-> avg per-batch r  train=0.9629  val=0.9543  test=0.9533  | epochs 28 (best 23)
+-> avg per-batch r  train=0.9638  val=0.9475  test=0.9543  | epochs 26 (best 21)
+00:56 model_e_learned done
+-> avg per-batch r  train=0.9541  val=0.9621  test=0.9558  | epochs 32 (best 27)
+-> avg per-batch r  train=0.9565  val=0.9571  test=0.9501  | epochs 27 (best 22)
+-> avg per-batch r  train=0.9515  val=0.9531  test=0.9515  | epochs 10 (best 5)
+-> avg per-batch r  train=0.9531  val=0.9536  test=0.9523  | epochs 20 (best 15)
+-> avg per-batch r  train=0.9535  val=0.9477  test=0.9541  | epochs 10 (best 5)
+                     model  seeds  n_features  pairs_kept  train  validation   test    gap  top50_test  test vs E  t test vs E  gap vs E  test vs D  t test vs D  gap vs D
+                   Model D     10         NaN         NaN 0.9561      0.9549 0.9554 0.0012     63.2353     0.0015       1.9798   -0.0074        NaN          NaN       NaN
+                   Model E     10         NaN         NaN 0.9615      0.9529 0.9539 0.0086     65.1471        NaN          NaN       NaN    -0.0015      -1.9798    0.0074
+E-Dayhoff (28 group pairs)      5       169.0         NaN 0.9547      0.9501 0.9525 0.0046     59.7059    -0.0009      -0.4518   -0.0054    -0.0025      -3.2350    0.0011
+      E-210 (no gap pairs)      5       351.0       210.0 0.9541      0.9466 0.9497 0.0075     58.5294    -0.0037      -3.2024   -0.0026    -0.0054      -3.1571    0.0040
+  E-LearnedSoP (1 feature)     10       142.0         0.0 0.9545      0.9528 0.9534 0.0017     65.5882    -0.0005      -0.5678   -0.0069    -0.0020      -3.6518    0.0005
+  E-Lasso (selected pairs)      5       286.0       145.0 0.9593      0.9506 0.9536 0.0087     61.1765     0.0003       0.3442   -0.0013    -0.0014      -1.7204    0.0052
+  E-L1input (Lasso in net)      5       372.0         NaN 0.9498      0.9450 0.9484 0.0048     61.4706    -0.0049      -2.2030   -0.0053    -0.0066      -4.7860    0.0013
+E-Optuna3 (3-split tuning)      5       372.0         NaN 0.9653      0.9500 0.9542 0.0153     61.1765     0.0009       0.5937    0.0053    -0.0008      -1.3346    0.0119
+
+Goal: gap close to Model D's AND test not below Model E/D (t vs D not significantly negative; |t|>2.78 with 5 seeds, 2.26 with 10).
+model_e_learned_hist vs model_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           model_d_his model_e_lea     diff       t       p  new better
+closer_than_SoP_%                     82.500      84.412   +1.912    1.78   0.109  8/10
+tie_SoP_%                              6.176       3.382   -2.794   -2.75   0.022  -
+farther_than_SoP_%                    11.324      12.206   +0.882    0.94   0.370  3/10
+closer_than_MAFFT_%                   99.412      99.118   -0.294   -1.00   0.343  1/10
+closer_than_PRANK_%                   97.794      98.088   +0.294    0.69   0.509  3/10
+closer_than_Muscle_%                  99.412      98.824   -0.588   -2.45   0.037  0/10
+closer_than_BAli-Phy_%                13.235      12.206   -1.029   -0.68   0.511  4/10
+model1_outperformed_SoP_%             57.206      56.618   -0.588   -1.50   0.168  1/10
+mean_batch_pearson_model               0.804       0.802   -0.002   -1.55   0.156  2/10
+mean_pick_dseq                         0.032       0.032   -0.000   -0.27   0.794  6/10
+model_e_learned_hist vs model_d_subst2pairs_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           model_d_sub model_e_lea     diff       t       p  new better
+closer_than_SoP_%                     83.235      84.412   +1.176    0.90   0.393  5/10
+tie_SoP_%                              4.706       3.382   -1.324   -1.09   0.302  -
+=== 00:56 2. Model 1, 5 seeds ===
+01:02 model_d model1 done
+01:18 model_d_subst2pairs model1 done
+01:32 model_e_learned model1 done
+                   model  seeds  n_features  pairs_kept  train  validation   test    gap  top50_test  test vs E  t test vs E  gap vs E  test vs D  t test vs D  gap vs D
+                 Model D      5         NaN         NaN 0.9188      0.9176 0.9159 0.0013     22.3529     0.0185       4.3251   -0.0059        NaN          NaN       NaN
+                 Model E      5       372.0         NaN 0.9064      0.8992 0.8974 0.0071     18.8235        NaN          NaN       NaN    -0.0185      -4.3251    0.0059
+E-LearnedSoP (1 feature)      5       142.0         0.0 0.9139      0.9135 0.9060 0.0003     19.4118     0.0086       1.1081   -0.0068    -0.0100      -2.1484   -0.0009
+
+Goal: gap close to Model D's AND test not below Model E/D (t vs D not significantly negative; |t|>2.78 with 5 seeds, 2.26 with 10).
+model_e_learned_model1_hist vs model_d_model1_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           model_d_mod model_e_lea     diff       t       p  new better
+closer_than_SoP_%                     68.529      64.412   -4.118   -1.41   0.231  1/5
+tie_SoP_%                              4.412       4.118   -0.294   -0.30   0.778  -
+farther_than_SoP_%                    27.059      31.471   +4.412    1.48   0.213  1/5
+closer_than_MAFFT_%                   95.882      93.529   -2.353   -1.43   0.227  1/5
+closer_than_PRANK_%                   92.647      87.647   -5.000   -2.64   0.058  1/5
+closer_than_Muscle_%                  95.588      92.647   -2.941   -2.39   0.075  0/5
+closer_than_BAli-Phy_%                 2.353       2.647   +0.294    0.14   0.893  2/5
+model1_outperformed_SoP_%             90.588      89.118   -1.471   -0.88   0.430  1/5
+mean_batch_pearson_model               0.916       0.906   -0.010   -2.15   0.098  1/5
+mean_pick_dseq                         0.037       0.038   +0.001    0.94   0.401  2/5
+=== 01:32 3. Random Forest, 3 seeds ===
+-> RF avg per-batch r  train=0.9637  val=0.9459  test=0.9542  top50 test=58.8  (2.7 min)
+-> RF avg per-batch r  train=0.9625  val=0.9509  test=0.9593  top50 test=64.7  (2.8 min)
+-> RF avg per-batch r  train=0.9617  val=0.9561  test=0.9567  top50 test=60.3  (3.1 min)
+-> RF avg per-batch r  train=0.9632  val=0.9473  test=0.9547  top50 test=66.2  (0.9 min)
+-> RF avg per-batch r  train=0.9619  val=0.9514  test=0.9601  top50 test=63.2  (0.9 min)
+-> RF avg per-batch r  train=0.9612  val=0.9562  test=0.9575  top50 test=60.3  (1.0 min)
+Random Forest (Model 2 setup) - per-batch Pearson, mean over seeds
+              seeds   train  validation    test  gap train-val  top50 test  pearson test
+set                                                                                     
+OrthoMaM          3  0.9632      0.9540  0.9594         0.0092     66.6667        0.9591
+Merged            3  0.9644      0.9538  0.9594         0.0105     68.1373        0.9591
+Model A           3  0.9562      0.9431  0.9468         0.0131     61.7647        0.9460
+Model B           3  0.9416      0.9283  0.9284         0.0134     42.1569        0.9281
+Model C           3  0.9514      0.9372  0.9422         0.0142     58.8235        0.9411
+Model D           3  0.9632      0.9540  0.9594         0.0092     66.6667        0.9591
+Model E           3  0.9627      0.9510  0.9567         0.0117     61.2745        0.9566
+E-LearnedSoP      3  0.9621      0.9516  0.9574         0.0105     63.2353        0.9573
+model_e_learned_rf vs model_d_rf  (paired, 3 common seeds: [1, 2, 12345])
+metric                            model_d_rf model_e_lea     diff       t       p  new better
+closer_than_SoP_%                     79.412      79.412   +0.000    0.00   1.000  2/3
+tie_SoP_%                              6.373       6.373   +0.000    0.00   1.000  -
+farther_than_SoP_%                    14.216      14.216   +0.000    0.00   1.000  1/3
+closer_than_MAFFT_%                  100.000     100.000   +0.000     nan     nan  0/3
+closer_than_PRANK_%                   98.039      98.529   +0.490    1.00   0.423  1/3
+closer_than_Muscle_%                  98.529      98.529   +0.000    0.00   1.000  1/3
+closer_than_BAli-Phy_%                 8.824       9.804   +0.980    0.55   0.635  1/3
+model1_outperformed_SoP_%             57.353      57.353   +0.000     nan     nan  0/3
+mean_batch_pearson_model               0.801       0.800   -0.000   -1.86   0.203  0/3
+mean_pick_dseq                         0.031       0.031   +0.000    2.25   0.153  0/3
+=== 01:55 all done ===

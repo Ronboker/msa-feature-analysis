@@ -1,0 +1,14 @@
+# Large caches and data, rebuilt by the scripts (not in git)
+**/cache/
+**/cache_*/
+**/gnn_cache/
+**/gappos_cache/
+**/models/
+**/predictions/
+__pycache__/
+*.keras
+*.h5
+*.pkl
+*.npy
+*.npz
+*.parquet

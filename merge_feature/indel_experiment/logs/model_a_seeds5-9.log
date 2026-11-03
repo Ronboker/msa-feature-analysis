@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/run_fair.py", line 41, in <module>
+    from dl_model.pipeline.experiment import RegressionExperiment
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/pipeline/experiment.py", line 12, in <module>
+    from dl_model.modeling.model_train import Trainer
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/modeling/model_train.py", line 17, in <module>
+    from dl_model.batching.batch_generator import BatchGenerator
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/batching/batch_generator.py", line 1, in <module>
+    from keras.api.utils import Sequence
+ModuleNotFoundError: No module named 'keras.api'

@@ -1,0 +1,47 @@
+20 server families, 0 already cached, 20 to stream
+  [1/20] BBS30009: 1604 MSAs scored, 25s
+  [2/20] BBA0124: 1604 MSAs scored, 45s
+  [3/20] BBA0108: 1604 MSAs scored, 44s
+  [4/20] BBS30026: 1604 MSAs scored, 114s
+  [5/20] BBA0206: 1604 MSAs scored, 24s
+  [6/20] BBS11030: 1604 MSAs scored, 23s
+  [7/20] BBS11017: 1604 MSAs scored, 18s
+  [8/20] BBS50002: 1604 MSAs scored, 26s
+  [9/20] BBS11031: 1604 MSAs scored, 23s
+  [10/20] BBS12004: 1604 MSAs scored, 24s
+  [11/20] BBA0065: 1604 MSAs scored, 331s
+  [12/20] BBS20015: 1604 MSAs scored, 24s
+  [13/20] BBS12001: 1604 MSAs scored, 23s
+  [14/20] BBA0009: 1604 MSAs scored, 51s
+  [15/20] BBS11011: 1604 MSAs scored, 20s
+  [16/20] BBA0029: 1604 MSAs scored, 75s
+  [17/20] BBS20018: 1604 MSAs scored, 60s
+  [18/20] BBA0210: 1604 MSAs scored, 141s
+  [19/20] BBS12038: 1604 MSAs scored, 22s
+  [20/20] BBA0018: 1604 MSAs scored, 213s
+20 families, 32080 MSAs with consistency scores
+merged 32080 MSAs; Model D 155 features, Model E 0 features
+  Model D (153) done
+  Model D + consistency done
+  consistency only (3) done
+
+=== Ranking inside each aligner (mean Spearman with accuracy, 20 families; higher = better) ===
+                                                    mafft  prank  muscle  baliphy
+single: cons_column                                 0.505  0.437   0.252    0.359
+single: cons_respair                                0.699 -0.279   0.215    0.256
+single: cons_respair_gap                            0.798  0.312   0.293    0.512
+single: sp_BLOSUM62_GO_-10_GE_-0.5                  0.634  0.871   0.270    0.502
+single: sp_BLOSUM62_GO_-6_GE_-0.2                   0.674  0.863   0.266    0.469
+pick closer than SoP %: cons_column                35.000  0.000  45.000   60.000
+pick closer than SoP %: cons_respair               50.000  0.000  40.000   50.000
+pick closer than SoP %: cons_respair_gap           55.000  0.000  40.000   60.000
+pick closer than SoP %: sp_BLOSUM62_GO_-6_GE_-0.2  25.000  5.000  30.000   20.000
+ranking from 100 only: cons_column                  0.482  0.445   0.233    0.406
+ranking from 100 only: cons_respair                 0.676 -0.277   0.246    0.326
+ranking from 100 only: cons_respair_gap             0.784  0.295   0.281    0.565
+stability rho(100 vs 400): cons_column              0.939  0.970   0.970    0.994
+stability rho(100 vs 400): cons_respair             0.981  0.982   0.986    0.993
+stability rho(100 vs 400): cons_respair_gap         0.981  0.979   0.957    0.991
+Ridge: Model D (153)                                0.842  0.924   0.562    0.687
+Ridge: Model D + consistency                        0.868  0.927   0.561    0.719
+Ridge: consistency only (3)                         0.798  0.446   0.289    0.550

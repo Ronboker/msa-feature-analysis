@@ -1,0 +1,344 @@
+Sun 01:10 other runs still going - waiting 10 min
+Sun 01:20 other runs still going - waiting 10 min
+Sun 01:30 other runs still going - waiting 10 min
+Sun 01:40 other runs still going - waiting 10 min
+Sun 01:50 other runs still going - waiting 10 min
+Sun 01:00 other runs still going - waiting 10 min
+Sun 01:10 other runs still going - waiting 10 min
+Sun 01:20 other runs still going - waiting 10 min
+Sun 01:30 other runs still going - waiting 10 min
+Sun 01:40 other runs still going - waiting 10 min
+Sun 01:50 other runs still going - waiting 10 min
+Sun 02:00 other runs still going - waiting 10 min
+Sun 02:10 other runs still going - waiting 10 min
+Sun 02:20 other runs still going - waiting 10 min
+Sun 02:30 other runs still going - waiting 10 min
+Sun 02:40 other runs still going - waiting 10 min
+Sun 02:50 other runs still going - waiting 10 min
+Sun 03:00 other runs still going - waiting 10 min
+Sun 03:10 other runs still going - waiting 10 min
+Sun 03:20 other runs still going - waiting 10 min
+Sun 03:30 other runs still going - waiting 10 min
+Sun 03:40 other runs still going - waiting 10 min
+Sun 03:50 other runs still going - waiting 10 min
+Sun 04:00 other runs still going - waiting 10 min
+Sun 04:10 other runs still going - waiting 10 min
+Sun 04:20 other runs still going - waiting 10 min
+Sun 04:30 other runs still going - waiting 10 min
+Sun 04:40 other runs still going - waiting 10 min
+Sun 04:50 other runs still going - waiting 10 min
+Sun 05:00 other runs still going - waiting 10 min
+Sun 05:10 other runs still going - waiting 10 min
+Sun 05:20 other runs still going - waiting 10 min
+Sun 05:30 other runs still going - waiting 10 min
+Sun 05:40 other runs still going - waiting 10 min
+Sun 05:50 other runs still going - waiting 10 min
+Sun 06:00 other runs still going - waiting 10 min
+Sun 06:10 other runs still going - waiting 10 min
+Sun 06:20 other runs still going - waiting 10 min
+Sun 06:30 other runs still going - waiting 10 min
+Sun 06:40 other runs still going - waiting 10 min
+Sun 06:50 other runs still going - waiting 10 min
+Sun 07:00 other runs still going - waiting 10 min
+Sun 07:10 other runs still going - waiting 10 min
+Sun 07:20 other runs still going - waiting 10 min
+Sun 07:30 other runs still going - waiting 10 min
+Sun 07:40 other runs still going - waiting 10 min
+Sun 07:50 other runs still going - waiting 10 min
+Sun 08:00 other runs still going - waiting 10 min
+=== Sun 08:10 5. A3 + consistency ===
+08:18 model_d_cons mafft done
+08:27 model_d_cons prank done
+08:37 model_d_cons muscle done
+08:48 model_d_cons baliphy done
+08:58 model_e_cons mafft done
+09:09 model_e_cons prank done
+09:19 model_e_cons muscle done
+09:29 model_e_cons baliphy done
+--- A3 (no consistency) vs A3 + consistency, Model D ---
+model_d_wa_{al}only_hist vs model_d_cons_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9107    0.9332   +0.0225   16.83  5/5
+spearman_prank            0.9361    0.9558   +0.0197   29.36  5/5
+spearman_muscle           0.8251    0.8258   +0.0008    1.12  3/5
+spearman_baliphy          0.5281    0.6668   +0.1387   27.45  5/5
+closer_mafft             53.5294   55.2941   +1.7647    0.84  3/5
+closer_prank             36.7647   40.5882   +3.8235    1.36  4/5
+closer_muscle            60.8824   60.2941   -0.5882   -0.39  2/5
+closer_baliphy           45.8824   59.7059  +13.8235    3.79  5/5
+closer_all               28.8235   31.1765   +2.3529    0.25  4/5
+dseq_pick_mafft           0.0838    0.0829   -0.0009   -2.95  5/5
+dseq_pick_prank           0.0761    0.0755   -0.0006   -2.55  4/5
+dseq_pick_muscle          0.0675    0.0676   +0.0000    0.14  2/5
+dseq_pick_baliphy         0.0311    0.0300   -0.0010   -2.29  4/5
+dseq_pick_all             0.0763    0.0759   -0.0004   -0.12  4/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- within-aligner + consistency vs A3 + consistency (does one model per aligner add?) ---
+model_d_cons_wa_hist vs model_d_cons_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9289    0.9332   +0.0044    3.72  5/5
+spearman_prank            0.9508    0.9558   +0.0050    2.77  5/5
+spearman_muscle           0.7907    0.8258   +0.0352    5.18  5/5
+spearman_baliphy          0.6186    0.6668   +0.0482    9.32  5/5
+closer_mafft             54.1176   55.2941   +1.1765    0.53  4/5
+closer_prank             44.4118   40.5882   -3.8235   -2.80  0/5
+closer_muscle            52.0588   60.2941   +8.2353    4.35  5/5
+closer_baliphy           58.2353   59.7059   +1.4706    0.51  3/5
+closer_all               45.0000   31.1765  -13.8235   -2.41  0/5
+dseq_pick_mafft           0.0837    0.0829   -0.0007   -2.46  4/5
+dseq_pick_prank           0.0763    0.0755   -0.0008   -4.24  5/5
+dseq_pick_muscle          0.0687    0.0676   -0.0011   -8.96  5/5
+dseq_pick_baliphy         0.0298    0.0300   +0.0003    1.43  2/5
+dseq_pick_all             0.0663    0.0759   +0.0096    4.56  0/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- A3 + consistency: D vs E (Ron's main question) ---
+model_d_cons_wa_{al}only_hist vs model_e_cons_wa_{al}only_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9332    0.9289   -0.0044   -9.45  0/5
+spearman_prank            0.9558    0.9519   -0.0039   -4.56  0/5
+spearman_muscle           0.8258    0.8147   -0.0111   -4.31  0/5
+spearman_baliphy          0.6668    0.6669   +0.0001    0.07  2/5
+closer_mafft             55.2941   55.0000   -0.2941   -0.10  2/5
+closer_prank             40.5882   44.1176   +3.5294    9.80  5/5
+closer_muscle            60.2941   58.5294   -1.7647   -0.97  1/5
+closer_baliphy           59.7059   58.8235   -0.8824   -0.37  2/5
+closer_all               31.1765   30.8824   -0.2941   -0.04  1/5
+dseq_pick_mafft           0.0829    0.0838   +0.0008    3.50  1/5
+dseq_pick_prank           0.0755    0.0751   -0.0004   -1.63  4/5
+dseq_pick_muscle          0.0676    0.0674   -0.0002   -2.24  4/5
+dseq_pick_baliphy         0.0300    0.0305   +0.0005    4.41  0/5
+dseq_pick_all             0.0759    0.0761   +0.0001    0.06  3/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== Sun 09:30 6. BAli-Phy-only model with ranking losses ===
+09:38 weighted_ranknet_loss done
+model_d_cons_wa_baliphyonly_hist -> model_d_cons_wa_baliphyonly_weighted_ranknet_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6668    0.6572   -0.0096   -9.08  0/5
+gap                         0.0043    0.0034   -0.0009   -5.17  5/5
+norm_regret_median          0.3908    0.3238   -0.0670   -6.56  5/5
+better_than_pick_pct        6.2788    5.1727   -1.1061   -4.52  5/5
+09:47 hybrid_weighted_ranknet_loss done
+model_d_cons_wa_baliphyonly_hist -> model_d_cons_wa_baliphyonly_hybrid_weighted_ranknet_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6668    0.6574   -0.0095   -6.62  0/5
+gap                         0.0043    0.0031   -0.0012   -4.80  5/5
+norm_regret_median          0.3908    0.3013   -0.0894   -3.87  5/5
+better_than_pick_pct        6.2788    4.7202   -1.5586   -3.61  5/5
+=== Sun 09:47 6b. the same losses for the general models (all aligners) ===
+10:58 general weighted_ranknet_loss done
+--- normal Model 2 + consistency: custom_mse vs weighted_ranknet_loss (paper metric) ---
+model_d_cons_weighted_ranknet_hist vs model_d_cons_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           model_d_con model_d_con     diff       t       p  new better
+closer_than_SoP_%                     83.529      83.824   +0.294    0.25   0.815  1/5
+tie_SoP_%                              6.765       6.176   -0.588   -0.78   0.477  -
+farther_than_SoP_%                     9.706      10.000   +0.294    0.21   0.847  2/5
+closer_than_MAFFT_%                   99.706      99.706   +0.000     nan     nan  0/5
+closer_than_PRANK_%                   97.941      98.529   +0.588    1.63   0.178  2/5
+closer_than_Muscle_%                  98.529      99.118   +0.588    1.63   0.178  2/5
+closer_than_BAli-Phy_%                10.294      10.588   +0.294    0.23   0.828  2/5
+model1_outperformed_SoP_%             59.118      60.588   +1.471    1.12   0.326  2/5
+mean_batch_pearson_model               0.809       0.813   +0.004    1.14   0.319  3/5
+mean_pick_dseq                         0.030       0.030   -0.000   -0.96   0.391  3/5
+model_d_cons_hist -> model_d_cons_weighted_ranknet_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6243    0.6502   +0.0259    2.21  4/5
+gap                         0.0041    0.0040   -0.0001   -0.73  2/5
+norm_regret_median          0.3890    0.3767   -0.0124   -1.24  4/5
+better_than_pick_pct        7.2312    7.0497   -0.1815   -0.54  3/5
+--- within-aligner + consistency: custom_mse vs weighted_ranknet_loss ---
+model_d_cons_wa_hist vs model_d_cons_wa_weighted_ranknet_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9289    0.9228   -0.0060   -4.42  0/5
+spearman_prank            0.9508    0.9476   -0.0032   -1.79  1/5
+spearman_muscle           0.7907    0.7987   +0.0080    1.34  3/5
+spearman_baliphy          0.6186    0.6029   -0.0158   -3.03  1/5
+closer_mafft             54.1176   54.4118   +0.2941    0.15  2/5
+closer_prank             44.4118   42.6471   -1.7647   -1.39  1/5
+closer_muscle            52.0588   53.8235   +1.7647    0.84  3/5
+closer_baliphy           58.2353   58.5294   +0.2941    0.25  2/5
+closer_all               45.0000   42.9412   -2.0588   -0.89  1/5
+dseq_pick_mafft           0.0837    0.0837   +0.0000    0.05  3/5
+dseq_pick_prank           0.0763    0.0759   -0.0003   -2.17  4/5
+dseq_pick_muscle          0.0687    0.0681   -0.0006   -2.73  5/5
+dseq_pick_baliphy         0.0298    0.0296   -0.0002   -1.77  4/5
+dseq_pick_all             0.0663    0.0665   +0.0002    0.17  4/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+12:02 general hybrid_weighted_ranknet_loss done
+--- normal Model 2 + consistency: custom_mse vs hybrid_weighted_ranknet_loss (paper metric) ---
+model_d_cons_hybrid_weighted_ranknet_hist vs model_d_cons_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           model_d_con model_d_con     diff       t       p  new better
+closer_than_SoP_%                     83.529      83.824   +0.294    0.21   0.847  3/5
+tie_SoP_%                              6.765       6.176   -0.588   -0.78   0.477  -
+farther_than_SoP_%                     9.706      10.000   +0.294    0.23   0.828  1/5
+closer_than_MAFFT_%                   99.706      99.706   +0.000     nan     nan  0/5
+closer_than_PRANK_%                   97.941      98.235   +0.294    1.00   0.374  1/5
+closer_than_Muscle_%                  98.529      99.118   +0.588    1.63   0.178  2/5
+closer_than_BAli-Phy_%                10.294      10.882   +0.588    0.46   0.670  2/5
+model1_outperformed_SoP_%             59.118      60.882   +1.765    1.39   0.235  3/5
+mean_batch_pearson_model               0.809       0.812   +0.003    1.32   0.258  4/5
+mean_pick_dseq                         0.030       0.030   -0.000   -1.27   0.272  4/5
+model_d_cons_hist -> model_d_cons_hybrid_weighted_ranknet_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6243    0.6502   +0.0259    2.27  5/5
+gap                         0.0041    0.0038   -0.0003   -1.24  4/5
+norm_regret_median          0.3890    0.3622   -0.0268   -2.09  4/5
+better_than_pick_pct        7.2312    6.4820   -0.7492   -2.13  4/5
+--- within-aligner + consistency: custom_mse vs hybrid_weighted_ranknet_loss ---
+model_d_cons_wa_hist vs model_d_cons_wa_hybrid_weighted_ranknet_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9289    0.9206   -0.0082   -8.22  0/5
+spearman_prank            0.9508    0.9476   -0.0032   -1.97  1/5
+spearman_muscle           0.7907    0.8031   +0.0124    1.87  5/5
+spearman_baliphy          0.6186    0.5993   -0.0194   -9.58  0/5
+closer_mafft             54.1176   53.8235   -0.2941   -0.21  3/5
+closer_prank             44.4118   44.4118   +0.0000    0.00  1/5
+closer_muscle            52.0588   54.1176   +2.0588    0.89  3/5
+closer_baliphy           58.2353   57.6471   -0.5882   -0.19  2/5
+closer_all               45.0000   45.0000   -0.0000   -0.00  2/5
+dseq_pick_mafft           0.0837    0.0838   +0.0002    0.44  3/5
+dseq_pick_prank           0.0763    0.0758   -0.0005   -2.05  4/5
+dseq_pick_muscle          0.0687    0.0680   -0.0007   -2.57  4/5
+dseq_pick_baliphy         0.0298    0.0297   -0.0001   -0.82  2/5
+dseq_pick_all             0.0663    0.0662   -0.0000   -0.05  2/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== Sun 12:02 6c. MIXED loss: usual loss + W x weighted RankNet (W = 0.05, 0.2) ===
+13:20 mix 0.05 done
+--- BAli-Phy-only: usual loss vs mixed 0.05 ---
+model_d_cons_wa_baliphyonly_hist -> model_d_cons_wa_baliphyonly_mixrank0.05_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6668    0.6640   -0.0028   -0.97  2/5
+gap                         0.0043    0.0045   +0.0002    0.69  2/5
+norm_regret_median          0.3908    0.4064   +0.0156    0.62  2/5
+better_than_pick_pct        6.2788    7.0702   +0.7914    1.38  1/5
+--- normal Model 2 + consistency: usual vs mixed 0.05 ---
+model_d_cons_mixrank0.05_hist vs model_d_cons_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           model_d_con model_d_con     diff       t       p  new better
+closer_than_SoP_%                     83.529      82.059   -1.471   -1.58   0.189  1/5
+tie_SoP_%                              6.765       6.176   -0.588   -0.59   0.587  -
+farther_than_SoP_%                     9.706      11.765   +2.059    1.36   0.245  1/5
+closer_than_MAFFT_%                   99.706      99.706   +0.000     nan     nan  0/5
+closer_than_PRANK_%                   97.941      98.235   +0.294    0.34   0.749  2/5
+closer_than_Muscle_%                  98.529      98.824   +0.294    0.41   0.704  1/5
+closer_than_BAli-Phy_%                10.294       8.824   -1.471   -1.58   0.189  1/5
+model1_outperformed_SoP_%             59.118      60.588   +1.471    2.24   0.089  3/5
+mean_batch_pearson_model               0.809       0.808   -0.001   -0.60   0.583  2/5
+mean_pick_dseq                         0.030       0.030   +0.000    0.06   0.953  2/5
+model_d_cons_hist -> model_d_cons_mixrank0.05_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6243    0.6402   +0.0159    1.46  4/5
+gap                         0.0041    0.0041   +0.0000    0.08  2/5
+norm_regret_median          0.3890    0.4011   +0.0120    1.42  2/5
+better_than_pick_pct        7.2312    7.6409   +0.4097    0.81  2/5
+--- within-aligner + consistency: usual vs mixed 0.05 ---
+model_d_cons_wa_hist vs model_d_cons_wa_mixrank0.05_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9289    0.9275   -0.0014   -0.96  3/5
+spearman_prank            0.9508    0.9518   +0.0010    0.53  3/5
+spearman_muscle           0.7907    0.7934   +0.0028    0.60  3/5
+spearman_baliphy          0.6186    0.6197   +0.0011    0.19  2/5
+closer_mafft             54.1176   52.9412   -1.1765   -0.53  2/5
+closer_prank             44.4118   43.8235   -0.5882   -0.49  2/5
+closer_muscle            52.0588   51.1765   -0.8824   -0.42  1/5
+closer_baliphy           58.2353   59.7059   +1.4706    0.60  2/5
+closer_all               45.0000   46.4706   +1.4706    0.63  2/5
+dseq_pick_mafft           0.0837    0.0840   +0.0003    0.63  2/5
+dseq_pick_prank           0.0763    0.0760   -0.0003   -1.58  4/5
+dseq_pick_muscle          0.0687    0.0685   -0.0002   -0.98  4/5
+dseq_pick_baliphy         0.0298    0.0296   -0.0002   -1.05  4/5
+dseq_pick_all             0.0663    0.0646   -0.0017   -1.33  3/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+14:32 mix 0.2 done
+--- BAli-Phy-only: usual loss vs mixed 0.2 ---
+model_d_cons_wa_baliphyonly_hist -> model_d_cons_wa_baliphyonly_mixrank0.2_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6668    0.6658   -0.0010   -1.89  2/5
+gap                         0.0043    0.0042   -0.0001   -0.53  3/5
+norm_regret_median          0.3908    0.3961   +0.0054    0.21  3/5
+better_than_pick_pct        6.2788    6.8590   +0.5802    1.39  2/5
+--- normal Model 2 + consistency: usual vs mixed 0.2 ---
+model_d_cons_mixrank0.2_hist vs model_d_cons_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           model_d_con model_d_con     diff       t       p  new better
+closer_than_SoP_%                     83.529      82.941   -0.588   -0.46   0.670  1/5
+tie_SoP_%                              6.765       3.824   -2.941   -2.83   0.047  -
+farther_than_SoP_%                     9.706      13.235   +3.529    3.54   0.024  0/5
+closer_than_MAFFT_%                   99.706     100.000   +0.294    1.00   0.374  1/5
+closer_than_PRANK_%                   97.941      98.235   +0.294    0.53   0.621  2/5
+closer_than_Muscle_%                  98.529      98.529   +0.000     nan     nan  0/5
+closer_than_BAli-Phy_%                10.294       9.412   -0.882   -0.56   0.607  2/5
+model1_outperformed_SoP_%             59.118      59.118   +0.000    0.00   1.000  1/5
+mean_batch_pearson_model               0.809       0.807   -0.002   -2.15   0.098  1/5
+mean_pick_dseq                         0.030       0.030   -0.000   -1.87   0.134  3/5
+model_d_cons_hist -> model_d_cons_mixrank0.2_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6243    0.6194   -0.0049   -0.32  3/5
+gap                         0.0041    0.0038   -0.0003   -2.00  3/5
+norm_regret_median          0.3890    0.3799   -0.0091   -0.82  3/5
+better_than_pick_pct        7.2312    7.3497   +0.1185    0.39  2/5
+--- within-aligner + consistency: usual vs mixed 0.2 ---
+model_d_cons_wa_hist vs model_d_cons_wa_mixrank0.2_hist: 5 paired seeds [1, 2, 3, 4, 12345], 68 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.9289    0.9276   -0.0013   -0.89  2/5
+spearman_prank            0.9508    0.9509   +0.0001    0.12  3/5
+spearman_muscle           0.7907    0.7993   +0.0087    1.45  4/5
+spearman_baliphy          0.6186    0.6164   -0.0023   -0.34  2/5
+closer_mafft             54.1176   54.7059   +0.5882    0.46  3/5
+closer_prank             44.4118   43.2353   -1.1765   -2.14  0/5
+closer_muscle            52.0588   55.8824   +3.8235    1.86  4/5
+closer_baliphy           58.2353   57.3529   -0.8824   -0.74  1/5
+closer_all               45.0000   42.3529   -2.6471   -1.02  2/5
+dseq_pick_mafft           0.0837    0.0836   -0.0001   -0.32  2/5
+dseq_pick_prank           0.0763    0.0758   -0.0005   -2.05  4/5
+dseq_pick_muscle          0.0687    0.0683   -0.0004   -1.44  4/5
+dseq_pick_baliphy         0.0298    0.0298   +0.0000    0.24  2/5
+dseq_pick_all             0.0663    0.0672   +0.0009    0.72  1/5
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+--- for reference: within-aligner D_cons (all aligners in one model) vs BAli-Phy-only D_cons ---
+model_d_cons_wa_hist -> model_d_cons_wa_baliphyonly_hist  (BAli-Phy only, 5 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6186    0.6668   +0.0482    9.32  5/5
+gap                         0.0040    0.0043   +0.0003    1.43  2/5
+norm_regret_median          0.4091    0.3908   -0.0183   -1.06  3/5
+better_than_pick_pct        8.2892    6.2788   -2.0104   -2.78  5/5
+=== Sun 14:33 7. extend the winners to 10 seeds (seeds 5-9 for the winner and for its usual-loss base) ===
+5-seed screen, BAli-Phy Spearman (higher = better ranking inside BAli-Phy)
+  baliphyonly  usual loss            0.6668  (5 seeds)
+  baliphyonly  weighted_ranknet       0.6572  diff -0.0096  better 0/5
+  baliphyonly  hybrid_weighted_ranknet 0.6574  diff -0.0095  better 0/5
+  baliphyonly  mixrank0.05            0.6640  diff -0.0028  better 2/5
+  baliphyonly  mixrank0.2             0.6658  diff -0.0010  better 2/5
+  baliphyonly  -> no variant beats the usual loss, nothing to extend
+  normal       usual loss            0.6243  (5 seeds)
+  normal       weighted_ranknet       0.6502  diff +0.0259  better 4/5
+  normal       hybrid_weighted_ranknet 0.6502  diff +0.0259  better 5/5
+  normal       mixrank0.05            0.6402  diff +0.0159  better 4/5
+  normal       mixrank0.2             0.6194  diff -0.0049  better 3/5
+  wa           usual loss            0.6186  (5 seeds)
+  wa           weighted_ranknet       0.6029  diff -0.0158  better 1/5
+  wa           hybrid_weighted_ranknet 0.5993  diff -0.0194  better 0/5
+  wa           mixrank0.05            0.6197  diff +0.0011  better 2/5
+  wa           mixrank0.2             0.6164  diff -0.0023  better 2/5
+  wa           -> no variant beats the usual loss, nothing to extend
+WINNER|normal|model_d_cons_hist|model_d_cons_hybrid_weighted_ranknet_hist|| --loss hybrid_weighted_ranknet_loss
+--- 14:33 winner for normal: model_d_cons_hybrid_weighted_ranknet_hist (base model_d_cons_hist) ---
+--- 15:20 normal, 10 paired seeds: usual loss vs model_d_cons_hybrid_weighted_ranknet_hist ---
+model_d_cons_hist -> model_d_cons_hybrid_weighted_ranknet_hist  (BAli-Phy only, 10 paired seeds)
+metric                        base       new      diff       t  new better
+spearman                    0.6146    0.6476   +0.0330    4.42  10/10
+gap                         0.0040    0.0039   -0.0001   -0.74  6/10
+norm_regret_median          0.3913    0.3684   -0.0230   -2.27  7/10
+better_than_pick_pct        7.2156    6.5106   -0.7050   -1.51  6/10
+model_d_cons_hybrid_weighted_ranknet_hist vs model_d_cons_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           model_d_con model_d_con     diff       t       p  new better
+closer_than_SoP_%                     86.029      86.471   +0.441    0.37   0.718  5/10
+tie_SoP_%                              5.588       6.029   +0.441    0.44   0.671  -
+farther_than_SoP_%                     8.382       7.500   -0.882   -1.15   0.279  5/10
+closer_than_MAFFT_%                   99.118      99.706   +0.588    1.81   0.104  3/10
+closer_than_PRANK_%                   97.941      98.382   +0.441    1.96   0.081  3/10
+closer_than_Muscle_%                  98.824      99.559   +0.735    2.24   0.052  4/10
+closer_than_BAli-Phy_%                10.294      10.882   +0.588    0.84   0.423  4/10
+model1_outperformed_SoP_%             57.647      58.676   +1.029    1.17   0.271  6/10
+mean_batch_pearson_model               0.807       0.813   +0.005    2.27   0.050  8/10
+mean_pick_dseq                         0.031       0.031   -0.000   -0.94   0.370  6/10
+=== Sun 15:20 8. ONLY IF step 7 found no winner: the other lab losses (direction fixed), within-aligner D_cons, 5 seeds ===
+step 7 found a winner -> step 8 skipped (run it anyway with FORCE_STEP8=1)
+=== Sun 15:20 all done ===

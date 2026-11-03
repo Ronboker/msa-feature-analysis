@@ -1,0 +1,6 @@
+balibase_d_hist vs balibase_e_learned_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 590 test batches, 264 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         63.7626   95% CI [58.2304, 68.7374]
+  closer than SoP, % (new)                          64.6402   95% CI [59.0840, 69.5896]
+  closer than SoP, new - base (points)               0.8775   95% CI [-2.3553, 4.1364]  P(new better) = 0.685
+  picked MSA d_seq, new - base (lower = better)      0.0007   95% CI [-0.0007, 0.0024]  P(new better) = 0.176
+  per-batch Pearson, new - base                      0.0015   95% CI [-0.0007, 0.0038]  P(new better) = 0.909

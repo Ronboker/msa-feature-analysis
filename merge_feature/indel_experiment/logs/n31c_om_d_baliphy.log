@@ -1,0 +1,81 @@
+model_d seed 12345: already done, skipping
+model_d seed 1: already done, skipping
+model_d seed 2: already done, skipping
+model_d seed 3: already done, skipping
+model_d seed 4: already done, skipping
+
+============================================================
+model_d [model2] - overfitting check - random_state=5
+============================================================
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 21: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.5374  val=0.5596  test=0.5330  | epochs 23 (best 18)
+
+============================================================
+model_d [model2] - overfitting check - random_state=6
+============================================================
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.5413  val=0.5284  test=0.5239  | epochs 18 (best 13)
+
+============================================================
+model_d [model2] - overfitting check - random_state=7
+============================================================
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 27: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 30: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+
+Epoch 35: ReduceLROnPlateau reducing learning rate to 6.874999962747097e-05.
+
+Epoch 39: ReduceLROnPlateau reducing learning rate to 3.4374999813735485e-05.
+-> avg per-batch r  train=0.5565  val=0.5293  test=0.5193  | epochs 41 (best 36)
+
+============================================================
+model_d [model2] - overfitting check - random_state=8
+============================================================
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.5313  val=0.5340  test=0.5426  | epochs 19 (best 14)
+
+============================================================
+model_d [model2] - overfitting check - random_state=9
+============================================================
+--aligner baliphy: 136297 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 20: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 25: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+
+Epoch 29: ReduceLROnPlateau reducing learning rate to 6.874999962747097e-05.
+-> avg per-batch r  train=0.5582  val=0.5252  test=0.5139  | epochs 31 (best 26)
+
+Saved to results/model_d_wa_baliphyonly_hist.json

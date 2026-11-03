@@ -1,0 +1,61 @@
+{
+ "name": "balibase_e_noguid",
+ "runs": {
+  "12345": {
+   "train": {
+    "n_rows": 301550,
+    "n_batches": 188,
+    "mse": 0.015663464985549252,
+    "pearson_r": 0.9180694420513245,
+    "avg_per_msa_corr": 0.9202969430629107,
+    "median_per_msa_corr": 0.9348820067039502,
+    "avg_per_msa_topk_corr": 0.014093835634674009,
+    "top50_percentage": 23.404255319148938
+   },
+   "validation": {
+    "n_rows": 75388,
+    "n_batches": 47,
+    "mse": 0.022028721908511663,
+    "pearson_r": 0.8796300795687385,
+    "avg_per_msa_corr": 0.8806687964254234,
+    "median_per_msa_corr": 0.9099377073128884,
+    "avg_per_msa_topk_corr": 0.05655405613435566,
+    "top50_percentage": 21.27659574468085
+   },
+   "test": {
+    "mse": 0.01891271657030161,
+    "pearson_r": 0.8971782520853688,
+    "avg_per_msa_corr": 0.899148252483261,
+    "median_per_msa_corr": 0.9248130945367419,
+    "top50_percentage": 30.508474576271187
+   },
+   "keras_val_loss_last": 0.047954343259334564,
+   "keras_test_loss": 0.04639652371406555,
+   "epochs_run": 3,
+   "best_epoch": 2,
+   "frac": 1.0,
+   "n_train_families": 188,
+   "n_features": 372,
+   "n_pairs_kept": null,
+   "lasso_alpha": null,
+   "learned_gap_weights": null,
+   "history": {
+    "loss": [
+     0.07607512921094894,
+     0.0397646464407444,
+     0.03817959129810333
+    ],
+    "val_loss": [
+     0.04461459815502167,
+     0.04411480575799942,
+     0.047954343259334564
+    ],
+    "learning_rate": [
+     0.002199999988079071,
+     0.002199999988079071,
+     0.002199999988079071
+    ]
+   }
+  }
+ }
+}

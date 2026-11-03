@@ -1,0 +1,16 @@
+
+============================================================
+balibase_e - Random Forest - random_state=12345
+============================================================
+-> RF avg per-batch r  train=0.9583  val=0.9129  test=0.9287  top50 test=42.4  (2.4 min)
+
+============================================================
+balibase_e - Random Forest - random_state=1
+============================================================
+-> RF avg per-batch r  train=0.9550  val=0.9166  test=0.9400  top50 test=40.7  (2.3 min)
+
+============================================================
+balibase_e - Random Forest - random_state=2
+============================================================
+-> RF avg per-batch r  train=0.9562  val=0.9338  test=0.9273  top50 test=37.3  (2.3 min)
+Saved to results/balibase_e_rf.json

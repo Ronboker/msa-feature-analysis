@@ -1,0 +1,13 @@
+Stage 1 = balibase_d_cons_hist chooses the aligner; stage 2 = within-aligner model picks the MSA.
+10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345]; 59 test MSA-batches per seed; ~1604 MSAs per batch
+  SoP pick d_seq 0.2164   best possible d_seq 0.1786
+  normal Model 2:  d_seq 0.1983   closer than SoP 64.6%
+  pipeline A [balibase_d_cons_wa_{al}only_hist]:  d_seq 0.1986   closer than SoP 68.0%
+  pipeline B [balibase_d_cons_wa_{al}only_hybrid_weighted_ranknet_hist]:  d_seq 0.1973   closer than SoP 68.0%
+paired t-tests over seeds (d_seq: lower better; closer: higher better)
+  pipeline A vs normal         dseq    diff +0.0003  t=  0.51  better 4/10
+  pipeline A vs normal         closer  diff +3.3898  t=  1.50  better 8/10
+  pipeline B vs normal         dseq    diff -0.0010  t= -1.18  better 7/10
+  pipeline B vs normal         closer  diff +3.3898  t=  1.15  better 7/10
+  pipeline B vs A              dseq    diff -0.0013  t= -2.99  better 8/10
+  pipeline B vs A              closer  diff +0.0000  t=  0.00  better 5/10

@@ -1,0 +1,13 @@
+config,aligner,best set,spearman,Model D,Model A
+Model 2,mafft,BAliBASE D,0.799,,
+Model 2,prank,BAliBASE E-LearnedSoP,0.931,,
+Model 2,muscle,BAliBASE D,0.415,,
+Model 2,baliphy,BAliBASE D,0.608,,
+Model 1,mafft,BAliBASE D,0.77,,
+Model 1,prank,BAliBASE D,0.923,,
+Model 1,muscle,BAliBASE D,0.307,,
+Model 1,baliphy,BAliBASE D,0.48,,
+Model 2 RF,mafft,BAliBASE E,0.823,,
+Model 2 RF,prank,BAliBASE E,0.944,,
+Model 2 RF,muscle,BAliBASE E,0.437,,
+Model 2 RF,baliphy,BAliBASE D,0.588,,

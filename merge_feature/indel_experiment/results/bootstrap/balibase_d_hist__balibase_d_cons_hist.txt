@@ -1,0 +1,6 @@
+balibase_d_hist vs balibase_d_cons_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 590 test batches, 264 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         63.7626   95% CI [58.2304, 68.7374]
+  closer than SoP, % (new)                          64.2929   95% CI [58.7751, 69.6155]
+  closer than SoP, new - base (points)               0.5303   95% CI [-3.5860, 4.8739]  P(new better) = 0.609
+  picked MSA d_seq, new - base (lower = better)     -0.0001   95% CI [-0.0018, 0.0015]  P(new better) = 0.571
+  per-batch Pearson, new - base                      0.0080   95% CI [0.0051, 0.0115]  P(new better) = 1.000

@@ -1,0 +1,53 @@
+
+============================================================
+model_e_pairnorm [model1] - overfitting check - random_state=12345
+============================================================
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9120  val=0.8995  test=0.9062  | epochs 17 (best 12)
+
+============================================================
+model_e_pairnorm [model1] - overfitting check - random_state=1
+============================================================
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9171  val=0.9144  test=0.9060  | epochs 11 (best 6)
+
+============================================================
+model_e_pairnorm [model1] - overfitting check - random_state=2
+============================================================
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 23: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+-> avg per-batch r  train=0.9282  val=0.9165  test=0.9164  | epochs 25 (best 20)
+
+============================================================
+model_e_pairnorm [model1] - overfitting check - random_state=3
+============================================================
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9296  val=0.9276  test=0.9200  | epochs 16 (best 11)
+
+============================================================
+model_e_pairnorm [model1] - overfitting check - random_state=4
+============================================================
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.9261  val=0.9217  test=0.9186  | epochs 11 (best 6)
+
+Saved to results/model_e_pairnorm_model1_hist.json

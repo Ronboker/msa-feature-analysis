@@ -1,0 +1,252 @@
+[I 2026-10-20 00:52:33,220] A new study created in Journal with name: model_d_subst2pairs
+model_d_subst2pairs: 0 trials done, running 25 more
+
+=== model_d_subst2pairs trial 0: {'neurons': (64, 128, 64, 512), 'dropout_rate': 0.24, 'learning_rate': 0.0022, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 1.65e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> best val_loss 0.02253 (14 epochs)
+[I 2026-10-20 00:59:06,627] Trial 0 finished with value: 0.02252526581287384 and parameters: {'regularizer': 'l2', 'neurons_1': 64, 'neurons_2': 128, 'neurons_3': 64, 'neurons_4': 512, 'dropout': 0.24, 'lr': 0.0022, 'batch_size': 32, 'l2': 1.65e-05}. Best is trial 0 with value: 0.02252526581287384.
+
+=== model_d_subst2pairs trial 1: {'neurons': (128, 16, 32, 0), 'dropout_rate': 0.38466566117600004, 'learning_rate': 0.00788671412999049, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 2.0914981329035586e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.003943357151001692.
+-> best val_loss 0.04138 (7 epochs)
+[I 2026-10-20 01:01:54,799] Trial 1 finished with value: 0.041378267109394073 and parameters: {'regularizer': 'l2', 'neurons_1': 128, 'neurons_2': 16, 'neurons_3': 32, 'neurons_4': 0, 'dropout': 0.38466566117600004, 'lr': 0.00788671412999049, 'batch_size': 32, 'l2': 2.0914981329035586e-06}. Best is trial 0 with value: 0.02252526581287384.
+
+=== model_d_subst2pairs trial 2: {'neurons': (8, 8, 128, 64), 'dropout_rate': 0.34463842853645027, 'learning_rate': 0.001319994226153501, 'batch_size': 64, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 2.2264204303769666e-07}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.00065999710932374.
+-> best val_loss 0.02942 (10 epochs)
+[I 2026-10-20 01:04:26,606] Trial 2 finished with value: 0.029422001913189888 and parameters: {'regularizer': 'l2', 'neurons_1': 8, 'neurons_2': 8, 'neurons_3': 128, 'neurons_4': 64, 'dropout': 0.34463842853645027, 'lr': 0.001319994226153501, 'batch_size': 64, 'l2': 2.2264204303769666e-07}. Best is trial 0 with value: 0.02252526581287384.
+
+=== model_d_subst2pairs trial 3: {'neurons': (256, 128, 512, 512), 'dropout_rate': 0.34243611386932515, 'learning_rate': 0.000794714742465374, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.149795789891587e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00039735736208967865.
+
+Epoch 24: ReduceLROnPlateau reducing learning rate to 0.00019867868104483932.
+
+Epoch 35: ReduceLROnPlateau reducing learning rate to 9.933934052241966e-05.
+
+Epoch 45: ReduceLROnPlateau reducing learning rate to 4.966967026120983e-05.
+-> best val_loss 0.01823 (47 epochs)
+[I 2026-10-20 01:14:54,856] Trial 3 finished with value: 0.018229439854621887 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 512, 'dropout': 0.34243611386932515, 'lr': 0.000794714742465374, 'batch_size': 256, 'l1': 4.149795789891587e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 4: {'neurons': (128, 128, 16, 128), 'dropout_rate': 0.24683582808326893, 'learning_rate': 0.009056311714376347, 'batch_size': 128, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 1.5298506868937466e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.004528156016021967.
+-> best val_loss 0.02633 (7 epochs)
+[I 2026-10-20 01:17:16,788] Trial 4 finished with value: 0.02633066475391388 and parameters: {'regularizer': 'l2', 'neurons_1': 128, 'neurons_2': 128, 'neurons_3': 16, 'neurons_4': 128, 'dropout': 0.24683582808326893, 'lr': 0.009056311714376347, 'batch_size': 128, 'l2': 1.5298506868937466e-05}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 5: {'neurons': (32, 512, 8, 512), 'dropout_rate': 0.2899304371819804, 'learning_rate': 0.00010401341922663452, 'batch_size': 128, 'regularizer_name': 'l1_l2', 'l1': 2.185881616232421e-05, 'l2': 8.435191341743056e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 5.200670784688555e-05.
+-> best val_loss 0.06571 (14 epochs)
+[I 2026-10-20 01:20:40,808] Trial 5 finished with value: 0.06570649147033691 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 32, 'neurons_2': 512, 'neurons_3': 8, 'neurons_4': 512, 'dropout': 0.2899304371819804, 'lr': 0.00010401341922663452, 'batch_size': 128, 'l1': 2.185881616232421e-05, 'l2': 8.435191341743056e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 6: {'neurons': (64, 512, 8, 0), 'dropout_rate': 0.15857289633941338, 'learning_rate': 0.0014701320504898955, 'batch_size': 128, 'regularizer_name': 'l1_l2', 'l1': 6.62789703598301e-05, 'l2': 7.274208264938343e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0007350660162046552.
+-> best val_loss 0.02885 (13 epochs)
+[I 2026-10-20 01:23:43,856] Trial 6 finished with value: 0.028851188719272614 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 64, 'neurons_2': 512, 'neurons_3': 8, 'neurons_4': 0, 'dropout': 0.15857289633941338, 'lr': 0.0014701320504898955, 'batch_size': 128, 'l1': 6.62789703598301e-05, 'l2': 7.274208264938343e-05}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 7: {'neurons': (32, 128, 16, 256), 'dropout_rate': 0.2504548884061599, 'learning_rate': 0.002482478734421258, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 1.0327268550128363e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0012412393698468804.
+-> best val_loss 0.03547 (10 epochs)
+[I 2026-10-20 01:26:14,702] Trial 7 finished with value: 0.03546500951051712 and parameters: {'regularizer': 'l1', 'neurons_1': 32, 'neurons_2': 128, 'neurons_3': 16, 'neurons_4': 256, 'dropout': 0.2504548884061599, 'lr': 0.002482478734421258, 'batch_size': 256, 'l1': 1.0327268550128363e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 8: {'neurons': (128, 8, 256, 256), 'dropout_rate': 0.3087922618281094, 'learning_rate': 0.00016860049029950272, 'batch_size': 256, 'regularizer_name': 'l1_l2', 'l1': 1.3924761586031799e-05, 'l2': 9.562955396652192e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 8.430024172412232e-05.
+
+Epoch 23: ReduceLROnPlateau reducing learning rate to 4.215012086206116e-05.
+-> best val_loss 0.02701 (25 epochs)
+[I 2026-10-20 01:30:24,827] Trial 8 finished with value: 0.027010586112737656 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 128, 'neurons_2': 8, 'neurons_3': 256, 'neurons_4': 256, 'dropout': 0.3087922618281094, 'lr': 0.00016860049029950272, 'batch_size': 256, 'l1': 1.3924761586031799e-05, 'l2': 9.562955396652192e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 9: {'neurons': (256, 64, 256, 32), 'dropout_rate': 0.10795339316248655, 'learning_rate': 0.000571908753518847, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 2.370056348037253e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0002859543892554939.
+-> best val_loss 0.02055 (6 epochs)
+[I 2026-10-20 01:33:51,406] Trial 9 finished with value: 0.020551299676299095 and parameters: {'regularizer': 'l2', 'neurons_1': 256, 'neurons_2': 64, 'neurons_3': 256, 'neurons_4': 32, 'dropout': 0.10795339316248655, 'lr': 0.000571908753518847, 'batch_size': 32, 'l2': 2.370056348037253e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 10: {'neurons': (256, 128, 16, 512), 'dropout_rate': 0.3796941406029572, 'learning_rate': 2.5332489244798842e-05, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 1.1226021283092021e-07, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 28: ReduceLROnPlateau reducing learning rate to 1.266624440177111e-05.
+-> best val_loss 0.06544 (30 epochs)
+[I 2026-10-20 01:39:30,397] Trial 10 finished with value: 0.06544468551874161 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 16, 'neurons_4': 512, 'dropout': 0.3796941406029572, 'lr': 2.5332489244798842e-05, 'batch_size': 256, 'l1': 1.1226021283092021e-07}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 11: {'neurons': (256, 64, 8, 32), 'dropout_rate': 0.19126616521198586, 'learning_rate': 0.00020753453202110325, 'batch_size': 64, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 1.2174044178075504e-07}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.00010376726277172565.
+-> best val_loss 0.02530 (11 epochs)
+[I 2026-10-20 01:42:50,520] Trial 11 finished with value: 0.025300009176135063 and parameters: {'regularizer': 'l2', 'neurons_1': 256, 'neurons_2': 64, 'neurons_3': 8, 'neurons_4': 32, 'dropout': 0.19126616521198586, 'lr': 0.00020753453202110325, 'batch_size': 64, 'l2': 1.2174044178075504e-07}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 12: {'neurons': (512, 64, 16, 128), 'dropout_rate': 0.11240059119689098, 'learning_rate': 0.0024813365032167263, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 1.0986238309632298e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0012406682362779975.
+-> best val_loss 0.02086 (14 epochs)
+[I 2026-10-20 01:49:14,798] Trial 12 finished with value: 0.02085777372121811 and parameters: {'regularizer': 'l2', 'neurons_1': 512, 'neurons_2': 64, 'neurons_3': 16, 'neurons_4': 128, 'dropout': 0.11240059119689098, 'lr': 0.0024813365032167263, 'batch_size': 32, 'l2': 1.0986238309632298e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 13: {'neurons': (256, 128, 512, 128), 'dropout_rate': 0.26031403773865847, 'learning_rate': 0.0009893752309313465, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 1.1712111399381298e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0004946876433677971.
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.00024734382168389857.
+-> best val_loss 0.01956 (19 epochs)
+[I 2026-10-20 01:53:34,161] Trial 13 finished with value: 0.019563239067792892 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.26031403773865847, 'lr': 0.0009893752309313465, 'batch_size': 256, 'l1': 1.1712111399381298e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 14: {'neurons': (256, 128, 512, 128), 'dropout_rate': 0.21257137379714192, 'learning_rate': 0.0007626862839431293, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 2.0219882069418893e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.00038134315400384367.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.00019067157700192183.
+-> best val_loss 0.02173 (17 epochs)
+[I 2026-10-20 01:57:54,189] Trial 14 finished with value: 0.02172696217894554 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.21257137379714192, 'lr': 0.0007626862839431293, 'batch_size': 256, 'l1': 2.0219882069418893e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 15: {'neurons': (16, 128, 512, 512), 'dropout_rate': 0.320437380391502, 'learning_rate': 0.0006513498491940591, 'batch_size': 256, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 4.7208453040994864e-07}
+[I 2026-10-20 07:31:42,226] Using an existing study with `study_name='model_d_subst2pairs'` instead of creating a new one.
+model_d_subst2pairs: 15 trials done, running 4 more
+
+=== model_d_subst2pairs trial 16: {'neurons': (256, 8, 512, 64), 'dropout_rate': 0.2650398117898602, 'learning_rate': 0.004236786220161767, 'batch_size': 32, 'regularizer_name': 'l1', 'l1': 1.721035403428748e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0021183930803090334.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0010591965401545167.
+
+Epoch 20: ReduceLROnPlateau reducing learning rate to 0.0005295982700772583.
+-> best val_loss 0.02304 (22 epochs)
+[I 2026-10-20 07:43:25,839] Trial 16 finished with value: 0.02303547039628029 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 8, 'neurons_3': 512, 'neurons_4': 64, 'dropout': 0.2650398117898602, 'lr': 0.004236786220161767, 'batch_size': 32, 'l1': 1.721035403428748e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 17: {'neurons': (256, 128, 512, 64), 'dropout_rate': 0.3686559850651479, 'learning_rate': 0.0073037631356395166, 'batch_size': 256, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 9.091262614813963e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.003651881590485573.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0018259407952427864.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0009129703976213932.
+-> best val_loss 0.02639 (17 epochs)
+[I 2026-10-20 07:48:14,396] Trial 17 finished with value: 0.026389189064502716 and parameters: {'regularizer': 'l2', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 64, 'dropout': 0.3686559850651479, 'lr': 0.0073037631356395166, 'batch_size': 256, 'l2': 9.091262614813963e-05}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 18: {'neurons': (256, 256, 16, 16), 'dropout_rate': 0.2910098573270521, 'learning_rate': 0.0005388734882785915, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.4480524358231607e-07, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0002694367431104183.
+-> best val_loss 0.02672 (10 epochs)
+[I 2026-10-20 07:51:01,025] Trial 18 finished with value: 0.02672458626329899 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 256, 'neurons_3': 16, 'neurons_4': 16, 'dropout': 0.2910098573270521, 'lr': 0.0005388734882785915, 'batch_size': 256, 'l1': 4.4480524358231607e-07}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 19: {'neurons': (256, 128, 512, 128), 'dropout_rate': 0.3134005582490594, 'learning_rate': 0.0009893752309313465, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 6.4758843166838414e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 0.0004946876433677971.
+
+Epoch 25: ReduceLROnPlateau reducing learning rate to 0.00024734382168389857.
+-> best val_loss 0.02159 (27 epochs)
+[I 2026-10-20 07:57:18,464] Trial 19 finished with value: 0.021592918783426285 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.3134005582490594, 'lr': 0.0009893752309313465, 'batch_size': 256, 'l1': 6.4758843166838414e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+best trial 3: val_loss 0.01823 (defaults: 0.02252526581287384)
+{'neurons': [256, 128, 512, 512], 'dropout_rate': 0.34243611386932515, 'learning_rate': 0.000794714742465374, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.149795789891587e-06, 'l2': 0.0}
+written: results/optuna/model_d_subst2pairs_best.json, model_d_subst2pairs_trials.csv
+[I 2026-10-20 07:57:23,175] Using an existing study with `study_name='model_d_subst2pairs'` instead of creating a new one.
+model_d_subst2pairs: 19 trials done, running 4 more
+
+=== model_d_subst2pairs trial 20: {'neurons': (256, 128, 512, 128), 'dropout_rate': 0.28959513734207704, 'learning_rate': 0.0001646926837235032, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.311779121982473e-06, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 17: ReduceLROnPlateau reducing learning rate to 8.234634151449427e-05.
+
+Epoch 27: ReduceLROnPlateau reducing learning rate to 4.1173170757247135e-05.
+
+Epoch 33: ReduceLROnPlateau reducing learning rate to 2.0586585378623568e-05.
+-> best val_loss 0.02105 (35 epochs)
+[I 2026-10-20 08:06:58,816] Trial 20 finished with value: 0.021045278757810593 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.28959513734207704, 'lr': 0.0001646926837235032, 'batch_size': 256, 'l1': 4.311779121982473e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 21: {'neurons': (128, 128, 512, 128), 'dropout_rate': 0.15177368818526793, 'learning_rate': 0.00011938005558348623, 'batch_size': 256, 'regularizer_name': 'l1_l2', 'l1': 3.242310994927043e-07, 'l2': 3.6764072283452535e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 25: ReduceLROnPlateau reducing learning rate to 5.969002813799307e-05.
+-> best val_loss 0.02044 (27 epochs)
+[I 2026-10-20 08:15:05,424] Trial 21 finished with value: 0.020436078310012817 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 128, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.15177368818526793, 'lr': 0.00011938005558348623, 'batch_size': 256, 'l1': 3.242310994927043e-07, 'l2': 3.6764072283452535e-05}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 22: {'neurons': (256, 128, 512, 64), 'dropout_rate': 0.15545125510046348, 'learning_rate': 0.0026238094360173194, 'batch_size': 64, 'regularizer_name': 'l1', 'l1': 3.4455794677966966e-07, 'l2': 0.0}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.00131190475076437.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.000655952375382185.
+-> best val_loss 0.02090 (14 epochs)
+[I 2026-10-20 08:23:41,229] Trial 22 finished with value: 0.020899096503853798 and parameters: {'regularizer': 'l1', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 64, 'dropout': 0.15545125510046348, 'lr': 0.0026238094360173194, 'batch_size': 64, 'l1': 3.4455794677966966e-07}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 23: {'neurons': (32, 128, 512, 128), 'dropout_rate': 0.19233403640695257, 'learning_rate': 2.475816787268298e-05, 'batch_size': 256, 'regularizer_name': 'l1_l2', 'l1': 4.801700539410229e-07, 'l2': 3.712577719186605e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 50: ReduceLROnPlateau reducing learning rate to 1.2379084182612132e-05.
+-> best val_loss 0.02836 (50 epochs)
+[I 2026-10-20 08:38:23,638] Trial 23 finished with value: 0.028356419876217842 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 32, 'neurons_2': 128, 'neurons_3': 512, 'neurons_4': 128, 'dropout': 0.19233403640695257, 'lr': 2.475816787268298e-05, 'batch_size': 256, 'l1': 4.801700539410229e-07, 'l2': 3.712577719186605e-05}. Best is trial 3 with value: 0.018229439854621887.
+
+best trial 3: val_loss 0.01823 (defaults: 0.02252526581287384)
+{'neurons': [256, 128, 512, 512], 'dropout_rate': 0.34243611386932515, 'learning_rate': 0.000794714742465374, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.149795789891587e-06, 'l2': 0.0}
+written: results/optuna/model_d_subst2pairs_best.json, model_d_subst2pairs_trials.csv
+[I 2026-10-20 08:38:29,543] Using an existing study with `study_name='model_d_subst2pairs'` instead of creating a new one.
+model_d_subst2pairs: 23 trials done, running 2 more
+
+=== model_d_subst2pairs trial 24: {'neurons': (128, 128, 8, 8), 'dropout_rate': 0.10337469635869899, 'learning_rate': 7.676364448515129e-05, 'batch_size': 256, 'regularizer_name': 'l1_l2', 'l1': 1.4213058394263312e-07, 'l2': 3.893147915505462e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 3.8381822378141806e-05.
+-> best val_loss 0.01894 (20 epochs)
+[I 2026-10-20 08:43:27,868] Trial 24 finished with value: 0.018936321139335632 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 128, 'neurons_2': 128, 'neurons_3': 8, 'neurons_4': 8, 'dropout': 0.10337469635869899, 'lr': 7.676364448515129e-05, 'batch_size': 256, 'l1': 1.4213058394263312e-07, 'l2': 3.893147915505462e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+=== model_d_subst2pairs trial 25: {'neurons': (256, 128, 8, 8), 'dropout_rate': 0.2833222095679241, 'learning_rate': 0.00037724398923003603, 'batch_size': 256, 'regularizer_name': 'l1_l2', 'l1': 1.0908307645952747e-07, 'l2': 3.234746297360849e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.00018862199794966727.
+-> best val_loss 0.02738 (14 epochs)
+[I 2026-10-20 08:48:12,785] Trial 25 finished with value: 0.02737928368151188 and parameters: {'regularizer': 'l1_l2', 'neurons_1': 256, 'neurons_2': 128, 'neurons_3': 8, 'neurons_4': 8, 'dropout': 0.2833222095679241, 'lr': 0.00037724398923003603, 'batch_size': 256, 'l1': 1.0908307645952747e-07, 'l2': 3.234746297360849e-06}. Best is trial 3 with value: 0.018229439854621887.
+
+best trial 3: val_loss 0.01823 (defaults: 0.02252526581287384)
+{'neurons': [256, 128, 512, 512], 'dropout_rate': 0.34243611386932515, 'learning_rate': 0.000794714742465374, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 4.149795789891587e-06, 'l2': 0.0}
+written: results/optuna/model_d_subst2pairs_best.json, model_d_subst2pairs_trials.csv

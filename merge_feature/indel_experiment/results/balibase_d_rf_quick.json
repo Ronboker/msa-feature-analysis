@@ -1,0 +1,38 @@
+{
+ "name": "balibase_d",
+ "rf_params": {
+  "n_estimators": 20,
+  "min_samples_leaf": 50,
+  "max_features": 0.33,
+  "max_samples": 0.2,
+  "n_jobs": -1
+ },
+ "runs": {
+  "12345": {
+   "train": {
+    "mse": 0.007401754978203362,
+    "pearson_r": 0.9549385523478927,
+    "avg_per_msa_corr": 0.9551723779302104,
+    "median_per_msa_corr": 0.9653067679121872,
+    "avg_per_msa_topk_corr": 0.07959932827555309,
+    "top50_percentage": 47.87234042553192
+   },
+   "validation": {
+    "mse": 0.013999145448403853,
+    "pearson_r": 0.9122435231773327,
+    "avg_per_msa_corr": 0.9103778606704932,
+    "median_per_msa_corr": 0.9407495678515182,
+    "avg_per_msa_topk_corr": -0.006493972258163274,
+    "top50_percentage": 34.04255319148936
+   },
+   "test": {
+    "mse": 0.011843321598496973,
+    "pearson_r": 0.9268983325612434,
+    "avg_per_msa_corr": 0.9266979062210907,
+    "median_per_msa_corr": 0.9487883315544452,
+    "top50_percentage": 35.59322033898305
+   },
+   "fit_minutes": 0.06570858160654704
+  }
+ }
+}

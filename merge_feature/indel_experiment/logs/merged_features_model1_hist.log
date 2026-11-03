@@ -1,0 +1,33 @@
+
+============================================================
+merged_features [model1] - overfitting check - random_state=12345
+============================================================
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9223  val=0.9157  test=0.9190  | epochs 18 (best 13)
+
+============================================================
+merged_features [model1] - overfitting check - random_state=1
+============================================================
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9269  val=0.9225  test=0.9226  | epochs 10 (best 5)
+
+============================================================
+merged_features [model1] - overfitting check - random_state=2
+============================================================
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9094  val=0.9066  test=0.9088  | epochs 16 (best 11)
+
+Saved to results/merged_features_model1_hist.json

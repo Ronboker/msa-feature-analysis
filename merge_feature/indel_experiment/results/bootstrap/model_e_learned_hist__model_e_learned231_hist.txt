@@ -1,0 +1,6 @@
+model_e_learned_hist vs model_e_learned231_hist: seeds ['1', '12345', '2', '3', '4'], 340 test batches, 233 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         84.4063   95% CI [79.8981, 88.6266]
+  closer than SoP, % (new)                          84.3348   95% CI [79.8283, 88.6266]
+  closer than SoP, new - base (points)              -0.0715   95% CI [-2.2175, 2.0029]  P(new better) = 0.470
+  picked MSA d_seq, new - base (lower = better)      0.0004   95% CI [0.0000, 0.0008]  P(new better) = 0.015
+  per-batch Pearson, new - base                     -0.0013   95% CI [-0.0025, -0.0001]  P(new better) = 0.018

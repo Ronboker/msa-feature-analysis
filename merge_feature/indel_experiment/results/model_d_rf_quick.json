@@ -1,0 +1,38 @@
+{
+ "name": "model_d",
+ "rf_params": {
+  "n_estimators": 20,
+  "min_samples_leaf": 50,
+  "max_features": 0.33,
+  "max_samples": 0.2,
+  "n_jobs": -1
+ },
+ "runs": {
+  "12345": {
+   "train": {
+    "mse": 0.005925889611723176,
+    "pearson_r": 0.9638672673512385,
+    "avg_per_msa_corr": 0.963851263525493,
+    "median_per_msa_corr": 0.9739382707659096,
+    "avg_per_msa_topk_corr": 0.09401651970979222,
+    "top50_percentage": 68.66359447004609
+   },
+   "validation": {
+    "mse": 0.00817817975227519,
+    "pearson_r": 0.9496407359189083,
+    "avg_per_msa_corr": 0.9495021483438734,
+    "median_per_msa_corr": 0.9696085364221609,
+    "avg_per_msa_topk_corr": 0.08784472520135365,
+    "top50_percentage": 52.72727272727272
+   },
+   "test": {
+    "mse": 0.007286149011696783,
+    "pearson_r": 0.9553312041775645,
+    "avg_per_msa_corr": 0.9553369558975032,
+    "median_per_msa_corr": 0.9724712865032128,
+    "top50_percentage": 61.76470588235294
+   },
+   "fit_minutes": 0.07347145080566406
+  }
+ }
+}

@@ -1,0 +1,55 @@
+20 server families, 0 already cached, 20 to stream
+  [1/20] 5447: 1602 MSAs scored, 347s
+  [2/20] 147381: 1602 MSAs scored, 56s
+  [3/20] 140711: 1602 MSAs scored, 97s
+  [4/20] 55679: 1602 MSAs scored, 77s
+  [5/20] 257177: 1602 MSAs scored, 63s
+  [6/20] 340152: 1602 MSAs scored, 71s
+  [7/20] 3383: 1602 MSAs scored, 93s
+  [8/20] 56673: 1602 MSAs scored, 226s
+  [9/20] 344022: 1602 MSAs scored, 34s
+  [10/20] 355: 1602 MSAs scored, 200s
+  [11/20] 122616: 1602 MSAs scored, 66s
+  [12/20] 441061: 1602 MSAs scored, 242s
+  [13/20] 350383: 1602 MSAs scored, 83s
+  [14/20] 10086: 1602 MSAs scored, 152s
+  [15/20] 30818: 1602 MSAs scored, 65s
+  [16/20] 10825: 1602 MSAs scored, 80s
+  [17/20] 4637: 1602 MSAs scored, 81s
+  [18/20] 25790: 1602 MSAs scored, 199s
+  [19/20] 399664: 1602 MSAs scored, 83s
+  [20/20] 10227: 1602 MSAs scored, 137s
+22 families, 35244 MSAs with consistency scores
+merged 35244 MSAs; Model D 153 features, Model E 372 features
+  Model D (153) done
+  Model D + consistency done
+  Model E (372) done
+  Model E + consistency done
+  consistency only (3) done
+
+=== Ranking inside each aligner (mean Spearman with accuracy, 22 families; higher = better) ===
+                                                    mafft   prank  muscle  baliphy
+single: cons_column                                 0.408   0.626   0.177    0.488
+single: cons_respair                                0.853   0.354   0.509    0.350
+single: cons_respair_gap                            0.843   0.884   0.306    0.645
+single: sp_BLOSUM62_GO_-10_GE_-0.5                  0.734   0.781   0.473    0.391
+single: sp_BLOSUM62_GO_-6_GE_-0.2                   0.873   0.819   0.633    0.410
+pick closer than SoP %: cons_column                27.273  27.273   9.091   90.909
+pick closer than SoP %: cons_respair               40.909  22.727  31.818   72.727
+pick closer than SoP %: cons_respair_gap           31.818  50.000   9.091   90.909
+pick closer than SoP %: sp_BLOSUM62_GO_-6_GE_-0.2  18.182  40.909  31.818   22.727
+ranking from 100 only: cons_column                  0.393   0.632   0.163    0.453
+ranking from 100 only: cons_respair                 0.837   0.347   0.488    0.329
+ranking from 100 only: cons_respair_gap             0.831   0.875   0.293    0.614
+stability rho(100 vs 400): cons_column              0.983   0.990   0.990    0.995
+stability rho(100 vs 400): cons_respair             0.991   0.987   0.991    0.995
+stability rho(100 vs 400): cons_respair_gap         0.992   0.993   0.988    0.992
+Ridge: Model D (153)                                0.920   0.890   0.799    0.476
+Ridge: Model D + consistency                        0.939   0.936   0.798    0.651
+Ridge: Model E (372)                                0.908   0.877   0.751    0.453
+Ridge: Model E + consistency                        0.931   0.928   0.749    0.626
+Ridge: consistency only (3)                         0.863   0.909   0.548    0.654
+
+=== Check vs GUIDANCE's own saved scores for the default MAFFT/PRANK MSA (40 family x aligner) ===
+  guidance_res_pair  vs ours_respair : Pearson 1.0000, mean |diff| 0.0000
+  guidance_col       vs ours_column  : Pearson 0.6045, mean |diff| 0.4526

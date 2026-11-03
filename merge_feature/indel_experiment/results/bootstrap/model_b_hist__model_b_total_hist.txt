@@ -1,0 +1,6 @@
+model_b_hist vs model_b_total_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 680 test batches, 305 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         79.8743   95% CI [75.3661, 84.1915]
+  closer than SoP, % (new)                          80.2787   95% CI [75.8023, 84.4596]
+  closer than SoP, new - base (points)               0.4044   95% CI [-2.1313, 2.7488]  P(new better) = 0.619
+  picked MSA d_seq, new - base (lower = better)      0.0000   95% CI [-0.0004, 0.0004]  P(new better) = 0.486
+  per-batch Pearson, new - base                      0.0001   95% CI [-0.0007, 0.0009]  P(new better) = 0.561

@@ -1,0 +1,18 @@
+[I 2026-10-19 22:36:30,708] A new study created in Journal with name: model_d_quick
+model_d_quick: 0 trials done, running 2 more
+
+=== model_d trial 0: {'neurons': (64, 128, 64, 512), 'dropout_rate': 0.24, 'learning_rate': 0.0022, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 1.65e-05}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+-> best val_loss 0.02966 (2 epochs)
+[I 2026-10-19 22:37:30,903] Trial 0 finished with value: 0.02966148592531681 and parameters: {'regularizer': 'l2', 'neurons_1': 64, 'neurons_2': 128, 'neurons_3': 64, 'neurons_4': 512, 'dropout': 0.24, 'lr': 0.0022, 'batch_size': 32, 'l2': 1.65e-05}. Best is trial 0 with value: 0.02966148592531681.
+
+=== model_d trial 1: {'neurons': (128, 16, 32, 0), 'dropout_rate': 0.38466566117600004, 'learning_rate': 0.00788671412999049, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 2.0914981329035586e-06}
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+-> best val_loss 0.02520 (2 epochs)
+[I 2026-10-19 22:38:16,356] Trial 1 finished with value: 0.025195345282554626 and parameters: {'regularizer': 'l2', 'neurons_1': 128, 'neurons_2': 16, 'neurons_3': 32, 'neurons_4': 0, 'dropout': 0.38466566117600004, 'lr': 0.00788671412999049, 'batch_size': 32, 'l2': 2.0914981329035586e-06}. Best is trial 1 with value: 0.025195345282554626.
+
+best trial 1: val_loss 0.02520 (defaults: 0.02966148592531681)
+{'neurons': [128, 16, 32, 0], 'dropout_rate': 0.38466566117600004, 'learning_rate': 0.00788671412999049, 'batch_size': 32, 'regularizer_name': 'l2', 'l1': 0.0, 'l2': 2.0914981329035586e-06}
+written: results/optuna/model_d_quick_best.json, model_d_quick_trials.csv

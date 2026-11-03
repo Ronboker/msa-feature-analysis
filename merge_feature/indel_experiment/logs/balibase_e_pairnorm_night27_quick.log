@@ -1,0 +1,7 @@
+
+============================================================
+balibase_e_pairnorm [model1] - overfitting check - random_state=12345
+============================================================
+-> avg per-batch r  train=0.9454  val=0.9428  test=0.9284  | epochs 3 (best 3)
+
+Saved to results/balibase_e_pairnorm_model1_hist_quick.json

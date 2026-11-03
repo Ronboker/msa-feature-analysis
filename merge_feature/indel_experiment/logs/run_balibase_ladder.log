@@ -1,0 +1,346 @@
+Sun 09:01 other runs still going - waiting 10 min
+Sun 09:11 other runs still going - waiting 10 min
+Sun 09:21 other runs still going - waiting 10 min
+Sun 09:31 other runs still going - waiting 10 min
+Sun 09:41 other runs still going - waiting 10 min
+Sun 09:51 other runs still going - waiting 10 min
+Sun 10:01 other runs still going - waiting 10 min
+Sun 10:11 other runs still going - waiting 10 min
+Sun 10:21 other runs still going - waiting 10 min
+Sun 10:31 other runs still going - waiting 10 min
+Sun 10:41 other runs still going - waiting 10 min
+Sun 10:51 other runs still going - waiting 10 min
+Sun 11:01 other runs still going - waiting 10 min
+Sun 11:11 other runs still going - waiting 10 min
+Sun 11:21 other runs still going - waiting 10 min
+Sun 11:31 other runs still going - waiting 10 min
+Sun 11:41 other runs still going - waiting 10 min
+Sun 11:51 other runs still going - waiting 10 min
+Sun 12:01 other runs still going - waiting 10 min
+Sun 12:11 other runs still going - waiting 10 min
+Sun 12:21 other runs still going - waiting 10 min
+Sun 12:31 other runs still going - waiting 10 min
+Sun 12:41 other runs still going - waiting 10 min
+Sun 12:51 other runs still going - waiting 10 min
+Sun 13:01 other runs still going - waiting 10 min
+Sun 13:11 other runs still going - waiting 10 min
+Sun 13:21 other runs still going - waiting 10 min
+Sun 13:31 other runs still going - waiting 10 min
+Sun 13:41 other runs still going - waiting 10 min
+Sun 13:51 other runs still going - waiting 10 min
+Sun 14:01 other runs still going - waiting 10 min
+Sun 14:11 other runs still going - waiting 10 min
+Sun 14:21 other runs still going - waiting 10 min
+Sun 14:31 other runs still going - waiting 10 min
+Sun 14:41 other runs still going - waiting 10 min
+Sun 14:51 other runs still going - waiting 10 min
+Sun 15:01 other runs still going - waiting 10 min
+Sun 15:11 other runs still going - waiting 10 min
+=== Sun 15:21 0. BAliBASE Model A tables ===
+BAliBASE_Model_A.csv exists - skipped
+BAliBASE_Model_A_cons.csv exists - skipped
+BAliBASE_Model_B.csv exists - skipped
+BAliBASE_Model_C.csv exists - skipped
+BAliBASE_Model_D_noguid.csv exists - skipped
+BAliBASE_Model_E_noguid.csv exists - skipped
+=== Sun 15:21 1. train (10 seeds) + Model 1 A + RF A ===
+15:57 balibase_a done
+16:37 balibase_a_cons done
+17:06 balibase_d_noguid done
+17:46 balibase_e_noguid done
+18:28 balibase_c done
+18:49 balibase_b done
+19:31 balibase_merged done
+=== Sun 19:50 2. the ladder: paper metric (10 paired seeds) + family bootstrap + within-aligner Spearman ===
+
+################ L0a what do the lab's 2 GUIDANCE columns give D? (D_noguid vs D) :  balibase_d_noguid_hist  ->  balibase_d_hist
+balibase_d_hist vs balibase_d_noguid_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_d_     diff       t       p  new better
+closer_than_SoP_%                     54.576      64.746  +10.169    3.03   0.014  8/10
+closer_than_BAli-Phy_%                87.458      91.017   +3.559    3.19   0.011  7/10
+mean_batch_pearson_model               0.865       0.880   +0.015    4.92   0.001  9/10
+mean_pick_dseq                         0.204       0.198   -0.006   -5.83   0.000  10/10
+  closer than SoP, new - base (points)               9.9747   95% CI [4.5579, 14.9569]  P(new better) = 1.000
+  picked MSA d_seq, new - base (lower = better)     -0.0053   95% CI [-0.0076, -0.0031]  P(new better) = 1.000
+  per-batch Pearson, new - base                      0.0142   95% CI [0.0093, 0.0194]  P(new better) = 1.000
+balibase_d_noguid_hist vs balibase_d_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7141    0.7987   +0.0846   15.44  10/10
+spearman_prank            0.9052    0.9296   +0.0244    5.65  10/10
+spearman_muscle           0.2330    0.4153   +0.1822   11.30  10/10
+spearman_baliphy          0.4637    0.6080   +0.1443   33.23  10/10
+
+################ L0b what do they give E?               (E_noguid vs E) :  balibase_e_noguid_hist  ->  balibase_e_hist
+balibase_e_hist vs balibase_e_noguid_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_e_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     54.576      62.881   +8.305    4.63   0.001  9/10
+closer_than_BAli-Phy_%                85.932      92.203   +6.271    4.13   0.003  8/10
+mean_batch_pearson_model               0.864       0.875   +0.012    1.67   0.129  7/10
+mean_pick_dseq                         0.204       0.199   -0.005   -3.67   0.005  9/10
+  closer than SoP, new - base (points)               9.0720   95% CI [4.0025, 14.1237]  P(new better) = 1.000
+  picked MSA d_seq, new - base (lower = better)     -0.0059   95% CI [-0.0084, -0.0036]  P(new better) = 1.000
+  per-batch Pearson, new - base                      0.0100   95% CI [0.0054, 0.0150]  P(new better) = 1.000
+balibase_e_noguid_hist vs balibase_e_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.6969    0.7901   +0.0931   15.02  10/10
+spearman_prank            0.9030    0.9209   +0.0178    3.03  9/10
+spearman_muscle           0.2290    0.3883   +0.1593   17.50  10/10
+spearman_baliphy          0.4513    0.5849   +0.1336   19.72  10/10
+
+################ L0c OrthoMaM-like D vs E (no GUIDANCE)  (D_noguid vs E_noguid) :  balibase_d_noguid_hist  ->  balibase_e_noguid_hist
+balibase_e_noguid_hist vs balibase_d_noguid_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     54.576      54.576   +0.000    0.00   1.000  4/10
+closer_than_BAli-Phy_%                87.458      85.932   -1.525   -1.22   0.253  4/10
+mean_batch_pearson_model               0.865       0.864   -0.001   -0.22   0.832  5/10
+mean_pick_dseq                         0.204       0.204   +0.000    0.02   0.984  4/10
+  closer than SoP, new - base (points)               0.2020   95% CI [-4.2300, 4.6970]  P(new better) = 0.542
+  picked MSA d_seq, new - base (lower = better)      0.0003   95% CI [-0.0016, 0.0025]  P(new better) = 0.374
+  per-batch Pearson, new - base                     -0.0007   95% CI [-0.0038, 0.0026]  P(new better) = 0.337
+balibase_d_noguid_hist vs balibase_e_noguid_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7141    0.6969   -0.0172   -2.93  1/10
+spearman_prank            0.9052    0.9030   -0.0022   -0.64  4/10
+spearman_muscle           0.2330    0.2290   -0.0041   -0.31  4/10
+spearman_baliphy          0.4637    0.4513   -0.0123   -1.78  3/10
+
+################ L1 do the 12 subst SoP matter?          (D vs D-12) :  balibase_d_hist  ->  balibase_d_m12_hist
+balibase_d_m12_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_d_     diff       t       p  new better
+closer_than_SoP_%                     64.746      65.254   +0.508    0.32   0.755  6/10
+closer_than_BAli-Phy_%                91.017      92.034   +1.017    1.26   0.239  5/10
+mean_batch_pearson_model               0.880       0.881   +0.001    0.35   0.735  7/10
+mean_pick_dseq                         0.198       0.198   -0.000   -0.08   0.937  6/10
+  closer than SoP, new - base (points)               0.1199   95% CI [-3.0682, 3.2517]  P(new better) = 0.540
+  picked MSA d_seq, new - base (lower = better)     -0.0004   95% CI [-0.0018, 0.0008]  P(new better) = 0.763
+  per-batch Pearson, new - base                      0.0011   95% CI [-0.0013, 0.0035]  P(new better) = 0.811
+balibase_d_hist vs balibase_d_m12_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7993   +0.0006    0.21  4/10
+spearman_prank            0.9296    0.9338   +0.0042    1.72  8/10
+spearman_muscle           0.4153    0.4113   -0.0039   -0.68  5/10
+spearman_baliphy          0.6080    0.5999   -0.0081   -1.75  3/10
+
+################ L2 do the pairs replace those 12?       (D vs E) :  balibase_d_hist  ->  balibase_e_hist
+balibase_e_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     64.746      62.881   -1.864   -1.04   0.326  3/10
+closer_than_BAli-Phy_%                91.017      92.203   +1.186    1.41   0.191  5/10
+mean_batch_pearson_model               0.880       0.875   -0.004   -1.25   0.244  3/10
+mean_pick_dseq                         0.198       0.199   +0.000    0.36   0.727  4/10
+  closer than SoP, new - base (points)              -0.7008   95% CI [-5.3668, 3.7251]  P(new better) = 0.384
+  picked MSA d_seq, new - base (lower = better)     -0.0002   95% CI [-0.0023, 0.0020]  P(new better) = 0.587
+  per-batch Pearson, new - base                     -0.0049   95% CI [-0.0077, -0.0022]  P(new better) = 0.001
+balibase_d_hist vs balibase_e_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7901   -0.0087   -1.97  2/10
+spearman_prank            0.9296    0.9209   -0.0087   -1.77  2/10
+spearman_muscle           0.4153    0.3883   -0.0270   -3.79  1/10
+spearman_baliphy          0.6080    0.5849   -0.0231   -5.10  1/10
+
+################ L3 do the pairs replace ALL subst SoP?  (D vs A) :  balibase_d_hist  ->  balibase_a_hist
+balibase_a_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_a_     diff       t       p  new better
+closer_than_SoP_%                     64.746      60.508   -4.237   -2.44   0.037  2/10
+closer_than_BAli-Phy_%                91.017      90.339   -0.678   -0.71   0.494  4/10
+mean_batch_pearson_model               0.880       0.873   -0.006   -1.31   0.223  3/10
+mean_pick_dseq                         0.198       0.200   +0.002    1.78   0.108  2/10
+  closer than SoP, new - base (points)              -3.0240   95% CI [-7.6897, 1.4342]  P(new better) = 0.087
+  picked MSA d_seq, new - base (lower = better)      0.0012   95% CI [-0.0008, 0.0032]  P(new better) = 0.139
+  per-batch Pearson, new - base                     -0.0057   95% CI [-0.0093, -0.0023]  P(new better) = 0.002
+balibase_d_hist vs balibase_a_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7731   -0.0256   -3.76  1/10
+spearman_prank            0.9296    0.9233   -0.0063   -1.64  4/10
+spearman_muscle           0.4153    0.3831   -0.0321   -3.04  2/10
+spearman_baliphy          0.6080    0.5715   -0.0365   -6.28  0/10
+
+################ L4 the 72 combined SoP beyond the 12    (E vs A) :  balibase_e_hist  ->  balibase_a_hist
+balibase_a_hist vs balibase_e_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_e_ balibase_a_     diff       t       p  new better
+closer_than_SoP_%                     62.881      60.508   -2.373   -1.61   0.143  3/10
+closer_than_BAli-Phy_%                92.203      90.339   -1.864   -2.09   0.066  1/10
+mean_batch_pearson_model               0.875       0.873   -0.002   -0.33   0.753  4/10
+mean_pick_dseq                         0.199       0.200   +0.001    2.99   0.015  2/10
+  closer than SoP, new - base (points)              -2.3232   95% CI [-6.4405, 1.6605]  P(new better) = 0.134
+  picked MSA d_seq, new - base (lower = better)      0.0014   95% CI [0.0002, 0.0025]  P(new better) = 0.009
+  per-batch Pearson, new - base                     -0.0008   95% CI [-0.0036, 0.0021]  P(new better) = 0.289
+balibase_e_hist vs balibase_a_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7901    0.7731   -0.0169   -3.20  1/10
+spearman_prank            0.9209    0.9233   +0.0025    0.38  5/10
+spearman_muscle           0.3883    0.3831   -0.0051   -0.73  2/10
+spearman_baliphy          0.5849    0.5715   -0.0134   -1.96  3/10
+
+################ L5 do the 4 gap SoP matter?             (E vs E-4gap) :  balibase_e_hist  ->  balibase_e_unw_hist
+balibase_e_unw_hist vs balibase_e_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_e_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     62.881      64.068   +1.186    0.75   0.472  6/10
+closer_than_BAli-Phy_%                92.203      91.017   -1.186   -1.48   0.173  1/10
+mean_batch_pearson_model               0.875       0.877   +0.002    0.34   0.740  6/10
+mean_pick_dseq                         0.199       0.200   +0.001    2.12   0.063  3/10
+  closer than SoP, new - base (points)               1.0354   95% CI [-2.5254, 4.4702]  P(new better) = 0.709
+  picked MSA d_seq, new - base (lower = better)      0.0013   95% CI [0.0002, 0.0027]  P(new better) = 0.013
+  per-batch Pearson, new - base                      0.0036   95% CI [0.0008, 0.0064]  P(new better) = 0.993
+balibase_e_hist vs balibase_e_unw_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7901    0.7860   -0.0041   -1.32  5/10
+spearman_prank            0.9209    0.9235   +0.0026    0.39  4/10
+spearman_muscle           0.3883    0.3822   -0.0061   -0.93  3/10
+spearman_baliphy          0.5849    0.5830   -0.0019   -0.23  5/10
+
+################ L6a consistency in D                    (D vs D_cons) :  balibase_d_hist  ->  balibase_d_cons_hist
+balibase_d_cons_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_d_     diff       t       p  new better
+closer_than_SoP_%                     64.746      64.576   -0.169   -0.07   0.942  4/10
+closer_than_BAli-Phy_%                91.017      92.034   +1.017    1.77   0.111  6/10
+mean_batch_pearson_model               0.880       0.887   +0.007    2.36   0.043  7/10
+mean_pick_dseq                         0.198       0.198   +0.000    0.02   0.982  6/10
+  closer than SoP, new - base (points)               0.5303   95% CI [-3.5860, 4.8739]  P(new better) = 0.609
+  picked MSA d_seq, new - base (lower = better)     -0.0001   95% CI [-0.0018, 0.0015]  P(new better) = 0.571
+  per-batch Pearson, new - base                      0.0080   95% CI [0.0051, 0.0115]  P(new better) = 1.000
+balibase_d_hist vs balibase_d_cons_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.8189   +0.0202    6.32  10/10
+spearman_prank            0.9296    0.9354   +0.0058    3.13  8/10
+spearman_muscle           0.4153    0.4165   +0.0012    0.14  5/10
+spearman_baliphy          0.6080    0.6341   +0.0261    7.21  10/10
+
+################ L6b consistency in E                    (E vs E_cons) :  balibase_e_hist  ->  balibase_e_cons_hist
+balibase_e_cons_hist vs balibase_e_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_e_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     62.881      64.576   +1.695    0.62   0.551  5/10
+closer_than_BAli-Phy_%                92.203      91.356   -0.847   -0.96   0.363  3/10
+mean_batch_pearson_model               0.875       0.881   +0.006    1.18   0.269  5/10
+mean_pick_dseq                         0.199       0.198   -0.000   -0.47   0.652  6/10
+  closer than SoP, new - base (points)               1.8624   95% CI [-2.0791, 6.1174]  P(new better) = 0.819
+  picked MSA d_seq, new - base (lower = better)     -0.0002   95% CI [-0.0015, 0.0012]  P(new better) = 0.603
+  per-batch Pearson, new - base                      0.0072   95% CI [0.0045, 0.0101]  P(new better) = 1.000
+balibase_e_hist vs balibase_e_cons_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7901    0.8095   +0.0194    5.76  10/10
+spearman_prank            0.9209    0.9254   +0.0045    0.74  5/10
+spearman_muscle           0.3883    0.3908   +0.0025    0.28  4/10
+spearman_baliphy          0.5849    0.6090   +0.0240    3.63  9/10
+
+################ L6c consistency in A                    (A vs A_cons) :  balibase_a_hist  ->  balibase_a_cons_hist
+balibase_a_cons_hist vs balibase_a_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_a_ balibase_a_     diff       t       p  new better
+closer_than_SoP_%                     60.508      64.746   +4.237    2.61   0.028  7/10
+closer_than_BAli-Phy_%                90.339      90.508   +0.169    0.18   0.864  5/10
+mean_batch_pearson_model               0.873       0.881   +0.008    1.63   0.138  8/10
+mean_pick_dseq                         0.200       0.199   -0.000   -0.92   0.381  7/10
+  closer than SoP, new - base (points)               3.8005   95% CI [-0.5054, 8.1632]  P(new better) = 0.954
+  picked MSA d_seq, new - base (lower = better)     -0.0008   95% CI [-0.0022, 0.0006]  P(new better) = 0.852
+  per-batch Pearson, new - base                      0.0083   95% CI [0.0057, 0.0111]  P(new better) = 1.000
+balibase_a_hist vs balibase_a_cons_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7731    0.7984   +0.0253    4.68  9/10
+spearman_prank            0.9233    0.9162   -0.0072   -1.56  4/10
+spearman_muscle           0.3831    0.3967   +0.0136    1.33  6/10
+spearman_baliphy          0.5715    0.5885   +0.0170    2.76  8/10
+
+################ L7a with consistency: D vs E            (D_cons vs E_cons) :  balibase_d_cons_hist  ->  balibase_e_cons_hist
+balibase_e_cons_hist vs balibase_d_cons_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_e_     diff       t       p  new better
+closer_than_SoP_%                     64.576      64.576   +0.000    0.00   1.000  3/10
+closer_than_BAli-Phy_%                92.034      91.356   -0.678   -1.00   0.343  2/10
+mean_batch_pearson_model               0.887       0.881   -0.006   -2.13   0.062  3/10
+mean_pick_dseq                         0.198       0.198   +0.000    0.10   0.926  3/10
+  closer than SoP, new - base (points)               0.6313   95% CI [-3.3654, 4.6094]  P(new better) = 0.609
+  picked MSA d_seq, new - base (lower = better)     -0.0003   95% CI [-0.0024, 0.0019]  P(new better) = 0.582
+  per-batch Pearson, new - base                     -0.0056   95% CI [-0.0090, -0.0028]  P(new better) = 0.000
+balibase_d_cons_hist vs balibase_e_cons_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8189    0.8095   -0.0094   -4.82  1/10
+spearman_prank            0.9354    0.9254   -0.0100   -5.32  1/10
+spearman_muscle           0.4165    0.3908   -0.0257   -3.43  1/10
+spearman_baliphy          0.6341    0.6090   -0.0252   -4.22  2/10
+
+################ L7b with consistency: D vs A            (D_cons vs A_cons) :  balibase_d_cons_hist  ->  balibase_a_cons_hist
+balibase_a_cons_hist vs balibase_d_cons_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_a_     diff       t       p  new better
+closer_than_SoP_%                     64.576      64.746   +0.169    0.10   0.922  4/10
+closer_than_BAli-Phy_%                92.034      90.508   -1.525   -1.96   0.081  1/10
+mean_batch_pearson_model               0.887       0.881   -0.006   -1.97   0.081  2/10
+mean_pick_dseq                         0.198       0.199   +0.001    1.04   0.325  3/10
+  closer than SoP, new - base (points)               0.2462   95% CI [-3.8134, 4.3501]  P(new better) = 0.548
+  picked MSA d_seq, new - base (lower = better)      0.0005   95% CI [-0.0018, 0.0028]  P(new better) = 0.334
+  per-batch Pearson, new - base                     -0.0054   95% CI [-0.0086, -0.0019]  P(new better) = 0.003
+balibase_d_cons_hist vs balibase_a_cons_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.8189    0.7984   -0.0205  -12.37  0/10
+spearman_prank            0.9354    0.9162   -0.0193   -6.35  0/10
+spearman_muscle           0.4165    0.3967   -0.0197   -3.24  2/10
+spearman_baliphy          0.6341    0.5885   -0.0457   -6.46  0/10
+
+################ L8 adding the pairs to D               (D vs Merged) :  balibase_d_hist  ->  balibase_merged_hist
+balibase_merged_hist vs balibase_d_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_d_ balibase_me     diff       t       p  new better
+closer_than_SoP_%                     64.746      62.712   -2.034   -1.09   0.305  2/10
+closer_than_BAli-Phy_%                91.017      91.356   +0.339    0.36   0.726  5/10
+mean_batch_pearson_model               0.880       0.877   -0.002   -0.44   0.667  6/10
+mean_pick_dseq                         0.198       0.199   +0.001    1.18   0.268  1/10
+  closer than SoP, new - base (points)               0.1073   95% CI [-4.3562, 5.0316]  P(new better) = 0.520
+  picked MSA d_seq, new - base (lower = better)      0.0008   95% CI [-0.0015, 0.0032]  P(new better) = 0.273
+  per-batch Pearson, new - base                     -0.0028   95% CI [-0.0055, -0.0001]  P(new better) = 0.020
+balibase_d_hist vs balibase_merged_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7864   -0.0123   -2.59  1/10
+spearman_prank            0.9296    0.9200   -0.0096   -2.37  2/10
+spearman_muscle           0.4153    0.3803   -0.0350   -4.82  1/10
+spearman_baliphy          0.6080    0.5828   -0.0252   -3.31  1/10
+
+################ L9 the 210 amino-acid pairs in A        (A vs B) :  balibase_a_hist  ->  balibase_b_hist
+balibase_b_hist vs balibase_a_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_a_ balibase_b_     diff       t       p  new better
+closer_than_SoP_%                     60.508      65.424   +4.915    2.29   0.048  8/10
+closer_than_BAli-Phy_%                90.339      91.695   +1.356    1.63   0.137  6/10
+mean_batch_pearson_model               0.873       0.885   +0.012    2.13   0.062  6/10
+mean_pick_dseq                         0.200       0.199   -0.001   -0.90   0.394  8/10
+  closer than SoP, new - base (points)               5.0442   95% CI [0.7449, 9.2367]  P(new better) = 0.989
+  picked MSA d_seq, new - base (lower = better)     -0.0013   95% CI [-0.0026, 0.0001]  P(new better) = 0.969
+  per-batch Pearson, new - base                      0.0123   95% CI [0.0089, 0.0154]  P(new better) = 1.000
+balibase_a_hist vs balibase_b_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7731    0.7862   +0.0131    3.35  8/10
+spearman_prank            0.9233    0.9345   +0.0112    5.92  10/10
+spearman_muscle           0.3831    0.4109   +0.0278    2.73  9/10
+spearman_baliphy          0.5715    0.5856   +0.0140    1.87  7/10
+
+################ L10 the 4 gap SoP in A                  (A vs C) :  balibase_a_hist  ->  balibase_c_hist
+balibase_c_hist vs balibase_a_hist  (paired, 10 common seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345])
+metric                           balibase_a_ balibase_c_     diff       t       p  new better
+closer_than_SoP_%                     60.508      61.356   +0.847    0.52   0.618  5/10
+closer_than_BAli-Phy_%                90.339      89.661   -0.678   -1.18   0.269  2/10
+mean_batch_pearson_model               0.873       0.876   +0.002    0.47   0.647  4/10
+mean_pick_dseq                         0.200       0.200   +0.000    0.79   0.450  3/10
+  closer than SoP, new - base (points)               0.2336   95% CI [-3.9522, 4.4320]  P(new better) = 0.555
+  picked MSA d_seq, new - base (lower = better)      0.0008   95% CI [-0.0004, 0.0022]  P(new better) = 0.114
+  per-batch Pearson, new - base                      0.0013   95% CI [-0.0045, 0.0059]  P(new better) = 0.689
+balibase_a_hist vs balibase_c_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7731    0.7742   +0.0011    0.20  4/10
+spearman_prank            0.9233    0.9158   -0.0075   -1.50  3/10
+spearman_muscle           0.3831    0.3680   -0.0151   -2.12  2/10
+spearman_baliphy          0.5715    0.5611   -0.0104   -1.16  4/10
+
+################ L11 Model 1: D vs A
+balibase_a_model1_hist vs balibase_d_model1_hist  (paired, 5 common seeds: [1, 2, 3, 4, 12345])
+metric                           balibase_d_ balibase_a_     diff       t       p  new better
+closer_than_SoP_%                     55.932      50.847   -5.085   -1.43   0.226  2/5
+model1_outperformed_SoP_%             83.051      73.220   -9.831   -4.53   0.011  0/5
+mean_batch_pearson_model               0.932       0.929   -0.003   -0.85   0.443  2/5
+mean_pick_dseq                         0.204       0.210   +0.006    1.86   0.136  1/5
+
+--- RF test per-batch r (D, E, E-LearnedSoP from night 27; A now) ---
+-> RF avg per-batch r  train=0.9569  val=0.9137  test=0.9294  top50 test=45.8  (0.8 min)
+-> RF avg per-batch r  train=0.9534  val=0.9159  test=0.9408  top50 test=40.7  (0.9 min)
+-> RF avg per-batch r  train=0.9548  val=0.9338  test=0.9275  top50 test=32.2  (0.8 min)
+-> RF avg per-batch r  train=0.9583  val=0.9129  test=0.9287  top50 test=42.4  (2.4 min)
+-> RF avg per-batch r  train=0.9550  val=0.9166  test=0.9400  top50 test=40.7  (2.3 min)
+-> RF avg per-batch r  train=0.9562  val=0.9338  test=0.9273  top50 test=37.3  (2.3 min)
+-> RF avg per-batch r  train=0.9575  val=0.9230  test=0.9251  top50 test=40.7  (1.9 min)
+-> RF avg per-batch r  train=0.9536  val=0.9183  test=0.9361  top50 test=40.7  (1.8 min)
+-> RF avg per-batch r  train=0.9551  val=0.9346  test=0.9260  top50 test=32.2  (1.8 min)
+=== Sun 19:55 all done ===

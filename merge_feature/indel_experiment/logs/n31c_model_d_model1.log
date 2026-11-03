@@ -1,0 +1,58 @@
+model_d seed 12345: already done, skipping
+model_d seed 1: already done, skipping
+model_d seed 2: already done, skipping
+model_d seed 3: already done, skipping
+model_d seed 4: already done, skipping
+
+============================================================
+model_d [model1] - overfitting check - random_state=5
+============================================================
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+-> avg per-batch r  train=0.9160  val=0.9110  test=0.9156  | epochs 19 (best 14)
+
+============================================================
+model_d [model1] - overfitting check - random_state=6
+============================================================
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.9212  val=0.9246  test=0.9205  | epochs 12 (best 7)
+
+============================================================
+model_d [model1] - overfitting check - random_state=7
+============================================================
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+-> avg per-batch r  train=0.9140  val=0.9059  test=0.9151  | epochs 19 (best 14)
+
+============================================================
+model_d [model1] - overfitting check - random_state=8
+============================================================
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9155  val=0.9076  test=0.9139  | epochs 13 (best 8)
+
+============================================================
+model_d [model1] - overfitting check - random_state=9
+============================================================
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9303  val=0.9257  test=0.9290  | epochs 13 (best 8)
+
+Saved to results/model_d_model1_hist.json

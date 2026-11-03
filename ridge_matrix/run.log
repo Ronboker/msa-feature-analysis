@@ -1,0 +1,12 @@
+loaded 544,637 rows, 340 families, 5s
+pairs (210 aa + 21 gap) + go/ge                       alpha=0.01  CV R2=0.7424  within-family Spearman=0.8609 [8s]
+BLOSUM62 SoP (match+mismatch) + gap pairs + go/ge     alpha=0.01  CV R2=0.7410  within-family Spearman=0.8621 [8s]
+PAM250 SoP (match+mismatch) + gap pairs + go/ge       alpha=0.01  CV R2=0.7405  within-family Spearman=0.8624 [8s]
+gap pairs + go/ge only (no substitution info)         alpha=0.01  CV R2=0.5868  within-family Spearman=0.7963 [8s]
+raw BLOSUM62 SoP score alone (no fitting)             within-family Spearman=-0.1403
+learned matrix vs BLOSUM62: Pearson=0.333  Spearman=0.142  (210 entries)
+learned matrix vs PAM250: Pearson=0.265  Spearman=0.215  (210 entries)
+learned matrix: mean diagonal (same aa) = 1.795, mean off-diagonal = -0.094
+bootstrap (50x over families) Pearson vs BLOSUM62: mean=0.292  2.5-97.5%=[0.199, 0.367]
+go/ge scores (higher = better): sp_go=-8.858, sp_ge=1.590
+done in 9s

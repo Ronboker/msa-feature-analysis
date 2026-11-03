@@ -1,0 +1,21 @@
+{
+ "name": "model_a",
+ "best_trial": 14,
+ "best_val_loss": 0.018983127549290657,
+ "default_trial_val_loss": 0.024950677528977394,
+ "n_trials": 26,
+ "hp": {
+  "neurons": [
+   256,
+   64,
+   256,
+   32
+  ],
+  "dropout_rate": 0.1422797275863134,
+  "learning_rate": 0.0006170869798469897,
+  "batch_size": 256,
+  "regularizer_name": "l1",
+  "l1": 1.2061422709478222e-07,
+  "l2": 0.0
+ }
+}

@@ -1,0 +1,16 @@
+
+============================================================
+baseline_only - Random Forest - random_state=12345
+============================================================
+-> RF avg per-batch r  train=0.9644  val=0.9500  test=0.9564  top50 test=75.0  (1.0 min)
+
+============================================================
+baseline_only - Random Forest - random_state=1
+============================================================
+-> RF avg per-batch r  train=0.9630  val=0.9537  test=0.9619  top50 test=63.2  (1.0 min)
+
+============================================================
+baseline_only - Random Forest - random_state=2
+============================================================
+-> RF avg per-batch r  train=0.9622  val=0.9584  test=0.9600  top50 test=61.8  (1.0 min)
+Saved to results/baseline_only_rf.json

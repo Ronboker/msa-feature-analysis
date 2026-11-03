@@ -1,0 +1,120 @@
+=== Fri 22:51 BAliBASE without SoP: training ===
+23:15 balibase_c_gap21 done
+23:45 balibase_b_noguid done
+00:09 balibase_c_gap21_noguid done
+=== Sat 00:09 comparisons (family bootstrap, 2,000 resamples) ===
+--- balibase_d_hist balibase_b_hist ---
+balibase_d_hist vs balibase_b_hist: seeds ['1', '12345', '2', '3', '4', '5', '6', '7', '8', '9'], 590 test batches, 264 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         63.7626   95% CI [58.2304, 68.7374]
+  closer than SoP, % (new)                          65.7828   95% CI [60.4039, 71.0545]
+  closer than SoP, new - base (points)               2.0202   95% CI [-2.3804, 6.3699]  P(new better) = 0.811
+  picked MSA d_seq, new - base (lower = better)     -0.0001   95% CI [-0.0018, 0.0015]  P(new better) = 0.558
+  per-batch Pearson, new - base                      0.0067   95% CI [0.0032, 0.0101]  P(new better) = 1.000
+--- balibase_d_hist balibase_c_gap21_hist ---
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/family_bootstrap.py", line 23, in <module>
+    fam = d.groupby("fam").mean(numeric_only=True)        # one value per family (averaged over the seeds it was tested in)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'fam'
+--- balibase_b_hist balibase_c_gap21_hist ---
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/family_bootstrap.py", line 23, in <module>
+    fam = d.groupby("fam").mean(numeric_only=True)        # one value per family (averaged over the seeds it was tested in)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'fam'
+--- balibase_d_noguid_hist balibase_b_noguid_hist ---
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/family_bootstrap.py", line 23, in <module>
+    fam = d.groupby("fam").mean(numeric_only=True)        # one value per family (averaged over the seeds it was tested in)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'fam'
+--- balibase_d_noguid_hist balibase_c_gap21_noguid_hist ---
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/family_bootstrap.py", line 23, in <module>
+    fam = d.groupby("fam").mean(numeric_only=True)        # one value per family (averaged over the seeds it was tested in)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'fam'
+--- balibase_b_noguid_hist balibase_c_gap21_noguid_hist ---
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/family_bootstrap.py", line 23, in <module>
+    fam = d.groupby("fam").mean(numeric_only=True)        # one value per family (averaged over the seeds it was tested in)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/frame.py", line 9210, in groupby
+    return DataFrameGroupBy(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/groupby.py", line 1331, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'fam'
+--- within-aligner ranking (MAFFT / PRANK / Muscle / BAli-Phy) ---
+balibase_d_hist vs balibase_c_gap21_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7987    0.7872   -0.0115   -2.86  2/10
+spearman_prank            0.9296    0.9311   +0.0015    0.45  5/10
+spearman_muscle           0.4153    0.4007   -0.0146   -2.80  3/10
+spearman_baliphy          0.6080    0.5640   -0.0440   -3.91  0/10
+closer_mafft             46.1017   45.5932   -0.5085   -0.22  5/10
+closer_prank             29.4915   34.4068   +4.9153    3.58  8/10
+closer_muscle            58.8136   56.4407   -2.3729   -1.87  2/10
+closer_baliphy           46.9492   50.0000   +3.0508    1.77  5/10
+closer_all               64.7458   63.2203   -1.5254   -0.72  4/10
+dseq_pick_mafft           0.2387    0.2402   +0.0015    1.91  2/10
+dseq_pick_prank           0.2800    0.2797   -0.0003   -0.38  6/10
+dseq_pick_muscle          0.1981    0.1995   +0.0014    2.62  3/10
+dseq_pick_baliphy         0.2440    0.2464   +0.0023    1.21  3/10
+dseq_pick_all             0.1983    0.1991   +0.0009    0.88  2/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+balibase_d_noguid_hist vs balibase_c_gap21_noguid_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7141    0.6277   -0.0864  -24.18  0/10
+spearman_prank            0.9052    0.9026   -0.0027   -0.45  5/10
+spearman_muscle           0.2330    0.1879   -0.0451   -4.45  1/10
+spearman_baliphy          0.4637    0.3815   -0.0822  -13.25  0/10
+closer_mafft             33.3898   29.4915   -3.8983   -1.79  2/10
+closer_prank             20.1695   25.0847   +4.9153    3.42  9/10
+closer_muscle            43.8983   43.7288   -0.1695   -0.05  5/10
+closer_baliphy           36.4407   36.2712   -0.1695   -0.05  4/10
+closer_all               54.5763   53.7288   -0.8475   -0.28  3/10
+dseq_pick_mafft           0.2475    0.2525   +0.0050    4.09  1/10
+dseq_pick_prank           0.2842    0.2872   +0.0030    3.37  1/10
+dseq_pick_muscle          0.2025    0.2039   +0.0014    1.57  3/10
+dseq_pick_baliphy         0.2476    0.2624   +0.0148    2.05  0/10
+dseq_pick_all             0.2041    0.2055   +0.0014    1.09  3/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+balibase_d_noguid_hist vs balibase_b_noguid_hist: 10 paired seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 12345], 59 test MSA-batches per seed
+metric                      base       new      diff       t  new better
+spearman_mafft            0.7141    0.6364   -0.0777  -20.75  0/10
+spearman_prank            0.9052    0.9062   +0.0010    0.17  5/10
+spearman_muscle           0.2330    0.2262   -0.0069   -0.56  4/10
+spearman_baliphy          0.4637    0.4235   -0.0402   -5.44  0/10
+closer_mafft             33.3898   31.5254   -1.8644   -0.79  5/10
+closer_prank             20.1695   21.6949   +1.5254    1.20  5/10
+closer_muscle            43.8983   46.4407   +2.5424    1.16  5/10
+closer_baliphy           36.4407   36.4407   -0.0000   -0.00  4/10
+closer_all               54.5763   56.7797   +2.2034    1.13  4/10
+dseq_pick_mafft           0.2475    0.2540   +0.0065    6.39  0/10
+dseq_pick_prank           0.2842    0.2871   +0.0029    3.39  2/10
+dseq_pick_muscle          0.2025    0.2029   +0.0004    0.58  2/10
+dseq_pick_baliphy         0.2476    0.2575   +0.0099    2.18  1/10
+dseq_pick_all             0.2041    0.2040   -0.0001   -0.07  6/10
+spearman = within-aligner ranking (higher better); closer = % batches pick closer than SoP pick (higher better); dseq_pick = distance of the picked MSA (lower better)
+=== Sat 00:09 all done ===

@@ -1,0 +1,24 @@
+=== 23:00 quick test model_e_dayhoff ===
+-> avg per-batch r  train=0.9521  val=0.9425  test=0.9527  | epochs 3 (best 3)
+=== 23:02 quick test model_e_210 ===
+-> avg per-batch r  train=0.9547  val=0.9422  test=0.9491  | epochs 3 (best 2)
+=== 23:04 quick test model_e_learned ===
+-> avg per-batch r  train=0.9470  val=0.9373  test=0.9438  | epochs 3 (best 1)
+=== 23:07 quick test model_e_lasso ===
+-> avg per-batch r  train=0.9505  val=0.9396  test=0.9487  | epochs 3 (best 1)
+=== 23:09 quick test model_e_l1input ===
+-> avg per-batch r  train=0.9239  val=0.9160  test=0.9252  | epochs 3 (best 1)
+=== 23:12 baselines: Model D and Model E on 5 seeds ===
+=== 23:44 model_e_dayhoff (5 seeds) ===
+-> avg per-batch r  train=0.9552  val=0.9447  test=0.9537  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9575  val=0.9504  test=0.9591  | epochs 33 (best 28)
+-> avg per-batch r  train=0.9520  val=0.9549  test=0.9558  | epochs 12 (best 7)
+-> avg per-batch r  train=0.9518  val=0.9480  test=0.9479  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9569  val=0.9522  test=0.9459  | epochs 15 (best 10)
+=== 00:16 model_e_210 (5 seeds) ===
+-> avg per-batch r  train=0.9507  val=0.9396  test=0.9462  | epochs 12 (best 7)
+-> avg per-batch r  train=0.9509  val=0.9440  test=0.9517  | epochs 11 (best 6)
+-> avg per-batch r  train=0.9497  val=0.9494  test=0.9521  | epochs 6 (best 1)
+-> avg per-batch r  train=0.9599  val=0.9504  test=0.9522  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9590  val=0.9496  test=0.9461  | epochs 18 (best 13)
+=== 01:00 model_e_learned (5 seeds) ===

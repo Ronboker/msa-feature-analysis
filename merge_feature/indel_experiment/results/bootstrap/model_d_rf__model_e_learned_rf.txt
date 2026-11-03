@@ -1,0 +1,6 @@
+model_d_rf vs model_e_learned_rf: seeds ['1', '12345', '2'], 204 test batches, 168 distinct families, 2000 family resamples
+  closer than SoP, % (base)                         81.2500   95% CI [75.2976, 86.6071]
+  closer than SoP, % (new)                          81.2500   95% CI [75.0000, 86.6071]
+  closer than SoP, new - base (points)               0.0000   95% CI [-3.2738, 3.2738]  P(new better) = 0.460
+  picked MSA d_seq, new - base (lower = better)      0.0002   95% CI [-0.0004, 0.0007]  P(new better) = 0.304
+  per-batch Pearson, new - base                     -0.0006   95% CI [-0.0013, 0.0001]  P(new better) = 0.049

@@ -1,0 +1,27 @@
+data,tag,seeds,success_rate,chosen_dseq,pearson
+"Simulated, run set 1",model_d,10,81.8,0.0322,0.8005
+"Simulated, run set 1",model_d_nosubst,10,82.1,0.0327,0.8009
+"Simulated, run set 1",model_d_subst2pairs,10,82.4,0.0322,0.8042
+"Simulated, run set 1",model_d_unw2pairs,10,82.1,0.0321,0.8038
+"Simulated, run set 1",model_a,10,82.1,0.0326,0.7981
+"Simulated, run set 2",model_d_hist,10,82.5,0.032,0.8039
+"Simulated, run set 2",model_d_subst2pairs_hist,10,83.2,0.032,0.8037
+"Simulated, run set 2",model_e_learned_hist,10,84.4,0.0319,0.8016
+"Simulated, run set 2",model_d_cons_hist,10,86.0,0.0308,0.8073
+"Simulated, run set 2",model_e_cons_hist,10,82.8,0.0313,0.8063
+Empirical,balibase_d_hist,10,64.7,0.1983,0.8795
+Empirical,balibase_d_m12_hist,10,65.3,0.1982,0.8806
+Empirical,balibase_e_hist,10,62.9,0.1986,0.8753
+Empirical,balibase_e_gap21_hist,10,65.6,0.1985,0.8796
+Empirical,balibase_e_learned_hist,10,64.6,0.1993,0.8807
+Empirical,balibase_a_hist,10,60.5,0.1998,0.8734
+Empirical,balibase_b_hist,10,65.4,0.1991,0.8855
+Empirical,balibase_c_hist,10,61.4,0.2002,0.8755
+Empirical,balibase_c_gap21_hist,10,63.2,0.1991,0.8769
+Empirical,balibase_merged_hist,10,62.7,0.1994,0.8771
+Empirical,balibase_d_cons_hist,10,64.6,0.1983,0.8869
+Empirical,balibase_e_cons_hist,10,64.6,0.1984,0.8813
+Empirical,balibase_d_noguid_hist,10,54.6,0.2041,0.8646
+Empirical,balibase_e_noguid_hist,10,54.6,0.2041,0.8635
+Empirical,balibase_b_noguid_hist,10,56.8,0.204,0.8664
+Empirical,balibase_c_gap21_noguid_hist,10,53.7,0.2055,0.8659

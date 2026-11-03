@@ -1,0 +1,29 @@
+
+============================================================
+model_c [model1] - overfitting check - random_state=12345
+============================================================
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.8859  val=0.8821  test=0.8834  | epochs 12 (best 7)
+
+============================================================
+model_c [model1] - overfitting check - random_state=1
+============================================================
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9019  val=0.8866  test=0.8773  | epochs 14 (best 9)
+
+============================================================
+model_c [model1] - overfitting check - random_state=2
+============================================================
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.9101  val=0.9038  test=0.8872  | epochs 10 (best 5)
+
+Saved to results/model_c_model1_hist.json

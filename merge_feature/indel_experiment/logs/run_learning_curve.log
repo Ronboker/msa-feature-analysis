@@ -1,0 +1,48 @@
+=== 19:17 quick test ===
+-> avg per-batch r  train=0.9526  val=0.9423  test=0.9483  | epochs 3 (best 2)
+=== 19:18 model_d on 0.25 of the training families ===
+-> avg per-batch r  train=0.9633  val=0.9450  test=0.9522  | epochs 25 (best 20)
+-> avg per-batch r  train=0.9564  val=0.9490  test=0.9562  | epochs 14 (best 9)
+-> avg per-batch r  train=0.9628  val=0.9551  test=0.9569  | epochs 33 (best 28)
+=== 19:25 model_a on 0.25 of the training families ===
+-> avg per-batch r  train=0.9617  val=0.9296  test=0.9390  | epochs 19 (best 14)
+-> avg per-batch r  train=0.9543  val=0.9368  test=0.9381  | epochs 16 (best 11)
+-> avg per-batch r  train=0.9689  val=0.9446  test=0.9460  | epochs 27 (best 22)
+=== 19:34 model_d on 0.5 of the training families ===
+-> avg per-batch r  train=0.9621  val=0.9495  test=0.9558  | epochs 27 (best 22)
+-> avg per-batch r  train=0.9611  val=0.9531  test=0.9600  | epochs 26 (best 21)
+-> avg per-batch r  train=0.9572  val=0.9567  test=0.9582  | epochs 25 (best 20)
+=== 19:47 model_a on 0.5 of the training families ===
+-> avg per-batch r  train=0.9615  val=0.9371  test=0.9470  | epochs 18 (best 13)
+-> avg per-batch r  train=0.9584  val=0.9413  test=0.9450  | epochs 17 (best 12)
+-> avg per-batch r  train=0.9583  val=0.9469  test=0.9480  | epochs 23 (best 18)
+=== 20:00 model_d on 0.75 of the training families ===
+-> avg per-batch r  train=0.9560  val=0.9478  test=0.9566  | epochs 23 (best 18)
+-> avg per-batch r  train=0.9581  val=0.9526  test=0.9590  | epochs 34 (best 29)
+-> avg per-batch r  train=0.9521  val=0.9563  test=0.9572  | epochs 21 (best 16)
+=== 20:20 model_a on 0.75 of the training families ===
+-> avg per-batch r  train=0.9504  val=0.9363  test=0.9437  | epochs 15 (best 10)
+-> avg per-batch r  train=0.9627  val=0.9431  test=0.9495  | epochs 25 (best 20)
+-> avg per-batch r  train=0.9578  val=0.9500  test=0.9509  | epochs 21 (best 16)
+=== 20:43 learning curve ===
+Learning curve - per-batch Pearson (Model 2), mean over seeds
+  model  pct  n_families  train  validation   test  test_sd    gap  top50_test  seeds
+Model A   25        54.0 0.9617      0.9370 0.9410   0.0043 0.0247     62.2549      3
+Model A   50       108.0 0.9594      0.9418 0.9467   0.0015 0.0177     62.7451      3
+Model A   75       163.0 0.9570      0.9432 0.9480   0.0038 0.0138     67.1569      3
+Model A  100       217.0 0.9540      0.9415 0.9475   0.0025 0.0125     68.6275      3
+Model D   25        54.0 0.9608      0.9497 0.9551   0.0025 0.0111     67.6471      3
+Model D   50       108.0 0.9601      0.9531 0.9580   0.0021 0.0070     66.1765      3
+Model D   75       163.0 0.9554      0.9523 0.9576   0.0013 0.0031     65.6863      3
+Model D  100       217.0 0.9559      0.9528 0.9579   0.0019 0.0031     62.2549      3
+
+Fit  score(n) = a - b/n  and extrapolation (rough):
+  Model D  test : limit (infinite data) 0.9591 | 1x (217 fam): 0.9582, 1.5x (325 fam): 0.9585, 2x (434 fam): 0.9586, 3x (651 fam): 0.9588
+  Model D  gap  : limit (infinite data) 0.0004 | 1x (217 fam): 0.0031, 1.5x (325 fam): 0.0022, 2x (434 fam): 0.0017, 3x (651 fam): 0.0013
+  Model A  test : limit (infinite data) 0.9507 | 1x (217 fam): 0.9483, 1.5x (325 fam): 0.9491, 2x (434 fam): 0.9495, 3x (651 fam): 0.9499
+  Model A  gap  : limit (infinite data) 0.0088 | 1x (217 fam): 0.0128, 1.5x (325 fam): 0.0114, 2x (434 fam): 0.0108, 3x (651 fam): 0.0101
+
+  gap Model D - Model A on test: now 0.0098, at 2x 0.0091, infinite data 0.0084
+  -> even with unlimited data the fit keeps Model A below Model D (missing information, not data)
+written: results/learning_curve.csv, results/learning_curve.png
+=== 20:43 all done ===

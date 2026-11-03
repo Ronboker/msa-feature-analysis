@@ -1,0 +1,13 @@
+Stage 1 = model_d_cons_hist chooses the aligner; stage 2 = within-aligner model picks the MSA.
+5 paired seeds [1, 2, 3, 4, 12345]; 68 test MSA-batches per seed; ~1602 MSAs per batch
+  SoP pick d_seq 0.0565   best possible d_seq 0.0257
+  normal Model 2:  d_seq 0.0298   closer than SoP 83.5%
+  pipeline A [model_d_cons_wa_hist]:  d_seq 0.0298   closer than SoP 80.0%
+  pipeline B [model_d_cons_wa_{al}only_hist]:  d_seq 0.0300   closer than SoP 82.6%
+paired t-tests over seeds (d_seq: lower better; closer: higher better)
+  pipeline A vs normal         dseq    diff -0.0000  t= -0.19  better 3/5
+  pipeline A vs normal         closer  diff -3.5294  t= -3.54  better 0/5
+  pipeline B vs normal         dseq    diff +0.0002  t=  1.13  better 1/5
+  pipeline B vs normal         closer  diff -0.8824  t= -2.45  better 0/5
+  pipeline B vs A              dseq    diff +0.0002  t=  1.06  better 2/5
+  pipeline B vs A              closer  diff +2.6471  t=  2.09  better 4/5

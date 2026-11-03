@@ -1,0 +1,32 @@
+tuned hyper-parameters: {'neurons': [256, 64, 256, 32], 'dropout_rate': 0.1422797275863134, 'learning_rate': 0.0006170869798469897, 'batch_size': 256, 'regularizer_name': 'l1', 'l1': 1.2061422709478222e-07, 'l2': 0.0}
+
+============================================================
+model_a [model2] - overfitting check - random_state=12345
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0003085435018874705.
+-> avg per-batch r  train=0.9497  val=0.9354  test=0.9433  | epochs 9 (best 4)
+
+============================================================
+model_a [model2] - overfitting check - random_state=1
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0003085435018874705.
+-> avg per-batch r  train=0.9434  val=0.9362  test=0.9413  | epochs 10 (best 5)
+
+============================================================
+model_a [model2] - overfitting check - random_state=2
+============================================================
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0003085435018874705.
+
+Epoch 14: ReduceLROnPlateau reducing learning rate to 0.00015427175094373524.
+-> avg per-batch r  train=0.9600  val=0.9511  test=0.9525  | epochs 16 (best 11)
+
+Saved to results/model_a_tuned_hist.json

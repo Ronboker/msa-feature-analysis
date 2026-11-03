@@ -1,0 +1,21 @@
+,mafft,prank,muscle,baliphy
+single: cons_column,0.408,0.626,0.177,0.488
+single: cons_respair,0.853,0.354,0.509,0.35
+single: cons_respair_gap,0.843,0.884,0.306,0.645
+single: sp_BLOSUM62_GO_-10_GE_-0.5,0.734,0.781,0.473,0.391
+single: sp_BLOSUM62_GO_-6_GE_-0.2,0.873,0.819,0.633,0.41
+pick closer than SoP %: cons_column,27.273,27.273,9.091,90.909
+pick closer than SoP %: cons_respair,40.909,22.727,31.818,72.727
+pick closer than SoP %: cons_respair_gap,31.818,50.0,9.091,90.909
+pick closer than SoP %: sp_BLOSUM62_GO_-6_GE_-0.2,18.182,40.909,31.818,22.727
+ranking from 100 only: cons_column,0.393,0.632,0.163,0.453
+ranking from 100 only: cons_respair,0.837,0.347,0.488,0.329
+ranking from 100 only: cons_respair_gap,0.831,0.875,0.293,0.614
+stability rho(100 vs 400): cons_column,0.983,0.99,0.99,0.995
+stability rho(100 vs 400): cons_respair,0.991,0.987,0.991,0.995
+stability rho(100 vs 400): cons_respair_gap,0.992,0.993,0.988,0.992
+Ridge: Model D (153),0.92,0.89,0.799,0.476
+Ridge: Model D + consistency,0.939,0.936,0.798,0.651
+Ridge: Model E (372),0.908,0.877,0.751,0.453
+Ridge: Model E + consistency,0.931,0.928,0.749,0.626
+Ridge: consistency only (3),0.863,0.909,0.548,0.654

@@ -1,0 +1,19 @@
+5-seed screen, BAli-Phy Spearman (higher = better ranking inside BAli-Phy)
+  baliphyonly  usual loss            0.6668  (5 seeds)
+  baliphyonly  weighted_ranknet       0.6572  diff -0.0096  better 0/5
+  baliphyonly  hybrid_weighted_ranknet 0.6574  diff -0.0095  better 0/5
+  baliphyonly  mixrank0.05            0.6640  diff -0.0028  better 2/5
+  baliphyonly  mixrank0.2             0.6658  diff -0.0010  better 2/5
+  baliphyonly  -> no variant beats the usual loss, nothing to extend
+  normal       usual loss            0.6243  (5 seeds)
+  normal       weighted_ranknet       0.6502  diff +0.0259  better 4/5
+  normal       hybrid_weighted_ranknet 0.6502  diff +0.0259  better 5/5
+  normal       mixrank0.05            0.6402  diff +0.0159  better 4/5
+  normal       mixrank0.2             0.6194  diff -0.0049  better 3/5
+  wa           usual loss            0.6186  (5 seeds)
+  wa           weighted_ranknet       0.6029  diff -0.0158  better 1/5
+  wa           hybrid_weighted_ranknet 0.5993  diff -0.0194  better 0/5
+  wa           mixrank0.05            0.6197  diff +0.0011  better 2/5
+  wa           mixrank0.2             0.6164  diff -0.0023  better 2/5
+  wa           -> no variant beats the usual loss, nothing to extend
+WINNER|normal|model_d_cons_hist|model_d_cons_hybrid_weighted_ranknet_hist|| --loss hybrid_weighted_ranknet_loss

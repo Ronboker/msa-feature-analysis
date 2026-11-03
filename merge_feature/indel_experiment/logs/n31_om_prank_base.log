@@ -1,0 +1,78 @@
+Traceback (most recent call last):
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/merge_feature/indel_experiment/run_history.py", line 40, in <module>
+    from dl_model.pipeline.experiment import RegressionExperiment
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/pipeline/experiment.py", line 12, in <module>
+    from dl_model.modeling.model_train import Trainer
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/modeling/model_train.py", line 17, in <module>
+    from dl_model.batching.batch_generator import BatchGenerator
+  File "/Users/ronboker/Desktop/Computer science/cs-programs/lab/LAB1/sp_alternative/dl_model/batching/batch_generator.py", line 1, in <module>
+    from keras.api.utils import Sequence
+ModuleNotFoundError: No module named 'keras.api'
+
+============================================================
+model_d_cons [model2] - overfitting check - random_state=5
+============================================================
+--aligner prank: 136000 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 11: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 18: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+
+Epoch 24: ReduceLROnPlateau reducing learning rate to 0.00013749999925494194.
+
+Epoch 30: ReduceLROnPlateau reducing learning rate to 6.874999962747097e-05.
+-> avg per-batch r  train=0.9580  val=0.9641  test=0.9586  | epochs 32 (best 27)
+
+============================================================
+model_d_cons [model2] - overfitting check - random_state=6
+============================================================
+--aligner prank: 136000 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9577  val=0.9602  test=0.9480  | epochs 17 (best 12)
+
+============================================================
+model_d_cons [model2] - overfitting check - random_state=7
+============================================================
+--aligner prank: 136000 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+-> avg per-batch r  train=0.9591  val=0.9526  test=0.9578  | epochs 18 (best 13)
+
+============================================================
+model_d_cons [model2] - overfitting check - random_state=8
+============================================================
+--aligner prank: 136000 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005499999970197678.
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 0.0002749999985098839.
+-> avg per-batch r  train=0.9603  val=0.9411  test=0.9537  | epochs 21 (best 16)
+
+============================================================
+model_d_cons [model2] - overfitting check - random_state=9
+============================================================
+--aligner prank: 136000 of 544637 MSAs, 340 families
+/opt/homebrew/Caskroom/miniforge/base/envs/dl_model_env/lib/python3.10/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:122: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 0.0010999999940395355.
+-> avg per-batch r  train=0.9568  val=0.9528  test=0.9616  | epochs 9 (best 4)
+
+Saved to results/model_d_cons_wa_prankonly_hist.json
