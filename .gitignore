@@ -50,3 +50,4 @@ __pycache__/
 /analysis/02_feature_selection/cluster_sbfe/sp_alternative/
 /analysis/02_feature_selection/cluster_sbfe/logs/
 /data/_to_delete/
+/merge_feature/indel_experiment/results/_bak_*/
