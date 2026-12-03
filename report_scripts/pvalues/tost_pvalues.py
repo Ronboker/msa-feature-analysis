@@ -16,8 +16,8 @@ P = Path("results/paper_metrics"); B = 2000
 PAIRS = [
     ("Sim: E vs D", "model_d_hist", "model_d_subst2pairs_hist"),
     ("Sim: E-LearnedSoP vs D", "model_d_hist", "model_e_learned_hist"),
-    ("Sim: D-12 vs D", "model_d", "model_d_nosubst"),
-    ("Emp: D-12 vs D", "balibase_d_hist", "balibase_d_m12_hist"),
+    ("Sim: D-NoSubSoP vs D", "model_d", "model_d_nosubst"),
+    ("Emp: D-NoSubSoP vs D", "balibase_d_hist", "balibase_d_m12_hist"),
     ("Emp: E vs D", "balibase_d_hist", "balibase_e_hist"),
     ("Emp: E_gap21 vs D", "balibase_d_hist", "balibase_e_gap21_hist"),
     ("Emp: B vs D", "balibase_d_hist", "balibase_b_hist"),

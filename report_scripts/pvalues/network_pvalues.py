@@ -44,9 +44,9 @@ def merged(tag):
 
 # (section/table row, data, base tag, new tag)
 C = [
- ("T3 sim: D-12 vs D", "sim", "model_d", "model_d_nosubst"),
+ ("T3 sim: D-NoSubSoP vs D", "sim", "model_d", "model_d_nosubst"),
  ("T3 sim: E vs D", "sim", "model_d", "model_d_subst2pairs"),
- ("T3 sim: E-4 vs E", "sim", "model_d_subst2pairs", "model_d_unw2pairs"),
+ ("T3 sim: E-NoGapSoP vs E", "sim", "model_d_subst2pairs", "model_d_unw2pairs"),
  ("T3 sim: A vs D", "sim", "model_d", "model_a"),
  ("T3 sim: E-LearnedSoP vs D", "sim", "model_d_hist", "model_e_learned_hist"),
  ("T3 sim: Model1 E raw vs D", "sim", "model_d_model1_hist", "model_d_subst2pairs_model1_hist"),
@@ -54,7 +54,7 @@ C = [
  ("T3 sim: D+cons vs D", "sim", "model_d_hist", "model_d_cons_hist"),
  ("T3 sim: E+cons vs D+cons", "sim", "model_d_cons_hist", "model_e_cons_hist"),
  ("T6 sim: B vs B_total (network)", "sim", "model_b_total_hist", "model_b_hist"),
- ("T3 emp: D-12 vs D", "emp", "balibase_d_hist", "balibase_d_m12_hist"),
+ ("T3 emp: D-NoSubSoP vs D", "emp", "balibase_d_hist", "balibase_d_m12_hist"),
  ("T3 emp: E vs D", "emp", "balibase_d_hist", "balibase_e_hist"),
  ("T3 emp: A vs D", "emp", "balibase_d_hist", "balibase_a_hist"),
  ("T3 emp: B vs A", "emp", "balibase_a_hist", "balibase_b_hist"),

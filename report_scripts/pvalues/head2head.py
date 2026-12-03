@@ -10,16 +10,16 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 PM = str(HERE.parents[1] / "merge_feature" / "indel_experiment" / "results" / "paper_metrics") + "/"
-C = [("Sim: D − 12 vs D", "model_d", "model_d_nosubst"),
+C = [("Sim: D-NoSubSoP vs D", "model_d", "model_d_nosubst"),
      ("Sim: E vs D", "model_d", "model_d_subst2pairs"),
-     ("Sim: E − 4 vs E", "model_d_subst2pairs", "model_d_unw2pairs"),
+     ("Sim: E-NoGapSoP vs E", "model_d_subst2pairs", "model_d_unw2pairs"),
      ("Sim: A vs D", "model_d", "model_a"),
      ("Sim: E-LearnedSoP vs D", "model_d_hist", "model_e_learned_hist"),
      ("Sim: Model 1 E raw vs D", "model_d_model1_hist", "model_d_subst2pairs_model1_hist"),
      ("Sim: Model 1 E norm. vs D", "model_d_model1_hist", "model_e_pairnorm_model1_hist"),
      ("Sim: D + cons. vs D", "model_d_hist", "model_d_cons_hist"),
      ("Sim: E + cons. vs D + cons.", "model_d_cons_hist", "model_e_cons_hist"),
-     ("Emp: D − 12 vs D", "balibase_d_hist", "balibase_d_m12_hist"),
+     ("Emp: D-NoSubSoP vs D", "balibase_d_hist", "balibase_d_m12_hist"),
      ("Emp: E vs D", "balibase_d_hist", "balibase_e_hist"),
      ("Emp: A vs D", "balibase_d_hist", "balibase_a_hist"),
      ("Emp: B vs A", "balibase_a_hist", "balibase_b_hist"),

@@ -1,7 +1,7 @@
 """Build the training tables with SEQUENCE-WEIGHTED pair counts (31 Oct). New files only; refuses to overwrite.
 Each table is an existing table with its pair-count columns replaced by the weighted ones (same names, same rows, same
 order), so run_history.py treats them exactly like the unweighted sets:
-  csv/weighted_pairs/Model_E_w.csv            <- csv/replace_unweighted_sop/Model_D_subst2pairs.csv  (E: D - 12 + 231)
+  csv/weighted_pairs/Model_E_w.csv            <- csv/replace_unweighted_sop/Model_D_subst2pairs.csv  (E: D-NoSubSoP + 231)
   csv/weighted_pairs/Model_A_w.csv            <- csv/Model_A.csv                                   (A: 4 gap SoP + 231)
   csv/weighted_pairs/BAliBASE_Model_E_gap21_w.csv <- csv/balibase/BAliBASE_Model_E_gap21.csv        (21 gap pairs)
   csv/weighted_pairs/BAliBASE_Model_B_w.csv   <- csv/balibase/BAliBASE_Model_B.csv                (4 gap SoP + 21 gap pairs)

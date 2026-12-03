@@ -18,13 +18,19 @@ IE = ROOT / "merge_feature" / "indel_experiment"         # experiment scripts an
 LAB1 = ROOT.parent                                      # .../LAB1 (csv/, the data/)
 SPA = ROOT / "sp_alternative"                            # corrected model code (link made by setup_project.py)
 RIDGE = ROOT / "analysis" / "03_linear_models"
-CONS = ROOT / "merge_feature" / "consistency"
+CONS = ROOT / "analysis" / "05_consistency"            # consistency features
+WA = ROOT / "analysis" / "06_within_aligner"             # within-aligner analysis scripts
 RETRAIN = "--retrain" in sys.argv
 PY = sys.executable
 
 
 def run(args, cwd=IE):
-    """Run one python script (args[0]) with its arguments in folder cwd."""
+    """Run one python script (args[0]) with its arguments in folder cwd.
+    A script that is not in cwd but is in analysis/06_within_aligner/ is taken from there
+    (it still runs in cwd, so its outputs go to merge_feature/indel_experiment/results/)."""
+    args = list(args)
+    if not (Path(cwd) / str(args[0])).exists() and (WA / str(args[0])).exists():
+        args[0] = WA / str(args[0])
     print(f"\n$ (cd {cwd.name}) python {' '.join(map(str, args))}", flush=True)
     subprocess.run([PY, *map(str, args)], cwd=cwd, check=True)
 

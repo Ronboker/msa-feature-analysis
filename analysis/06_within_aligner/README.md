@@ -13,6 +13,6 @@ Scripts for report §4.6 (within-aligner ranking, SoP-within-aligner, two-stage 
 | `python ../../merge_feature/indel_experiment/run_batch.py within_aligner` | Runs the `within_aligner` recipe (run from `merge_feature/indel_experiment`) |
 
 Training still uses `merge_feature/indel_experiment/run_history.py --within-aligner`.  
-Those filenames are **symlinked** back into `merge_feature/indel_experiment/` so old commands keep working.
+The report scripts run them from `merge_feature/indel_experiment/` (outputs go to its `results/`): `cd merge_feature/indel_experiment && python ../../analysis/06_within_aligner/<script>.py`.
 
 Report replay: `report_scripts/4.6_within_aligner/`.

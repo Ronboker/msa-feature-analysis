@@ -8,6 +8,5 @@ Three scores per MSA inside one aligner’s alternatives:
 
 Builders: `consistency_scores.py`, `build_consistency_csv.py`, `consistency_evaluate.py`.
 
-`merge_feature/consistency` is a **symlink** here so older experiment scripts keep working.
 
 Report replay: `report_scripts/4.5_consistency/`.

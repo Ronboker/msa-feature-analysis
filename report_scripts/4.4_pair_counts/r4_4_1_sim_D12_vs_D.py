@@ -1,4 +1,4 @@
-"""Report 4.4.1 + Table 3 row 'D - 12 vs. D'.
+"""Report 4.4.1 + Table 3 row 'D-NoSubSoP vs. D'.
 
 Result: Without the 12 substitution SoP the chosen MSA is worse in 10/10 seeds (t = 4.98).
 

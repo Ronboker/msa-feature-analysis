@@ -1,5 +1,5 @@
 Linear (Ridge) check: can the 231 pairs replace the 12 pure-substitution SoP features? (alpha chosen per set by CV)
   D (all SoP)                  n=153  alpha=0.1    CV R2=0.8896  test within-family Spearman=0.9036
-  D - 12 substitution SoP      n=141  alpha=1000   CV R2=0.8835  test within-family Spearman=0.9109
-  D - 12 + 231 pairs           n=372  alpha=100    CV R2=0.8804  test within-family Spearman=0.8960
+  D-NoSubSoP      n=141  alpha=1000   CV R2=0.8835  test within-family Spearman=0.9109
+  E (D-NoSubSoP + 231 pairs)           n=372  alpha=100    CV R2=0.8804  test within-family Spearman=0.8960
   D + 231 pairs (all 384)      n=384  alpha=0.1    CV R2=0.8858  test within-family Spearman=0.8947

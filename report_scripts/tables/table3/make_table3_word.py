@@ -3,7 +3,7 @@
 Columns from the report (success rate, chosen dseq, Pearson, within-BAli-Phy rho, interpretation; t3_existing.tsv,
 one row per comparison in the order below) plus the head-to-head columns computed by ../../pvalues/head2head.py
 (X closer, Y closer, Ties, X - Y with its 95% CI over the 10 seeds, P, q over these 24 comparisons).
-Model names in italics; D - 12 is written D-NoSubSoP and E - 4 E-NoGapSoP, as in the report.
+Model names in italics, as in the report.
 Usage: python make_table3_word.py [--out Table3_full_with_head_to_head_ties.docx]
        (run ../../pvalues/head2head.py first if head2head_table3.csv is missing)
 """
@@ -28,7 +28,7 @@ MODEL = re.compile(r"^(D-NoSubSoP|E-NoGapSoP|E-LearnedSoP|D_nostruct|E_gap21|C_g
 
 
 def ren(t):
-    return t.replace("D − 12", "D-NoSubSoP").replace("E − 4", "E-NoGapSoP")
+    return t.replace("D-NoSubSoP", "D-NoSubSoP").replace("E-NoGapSoP", "E-NoGapSoP")
 
 
 def italic_models(t):

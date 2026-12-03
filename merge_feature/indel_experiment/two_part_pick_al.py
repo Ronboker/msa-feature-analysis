@@ -1,1 +1,0 @@
-../../analysis/06_within_aligner/two_part_pick_al.py

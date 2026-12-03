@@ -35,7 +35,7 @@ TARGET, GROUP, ALIGNER = "dseq_from_true", "code1", "aligner"
 # feature sets (report names) -> table, in --data-dir (the same files as LAB1/csv; see data/README.md)
 TABLES = {("orthomam", "D"): "orthomam_features_w_aligner_090426.csv",      # 153 features (Fig. 8)
           ("orthomam", "D_cons"): "Model_D_cons.csv",                      # 153 + 3 consistency
-          ("orthomam", "E_cons"): "Model_E_cons.csv",                      # D - 12 + 231 pairs + 3 consistency = 375
+          ("orthomam", "E_cons"): "Model_E_cons.csv",                      # D-NoSubSoP + 231 pairs + 3 consistency = 375
           ("balibase", "D"): "balibase_features_w_aligner_090426.csv",      # 155 (incl. the 2 structure scores)
           ("balibase", "D_cons"): "BAliBASE_Model_D_cons.csv",             # 158
           ("balibase", "E_cons"): "BAliBASE_Model_E_cons.csv"}             # 377

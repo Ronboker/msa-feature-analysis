@@ -3,7 +3,7 @@ Follow-up (Ron): can the pairs also replace the 4 gap-only SoP features (sp_go, 
 Ron's expectation: probably not - pair counts don't know if a gap is an opening or an extension.
   Model_D_noUnwSoP.csv  = D minus 16 (12 pure-substitution + 4 gap-only)          (137 features) - control
   Model_D_unw2pairs.csv = D minus 16, plus the 231 raw pair counts (incl 21 gap pairs) (368 features)
-Compare against model_d_subst2pairs (D-12+pairs): the only difference is the 4 gap-only features.
+Compare against model_d_subst2pairs (E): the only difference is the 4 gap-only features.
 Resumable (build.progress). All inputs are only read.
 """
 import os, time, pandas as pd

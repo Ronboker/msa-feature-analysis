@@ -17,8 +17,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BASE = {"baseline_only": "OrthoMaM", "merged_features": "Merged", "model_a": "Model A", "model_b": "Model B",
-        "model_c": "Model C", "model_d": "Model D", "model_d_subst2pairs": "Model D-12+pairs",
-        "model_d_unw2pairs": "Model D-16+pairs", "model_a_dayhoff": "Model A+Dayhoff", "model_d_nosubst": "Model D-12"}
+        "model_c": "Model C", "model_d": "Model D", "model_d_subst2pairs": "Model E",
+        "model_d_unw2pairs": "Model E-NoGapSoP", "model_a_dayhoff": "Model A+Dayhoff", "model_d_nosubst": "Model D-NoSubSoP"}
 ORDER = [k for k in BASE] + [f"{k}_model1" for k in BASE]
 LABEL = {**{k: f"{v} | Model 2" for k, v in BASE.items()}, **{f"{k}_model1": f"{v} | Model 1" for k, v in BASE.items()},
          **{f"{k}_tuned": f"{v} (Optuna) | Model 2" for k, v in BASE.items()}}

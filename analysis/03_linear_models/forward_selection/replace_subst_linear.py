@@ -18,8 +18,8 @@ def test_sp(idx, a):
 D = [f for f in pd.read_csv(f"{CSV}/Model_D.csv", nrows=0).columns if f in feats]
 pairs = [f for f in feats if len(f) == 3 and f[1] == "_"]
 subst = [f for f in D if f.startswith("sp_") and ("_match" in f or "_mismatch" in f)]
-sets = {"D (all SoP)": D, "D - 12 substitution SoP": [f for f in D if f not in subst],
-        "D - 12 + 231 pairs": [f for f in D if f not in subst] + pairs, "D + 231 pairs (all 384)": D + pairs}
+sets = {"D (all SoP)": D, "D-NoSubSoP": [f for f in D if f not in subst],
+        "E (D-NoSubSoP + 231 pairs)": [f for f in D if f not in subst] + pairs, "D + 231 pairs (all 384)": D + pairs}
 lines = ["Linear (Ridge) check: can the 231 pairs replace the 12 pure-substitution SoP features? (alpha chosen per set by CV)"]
 for name, cols in sets.items():
     idx = [feats.index(f) for f in cols]

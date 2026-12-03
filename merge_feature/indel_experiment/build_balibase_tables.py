@@ -3,7 +3,7 @@ Builds the BAliBASE feature tables that run_history.py trains on, by removing co
 
 The column groups are taken from the OrthoMaM tables (LAB1/csv/Model_A..D.csv), so the BAliBASE tables
 have exactly the same definitions as the OrthoMaM ones:
-  SUBST12   the 12 substitution-only SoP features (D - 12 = "D-12")
+  SUBST12   the 12 substitution-only SoP features (D without them = D-NoSubSoP)
   GAP_SOP4  the 4 gap-only SoP features (sp_go, sp_ge, raw + norm)
   SOP72     the other SoP features, which Model E still has (all 88 SoP minus GAP_SOP4 minus SUBST12)
   AA210     the 210 amino-acid pair counts (the 231 pairs minus the 21 gap pairs)
@@ -60,9 +60,9 @@ TABLES = {
     "D_noguid": (D_SRC, STRUCT),
     "E_noguid": ("BAliBASE_Model_E.csv", STRUCT),
     # controls
-    "D_minus12": (D_SRC, SUBST12),                 # D - 12, nothing added
-    "E_minus4gap": ("BAliBASE_Model_E.csv", GAP_SOP4),  # E - 4
-    "E_gap21": ("BAliBASE_Model_E.csv", AA210),    # D - 12 + only the 21 gap pairs
+    "D_minus12": (D_SRC, SUBST12),                 # D-NoSubSoP, nothing added
+    "E_minus4gap": ("BAliBASE_Model_E.csv", GAP_SOP4),  # E-NoGapSoP
+    "E_gap21": ("BAliBASE_Model_E.csv", AA210),    # D-NoSubSoP + only the 21 gap pairs
     # does BAliBASE need any SoP, and is that thanks to the 2 structure scores?
     "C_gap21": ("BAliBASE_Model_C.csv", AA210),    # no SoP + 21 gap pairs
     "C_gap21_noguid": ("BAliBASE_Model_C.csv", AA210 + STRUCT),

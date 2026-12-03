@@ -1,1 +1,0 @@
-../../analysis/06_within_aligner/sop_within_aligner.py

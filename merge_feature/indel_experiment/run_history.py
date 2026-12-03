@@ -49,8 +49,8 @@ from dl_model.modeling import model_train
 from dl_model.evaluation.metrics import per_msa_correlations, top50_percentage
 
 # ---------------------------------------------------------------------------------------------
-# Feature tables. Names in the report: model_d = D, model_d_nosubst = D - 12, model_d_subst2pairs = E,
-# model_d_unw2pairs = E - 4, *_noguid = *_nostruct, *_cons = + consistency (see report_scripts/INDEX.md).
+# Feature tables. Names in the report: model_d = D, model_d_nosubst = D-NoSubSoP, model_d_subst2pairs = E,
+# model_d_unw2pairs = E-NoGapSoP, *_noguid = *_nostruct, *_cons = + consistency (see report_scripts/INDEX.md).
 # ---------------------------------------------------------------------------------------------
 CSV_DIR = "../../../csv"
 DATASETS = {   # same files as run_fair.py
@@ -71,13 +71,13 @@ DATASETS = {   # same files as run_fair.py
     # BAliBASE (empirical, 294 families), trained separately as in the paper; empirical=True = no taxa balancing.
     # D = the lab's BAliBASE table (153 features + the 2 structure scores MEAN_RES_PAIR_SCORE / MEAN_COL_SCORE = 155)
     "balibase_d": "../../../the data/balibase_features_w_aligner_090426.csv",
-    "balibase_e": f"{CSV_DIR}/balibase/BAliBASE_Model_E.csv",          # D - 12 subst SoP + 231 pairs (374)
+    "balibase_e": f"{CSV_DIR}/balibase/BAliBASE_Model_E.csv",          # E: D-NoSubSoP + 231 pairs (374)
     "balibase_merged": f"{CSV_DIR}/balibase/BAliBASE_Merged.csv",     # D + 231 pairs (386)
     "balibase_d_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_D_cons.csv",  # D + 3 consistency
     "balibase_e_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_E_cons.csv",  # E + 3 consistency
     # controls (built by build_balibase_tables.py, like all BAliBASE tables below)
-    "balibase_d_m12": f"{CSV_DIR}/balibase/BAliBASE_Model_D_minus12.csv",    # D - 12 subst SoP, nothing added
-    "balibase_e_unw": f"{CSV_DIR}/balibase/BAliBASE_Model_E_minus4gap.csv",  # E - 4 gap-only SoP (= D - 16 + pairs)
+    "balibase_d_m12": f"{CSV_DIR}/balibase/BAliBASE_Model_D_minus12.csv",    # D-NoSubSoP: D without the 12 subst SoP, nothing added
+    "balibase_e_unw": f"{CSV_DIR}/balibase/BAliBASE_Model_E_minus4gap.csv",  # E-NoGapSoP: E without the 4 gap-only SoP (= D - 16 + pairs)
     # Model A / B / C on BAliBASE
     "balibase_a": f"{CSV_DIR}/balibase/BAliBASE_Model_A.csv",            # no SoP except 4 gap-only + 231 pairs
     "balibase_a_cons": f"{CSV_DIR}/balibase/BAliBASE_Model_A_cons.csv",  # A + 3 consistency
@@ -85,7 +85,7 @@ DATASETS = {   # same files as run_fair.py
     "balibase_c": f"{CSV_DIR}/balibase/BAliBASE_Model_C.csv",            # no SoP at all + 231 pairs
     "balibase_d_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_D_noguid.csv",  # D without the 2 structure scores
     "balibase_e_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_E_noguid.csv",  # E without the 2 structure scores
-    "balibase_e_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_E_gap21.csv",  # E with only the 21 gap pairs (D - 12 + 21 gap pairs)
+    "balibase_e_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_E_gap21.csv",  # E with only the 21 gap pairs (D-NoSubSoP + 21 gap pairs)
     # does BAliBASE need any SoP, and is that thanks to the 2 structure scores?
     "balibase_c_gap21": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21.csv",              # no SoP at all + 21 gap pairs (+ structure)
     "balibase_c_gap21_noguid": f"{CSV_DIR}/balibase/BAliBASE_Model_C_gap21_noguid.csv",# the same without structure

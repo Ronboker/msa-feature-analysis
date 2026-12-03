@@ -1,4 +1,4 @@
-"""Report 4.4.2 + Table 3 row 'E - 4 vs. E'.
+"""Report 4.4.2 + Table 3 row 'E-NoGapSoP vs. E'.
 
 Result: Removing the 4 gap-only SoP from E lowers the ranking (-0.0029, t = -4.78, 0/10).
 

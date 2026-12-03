@@ -2,7 +2,7 @@
 Optuna hyper-parameter search for one feature set (report 4.3.3: does re-tuning close the overfitting gap?).
 
 Why: the network's hyper-parameters (run_fair.py) were tuned for the original 153 features (Model D).
-Replacement models have more features (A: 300, D-12+pairs: 372) and may need e.g. stronger
+Replacement models have more features (A: 300, E: 372) and may need e.g. stronger
 regularization (L1 = Lasso-type, L2 = Ridge-type), more dropout or another network size.
 
 Fair and without leakage:

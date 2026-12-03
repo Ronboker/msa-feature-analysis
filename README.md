@@ -48,7 +48,7 @@ Every result of the report can be reproduced from the repository and the `csv/` 
 |---|---|---|
 | Building the pair-count and consistency features from the MSA files (steps 1, 9, 10 of `data/build_all_tables.py`) | the alternative MSA files of Serok *et al.* on the lab server (TAU VPN) | `data/README.md` |
 | PCoA / PERMANOVA of the alternative MSAs, recomputed (report 3.5, Fig. 8) | the MSA files on the lab server (`--rerun`); the summary and figures are re-made from the saved rows without it | `report_scripts/4.1_exploratory_data_analysis/r4_1_4_pcoa_permanova.py` |
-| Backward elimination on 5 seeds and per aligner (22 runs x 5 seeds) | the TAU Slurm cluster (about 1,000 CPU-hours) | `analysis/02_feature_selection/cluster_sbfe/README.md` |
+| Backward elimination on 5 seeds and per aligner (22 runs x 5 seeds) | the university's computing server | `analysis/02_feature_selection/cluster_sbfe/README.md` |
 | Training the networks again (`--retrain`) | hours per model; without it every report script uses the saved runs in `csv/saved_runs/` (minutes) | `report_scripts/INDEX.md` |
 | The C++ feature tool of Serok *et al.* | CMake and a C++17 compiler | `model/sp_alternative_cpp/` |
 
@@ -88,8 +88,8 @@ The feature sets (names used in the report):
 | Name | Features | Table |
 |---|---|---|
 | D | the 153 original features (155 on BAliBASE, with the 2 FoldMason structure scores) | `Model_D.csv` |
-| E | D − 12 substitution-only SoP + 231 pair counts | `replace_unweighted_sop/Model_D_subst2pairs.csv` |
-| D − 12, E − 4 | D without the 12 substitution SoP; E without the 4 gap-only SoP | `replace_unweighted_sop/`, `replace_unw16_sop/` |
+| E | D without the 12 substitution-only SoP, plus the 231 pair counts | `replace_unweighted_sop/Model_D_subst2pairs.csv` |
+| D-NoSubSoP, E-NoGapSoP | D without the 12 substitution SoP; E without the 4 gap-only SoP | `replace_unweighted_sop/`, `replace_unw16_sop/` |
 | A, B, C | no SoP but the 4 gap-only + 231 pairs; A with only the 21 gap pairs; no SoP + 231 pairs | `Model_A.csv`, `Model_B.csv`, `Model_C.csv` |
 | + cons | + the 3 consistency scores | `consistency/`, `balibase/*_cons.csv` |
 | BAliBASE sets | the same sets on the empirical data; `_noguid` = without the 2 structure scores | `balibase/` |

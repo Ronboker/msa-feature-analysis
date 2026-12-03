@@ -82,10 +82,10 @@ def evaluate(pred_file):
 per_run = []
 EXTRA_SETS = {  # extra runs: Random Forest, Optuna-tuned networks, Model D with pairs instead of the 12 SoP
     "Model 2 RF": {f"{k}_rf": v for k, v in SETS.items()},
-    "Model 2 Optuna": {"model_d_tuned": "Model D", "model_a_tuned": "Model A", "model_d_subst2pairs_tuned": "Model D-12+pairs"},
+    "Model 2 Optuna": {"model_d_tuned": "Model D", "model_a_tuned": "Model A", "model_d_subst2pairs_tuned": "Model E"},
 }
 GROUPS = [("", "Model 2", SETS), ("_model1", "Model 1", SETS),
-          ("", "Model 2", {"model_d_subst2pairs": "Model D-12+pairs"})] + [("", c, d) for c, d in EXTRA_SETS.items()]
+          ("", "Model 2", {"model_d_subst2pairs": "Model E"})] + [("", c, d) for c, d in EXTRA_SETS.items()]
 if BALI:   # run_history.py tags: <name>_hist (Model 2), <name>_model1_hist (Model 1), run_rf.py: <name>_rf
     GROUPS = [("_hist", "Model 2", SETS), ("_model1_hist", "Model 1", SETS), ("_rf", "Model 2 RF", SETS)]
 for tag_glob, config, sets in GROUPS:
@@ -111,7 +111,7 @@ for tag_glob, config, sets in GROUPS:
 
 runs = pd.DataFrame(per_run)
 runs.to_csv(OUT / "aligner_per_run.csv", index=False)
-order = list(SETS.values()) + ["Model D-12+pairs"]
+order = list(SETS.values()) + ["Model E"]
 CONFIGS = ["Model 2", "Model 1", "Model 2 Optuna", "Model 2 RF"]
 summ = runs.groupby(["config", "set"]).mean(numeric_only=True).drop(columns="seed")
 summ.insert(0, "n_seeds", runs.groupby(["config", "set"]).size())

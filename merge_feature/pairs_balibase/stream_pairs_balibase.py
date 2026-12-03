@@ -29,13 +29,14 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "consistency"))
+CONS_DIR = HERE.parents[1] / "analysis" / "05_consistency"
+sys.path.insert(0, str(CONS_DIR))
 import pair_counts_fast as F
 import consistency_scores as C
 
 FEATS = LAB / "the data" / "balibase_features_w_aligner_090426.csv"
 CACHE = HERE / "cache"
-CONS_CACHE = HERE.parent / "consistency" / "cache_balibase"
+CONS_CACHE = CONS_DIR / "cache_balibase"
 REMOTE = "ronboker1@slurmlogin.tau.ac.il"
 DIRS = {"BBA": "/groups/pupko/kseniap/BaliBase4/RV10/ALL_MSAs_BaliBase",
         "BBS": "/groups/pupko/kseniap/BaliBase4/RV11-50/ALL_MSAs_BaliBase11-50"}

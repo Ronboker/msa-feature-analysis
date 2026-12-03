@@ -81,7 +81,7 @@ def step4():
 
 
 def step5():
-    """E = D - 12 substitution SoP + 231 pairs, D - 12, D - 12 + Dayhoff; E - 4 and D - 16"""
+    """E (D without the 12 substitution SoP, plus 231 pairs), D-NoSubSoP, D-NoSubSoP + Dayhoff; E-NoGapSoP and D - 16"""
     for sub, script in (("replace_unweighted_sop", "build_replace_sop.py"), ("replace_unw16_sop", "build_replace_unw16.py")):
         d = CSV / sub
         d.mkdir(exist_ok=True)
@@ -125,7 +125,7 @@ def step10():
 
 
 def step11():
-    """every other BAliBASE feature set (A, B, C, D - 12, E - 4, E_gap21, C_gap21, *_noguid, D_cons_nostruct, B_total)"""
+    """every other BAliBASE feature set (A, B, C, D-NoSubSoP, E-NoGapSoP, E_gap21, C_gap21, *_noguid, D_cons_nostruct, B_total)"""
     run(IE, "build_balibase_tables.py")
     run(IE, "build_b_total.py", "emp")
 

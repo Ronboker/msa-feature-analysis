@@ -7,7 +7,7 @@ inside a margin [-margin, +margin] that was fixed in advance:
   - success rate (closer than SoP): 5 points.
 The interval comes from the same family bootstrap as family_bootstrap.py (2,000 resamples of the
 test families, seeds paired). For every test it also prints the "bound" = the smallest margin
-that would pass. D - 12 vs D is included to show the size of a real effect.
+that would pass. D-NoSubSoP vs D is included to show the size of a real effect.
 
 Usage: python equivalence_tests.py
 Writes results/equivalence/equivalence_tests.txt and .csv
@@ -24,8 +24,8 @@ B = 2000   # number of bootstrap resamples
 PAIRS = [  # (label, base, new)
     ("Sim: E (12 -> 231 pairs) vs D", "model_d_hist", "model_d_subst2pairs_hist"),
     ("Sim: E-LearnedSoP vs D", "model_d_hist", "model_e_learned_hist"),
-    ("Sim (scale): D-12 vs D", "model_d", "model_d_nosubst"),
-    ("Emp: D-12 vs D", "balibase_d_hist", "balibase_d_m12_hist"),
+    ("Sim (scale): D-NoSubSoP vs D", "model_d", "model_d_nosubst"),
+    ("Emp: D-NoSubSoP vs D", "balibase_d_hist", "balibase_d_m12_hist"),
     ("Emp: E vs D", "balibase_d_hist", "balibase_e_hist"),
     ("Emp: E_gap21 vs D", "balibase_d_hist", "balibase_e_gap21_hist"),
     ("Emp: B (4 gap SoP + 21 gap pairs) vs D", "balibase_d_hist", "balibase_b_hist"),

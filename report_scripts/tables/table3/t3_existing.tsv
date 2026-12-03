@@ -1,13 +1,13 @@
-D − 12 vs D	82.1 vs 81.8, n.s. (P = 0.76, q = 0.83)	+0.0005 (P < 0.001, q = 0.002)	n.s. (P = 0.14, q = 0.21)	–	The 12 carry a small effect
+D-NoSubSoP vs D	82.1 vs 81.8, n.s. (P = 0.76, q = 0.83)	+0.0005 (P < 0.001, q = 0.002)	n.s. (P = 0.14, q = 0.21)	–	The 12 carry a small effect
 E vs D	82.4 vs 81.8, n.s. (P = 0.63, q = 0.74)	0.0000 [−0.0004, 0.0004], n.s. (P = 0.60, q = 0.72)	−0.0004, n.s. (P = 0.61, q = 0.72)	–	Counts can replace the 12 (TOST P < 0.001)
-E − 4 vs E	n.s. (P = 0.75, q = 0.83)	n.s. (P = 0.61, q = 0.73)	−0.0029 (P = 0.001, q = 0.002)	–	Gap SoP needed
+E-NoGapSoP vs E	n.s. (P = 0.75, q = 0.83)	n.s. (P = 0.61, q = 0.73)	−0.0029 (P = 0.001, q = 0.002)	–	Gap SoP needed
 A vs D	n.s. (P = 0.80, q = 0.85)	n.s. (P = 0.28, q = 0.38)	−0.0125 (P < 0.001, q < 0.001)	–	SoP needed
 E-LearnedSoP vs D	84.4 vs 82.5, n.s. (P = 0.11, q = 0.17)	−0.0001, n.s. (P = 0.79, q = 0.85)	−0.0027 (bootstrap), n.s. over seeds (P = 0.16, q = 0.22)	–	Less overfitting
 Model 1: E raw vs D	–	–	0.903 vs 0.917 (P = 0.008, q = 0.016)	–	Raw counts rank worse
 Model 1: E norm. vs D	–	–	0.912 vs 0.917, n.s. (P = 0.47, q = 0.59)	–	Relative frequencies: n.s.
 D + cons. vs D	86.0 vs 82.5 (+3.2 [1.0, 5.6]) (P = 0.010, q = 0.019)	0.0308 vs 0.0320 (P < 0.001, q < 0.001)	–	0.615 vs 0.501 (P < 0.001, q < 0.001)	Significant gain
 E + cons. vs D + cons.	−2.5 [−4.7, −0.3], n.s. over seeds (P = 0.032, q = 0.055)	+0.0006, n.s. (P = 0.030, q = 0.052)	–	– (not tested)	Counts no longer help
-D − 12 vs D	+0.5, n.s. (P = 0.75, q = 0.83)	–	n.s. (P = 0.73, q = 0.82)	n.s. (P = 0.11, q = 0.17)	The 12 not needed (TOST P = 0.002)
+D-NoSubSoP vs D	+0.5, n.s. (P = 0.75, q = 0.83)	–	n.s. (P = 0.73, q = 0.82)	n.s. (P = 0.11, q = 0.17)	The 12 not needed (TOST P = 0.002)
 E vs D	−1.9, n.s. (P = 0.33, q = 0.43)	–	−0.0049, n.s. (P = 0.24, q = 0.34)	−0.023 (P < 0.001, q = 0.002)	210 counts did not help
 A vs D	−4.2, n.s. (P = 0.037, q = 0.063)	–	−0.0057, n.s. (P = 0.22, q = 0.31)	−0.037 (P < 0.001, q < 0.001)	–
 B vs A	+4.9 [0.7, 9.2], n.s. over seeds (P = 0.048, q = 0.080)	–	+0.012, n.s. (P = 0.062, q = 0.099)	+0.014, n.s. (P = 0.095, q = 0.15)	Dropping the 210: trend only

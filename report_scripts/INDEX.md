@@ -18,7 +18,7 @@ files again into `indel_experiment/results/` (same content); the Ridge/LASSO fil
   - trainings: `run_history.py`, `run_fair.py`, `run_rf.py`, `run_optuna.py`
   - scoring: `paper_metrics.py`; statistics: `compare_10seeds.py`, `family_bootstrap.py`, `equivalence_tests.py`
   - saved runs: `indel_experiment/results/`
-- Other code: `analysis/05_consistency/` (consistency features, also linked as `merge_feature/consistency`), `analysis/03_linear_models/` (Ridge/LASSO),
+- Other code: `analysis/05_consistency/` (consistency features), `analysis/03_linear_models/` (Ridge/LASSO),
   `analysis/02_feature_selection/` (backward elimination, run inside `sp_alternative/results_analyzer`), `analysis/04_pair_counts/`, `analysis/06_within_aligner/`, `report_scripts/figures/` (figures).
   `analysis/` is ordered like the report sections, see `analysis/README.md`.
 - Data: `LAB1/csv/` next to the repository (feature tables; `csv/the data/` = the original tables of Serok et al.), see `data/README.md`.
@@ -38,7 +38,7 @@ The folders below keep the section numbers of the first report draft (4.x). The 
 | 4.5 consistency | 3.6 Feature creation II: consistency | Fig. 11, Table 3 |
 | 4.6 learning within each aligner | 3.7 Learning within each aligner | Figs. 12, 13, Tables S6, S7 |
 
-Model names in the submitted report: D - 12 = D-NoSubSoP, E - 4 = E-NoGapSoP.
+Model names as in the submitted report: D-NoSubSoP (D without the 12 substitution-only SoP), E-NoGapSoP (E without the 4 gap-only SoP).
 Each folder holds the scripts of one report section, in the order of the report. Run a script from any folder,
 for example `python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py`.
 
@@ -79,9 +79,9 @@ for example `python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py`.
 
 | Report | File | Result | Underlying script(s) |
 | --- | --- | --- | --- |
-| 4.4.1 + Table 3 row 'D - 12 vs. D' | `r4_4_1_sim_D12_vs_D.py` | Without the 12 substitution SoP the chosen MSA is worse in 10/10 seeds (t = 4.98). | compare_10seeds.py, paper_metrics.py |
+| 4.4.1 + Table 3 row 'D-NoSubSoP vs. D' | `r4_4_1_sim_D12_vs_D.py` | Without the 12 substitution SoP the chosen MSA is worse in 10/10 seeds (t = 4.98). | compare_10seeds.py, paper_metrics.py |
 | 4.4.1 + Table 3 row 'E vs. D' + Figure 8a | `r4_4_1_sim_E_vs_D.py` | With the 231 pair counts (E), E and D are equivalent (TOST). | compare_10seeds.py, equivalence_tests.py, paper_metrics.py |
-| 4.4.2 + Table 3 row 'E - 4 vs. E' | `r4_4_2_sim_E4_vs_E.py` | Removing the 4 gap-only SoP from E lowers the ranking (-0.0029, t = -4.78, 0/10). | compare_10seeds.py |
+| 4.4.2 + Table 3 row 'E-NoGapSoP vs. E' | `r4_4_2_sim_E4_vs_E.py` | Removing the 4 gap-only SoP from E lowers the ranking (-0.0029, t = -4.78, 0/10). | compare_10seeds.py |
 | 4.4.2 + Table 3 row 'A vs. D' | `r4_4_2_sim_A_vs_D.py` | A (all SoP but the 4 gap-only, plus the counts) ranks worse than D (-0.0125). | compare_10seeds.py |
 | 4.4.3 + Table 3 Model 1 rows | `r4_4_3_model1_counts_vs_shares.py` | Model 1: raw counts 0.903 vs D 0.917 (t = -3.38), shares 0.912 vs 0.917 (n.s.); counts / C(N,2) 0.910 (n.s.), counts / MSA length 0.880 (P = 0.001). | run_history.py (model_e_pairnorm, model_e_pairseq, model_e_pairlen), paper_metrics.py |
 | 4.4.4 + Table 3 empirical rows + Figure 8b | `r4_4_4_empirical_feature_sets.py` | Empirical: the 12 are not needed, the 210 counts hurt, the 21 gap pairs are enough (B at least as good as D, which beats A); C_gap21 picks as well as D. | family_bootstrap.py, within_aligner_compare.py |
@@ -117,4 +117,4 @@ for example `python report_scripts/4.4_pair_counts/r4_4_1_sim_E_vs_D.py`.
 | Table 7 (each model's own values) | `table7_model_values.py` | Mean of 10 seeds of success rate, chosen d_seq and within-family Pearson for every model. | this file, paper_metrics.py |
 | Figures 1-13 | `figures_all.py` | Re-draws the report figures from the saved results into `results/figures/` (Figure 13 for all four aligners: `figures/make_fig13_all_aligners.py`). | figures/make_figures.py, make_fig01_named.py, make_fig01b.py, make_fig_v3.py, make_fig13_all_aligners.py |
 
-Name mapping (code to report): model_d = D, model_d_nosubst = D - 12, model_d_subst2pairs = E, model_d_unw2pairs = E - 4, model_e_learned = E-LearnedSoP, model_a/b/c = A/B/C, balibase_* = empirical, *_noguid = *_nostruct (without the 2 structure scores), *_cons = + consistency, *_wa = within-aligner training, *_wa_<aligner>only = one model per aligner, _hist = 10-seed run with train/validation history.
+Name mapping (code to report): model_d = D, model_d_nosubst = D-NoSubSoP, model_d_subst2pairs = E, model_d_unw2pairs = E-NoGapSoP, model_e_learned = E-LearnedSoP, model_a/b/c = A/B/C, balibase_* = empirical, *_noguid = *_nostruct (without the 2 structure scores), *_cons = + consistency, *_wa = within-aligner training, *_wa_<aligner>only = one model per aligner, _hist = 10-seed run with train/validation history.
