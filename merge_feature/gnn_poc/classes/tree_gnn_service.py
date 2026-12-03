@@ -1,4 +1,6 @@
-
+"""Graph-neural-network proof of concept: embeds the guide tree of each MSA with an untrained (seeded) GNN and
+writes the embedding as features. Used by build_gnn_features.py; not part of the report results.
+"""
 from __future__ import annotations
 import logging
 from pathlib import Path

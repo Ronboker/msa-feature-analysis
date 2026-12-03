@@ -1,4 +1,4 @@
-"""Biology check without any model (report 4.4.4): in the true BAliBASE reference alignments (structure-based),
+"""Biology check without any model (report 4.4.5): in the true BAliBASE reference alignments (structure-based),
 which residues face a gap?
 
 Reads the reference XML files LAB1/sp_alternative/family_seq/{RV100,bb3_release/*}/<code>.xml (<seq-data>),

@@ -1,7 +1,11 @@
+"""First pair-count experiment: builds features_with_ron.csv and features_without_ron.csv from the raw C++ output
+(features/raw_cpp_output/), with the 231 symbol-pair counts in canonical order (gap last).
+Early experiment, superseded by data/builders/ and the Model A-E tables. Usage: python prepare_datasets.py
+"""
 import pandas as pd
 from pathlib import Path
 
-BASE = Path("/Users/ronboker/Desktop/Computer science/cs-programs/lab/ron_feature_experiment")
+BASE = Path(__file__).resolve().parent
 RAW_DIR = BASE / "features" / "raw_cpp_output"
 OUT_DIR = BASE / "features"
 

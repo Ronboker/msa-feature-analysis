@@ -1,0 +1,25 @@
+comparison,base,new,seeds,X_closer_pct,Y_closer_pct,tie_pct,diff_XminusY,ci_lo,ci_hi,paired_t_P_over_seeds,q_BH_24
+Sim: D − 12 vs D,model_d,model_d_nosubst,10,22.9,31.6,45.4,-8.7,-14.9,-2.4,0.012037263685433747,0.04127061835005856
+Sim: E vs D,model_d,model_d_subst2pairs,10,29.6,29.4,41.0,0.1,-7.0,7.3,0.9638693384122516,0.9783759710467486
+Sim: E − 4 vs E,model_d_subst2pairs,model_d_unw2pairs,10,22.5,23.2,54.3,-0.7,-8.1,6.7,0.8273961921031513,0.9783759710467486
+Sim: A vs D,model_d,model_a,10,34.0,33.7,32.4,0.3,-6.8,7.4,0.9273616656231682,0.9783759710467486
+Sim: E-LearnedSoP vs D,model_d_hist,model_e_learned_hist,10,25.9,26.5,47.6,-0.6,-9.9,8.7,0.8893007677832918,0.9783759710467486
+Sim: Model 1 E raw vs D,model_d_model1_hist,model_d_subst2pairs_model1_hist,10,29.1,36.9,34.0,-7.8,-12.8,-2.8,0.006698830643166227,0.03215438708719789
+Sim: Model 1 E norm. vs D,model_d_model1_hist,model_e_pairnorm_model1_hist,10,33.1,36.3,30.6,-3.2,-10.3,3.8,0.3248248109831972,0.5568425331140523
+Sim: D + cons. vs D,model_d_hist,model_d_cons_hist,10,38.2,18.8,42.9,19.4,12.0,26.8,0.00021293904580280387,0.002555268549633646
+Sim: E + cons. vs D + cons.,model_d_cons_hist,model_e_cons_hist,10,23.7,34.7,41.6,-11.0,-18.7,-3.3,0.01017215147183661,0.04068860588734644
+Emp: D − 12 vs D,balibase_d_hist,balibase_d_m12_hist,10,28.1,25.1,46.8,3.1,-4.5,10.6,0.3849034977758444,0.5610134666045975
+Emp: E vs D,balibase_d_hist,balibase_e_hist,10,34.1,40.3,25.6,-6.3,-13.4,0.8,0.0765828758070304,0.1792021399525528
+Emp: A vs D,balibase_d_hist,balibase_a_hist,10,32.2,43.1,24.7,-10.8,-19.5,-2.2,0.019142944175489403,0.05742883252646821
+Emp: B vs A,balibase_a_hist,balibase_b_hist,10,41.4,30.5,28.1,10.8,1.9,19.8,0.022367189680572074,0.059645839148192194
+Emp: B vs D,balibase_d_hist,balibase_b_hist,10,33.9,36.1,30.0,-2.2,-12.9,8.5,0.651755243159481,0.8690069908793079
+Emp: E_gap21 vs D,balibase_d_hist,balibase_e_gap21_hist,10,30.7,30.3,39.0,0.3,-8.3,9.0,0.9312651709584119,0.9783759710467486
+Emp: C_gap21 vs D,balibase_d_hist,balibase_c_gap21_hist,10,35.3,37.8,26.9,-2.5,-8.9,3.8,0.38651134808236176,0.5610134666045975
+Emp: C_gap21 vs B,balibase_b_hist,balibase_c_gap21_hist,10,28.3,33.9,37.8,-5.6,-12.1,0.9,0.08213431414492003,0.1792021399525528
+Emp: No struct. B vs D,balibase_d_noguid_hist,balibase_b_noguid_hist,10,43.2,39.7,17.1,3.6,-4.1,11.2,0.31783308200657867,0.5568425331140523
+Emp: No struct. C_gap21 vs D,balibase_d_noguid_hist,balibase_c_gap21_noguid_hist,10,43.6,43.7,12.7,-0.2,-13.9,13.6,0.9783759710467486,0.9783759710467486
+Emp: D vs D_nostruct,balibase_d_noguid_hist,balibase_d_hist,10,55.6,32.2,12.2,23.4,12.0,34.8,0.0012268576147962454,0.007361145688777472
+Emp: D + cons. vs D,balibase_d_hist,balibase_d_cons_hist,10,34.6,32.0,33.4,2.5,-3.9,9.0,0.3973845388449232,0.5610134666045975
+Emp: D_nostruct + cons. vs D_nostruct,balibase_d_noguid_hist,balibase_d_cons_nostruct_hist,10,43.6,38.0,18.5,5.6,-4.6,15.8,0.24449892406141882,0.48899784812283764
+Emp: D_nostruct + cons. vs D,balibase_d_hist,balibase_d_cons_nostruct_hist,10,31.9,54.7,13.4,-22.9,-33.6,-12.1,0.0009581774932015821,0.007361145688777472
+Emp: D_nostruct + cons. vs D + cons.,balibase_d_cons_hist,balibase_d_cons_nostruct_hist,10,27.8,52.9,19.3,-25.1,-34.1,-16.0,0.0001462660332775391,0.002555268549633646

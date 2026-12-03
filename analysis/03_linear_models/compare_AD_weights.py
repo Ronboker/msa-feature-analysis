@@ -1,3 +1,8 @@
+"""Report Section 3.4: as compare_AD.py, but tests the sequence-weighted SoP features (Henikoff, Clustal):
+D without them, E plus only the weighted SoP, and A plus the weighted SoP.
+
+Usage (in this folder): python compare_AD_weights.py
+"""
 import time, numpy as np, pandas as pd
 t0 = time.time()
 CSV = "../csv/"

@@ -45,3 +45,8 @@ __pycache__/
 **/logs/
 **/nohup.out
 *.log
+
+# copy of the model code made for the cluster upload (the repository copy is model/sp_alternative)
+/analysis/02_feature_selection/cluster_sbfe/sp_alternative/
+/analysis/02_feature_selection/cluster_sbfe/logs/
+/data/_to_delete/

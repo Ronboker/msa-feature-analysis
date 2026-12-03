@@ -1,0 +1,24 @@
+D − 12 vs D	82.1 vs 81.8, n.s. (P = 0.76, q = 0.83)	+0.0005 (P < 0.001, q = 0.002)	n.s. (P = 0.14, q = 0.21)	–	The 12 carry a small effect
+E vs D	82.4 vs 81.8, n.s. (P = 0.63, q = 0.74)	0.0000 [−0.0004, 0.0004], n.s. (P = 0.60, q = 0.72)	−0.0004, n.s. (P = 0.61, q = 0.72)	–	Counts can replace the 12 (TOST P < 0.001)
+E − 4 vs E	n.s. (P = 0.75, q = 0.83)	n.s. (P = 0.61, q = 0.73)	−0.0029 (P = 0.001, q = 0.002)	–	Gap SoP needed
+A vs D	n.s. (P = 0.80, q = 0.85)	n.s. (P = 0.28, q = 0.38)	−0.0125 (P < 0.001, q < 0.001)	–	SoP needed
+E-LearnedSoP vs D	84.4 vs 82.5, n.s. (P = 0.11, q = 0.17)	−0.0001, n.s. (P = 0.79, q = 0.85)	−0.0027 (bootstrap), n.s. over seeds (P = 0.16, q = 0.22)	–	Less overfitting
+Model 1: E raw vs D	–	–	0.903 vs 0.917 (P = 0.008, q = 0.016)	–	Raw counts rank worse
+Model 1: E norm. vs D	–	–	0.912 vs 0.917, n.s. (P = 0.47, q = 0.59)	–	Relative frequencies: n.s.
+D + cons. vs D	86.0 vs 82.5 (+3.2 [1.0, 5.6]) (P = 0.010, q = 0.019)	0.0308 vs 0.0320 (P < 0.001, q < 0.001)	–	0.615 vs 0.501 (P < 0.001, q < 0.001)	Significant gain
+E + cons. vs D + cons.	−2.5 [−4.7, −0.3], n.s. over seeds (P = 0.032, q = 0.055)	+0.0006, n.s. (P = 0.030, q = 0.052)	–	– (not tested)	Counts no longer help
+D − 12 vs D	+0.5, n.s. (P = 0.75, q = 0.83)	–	n.s. (P = 0.73, q = 0.82)	n.s. (P = 0.11, q = 0.17)	The 12 not needed (TOST P = 0.002)
+E vs D	−1.9, n.s. (P = 0.33, q = 0.43)	–	−0.0049, n.s. (P = 0.24, q = 0.34)	−0.023 (P < 0.001, q = 0.002)	210 counts did not help
+A vs D	−4.2, n.s. (P = 0.037, q = 0.063)	–	−0.0057, n.s. (P = 0.22, q = 0.31)	−0.037 (P < 0.001, q < 0.001)	–
+B vs A	+4.9 [0.7, 9.2], n.s. over seeds (P = 0.048, q = 0.080)	–	+0.012, n.s. (P = 0.062, q = 0.099)	+0.014, n.s. (P = 0.095, q = 0.15)	Dropping the 210: trend only
+B vs D	+2.0 [−2.4, 6.4], n.s. (P = 0.72, q = 0.81)	–	+0.0067, n.s. (P = 0.083, q = 0.13)	−0.022 (P = 0.003, q = 0.006)	Picking n.s. (not equivalent), ranking worse
+E_gap21 vs D	n.s. (P = 0.62, q = 0.73)	–	n.s. (P = 0.97, q = 0.98)	n.s. (P = 0.37, q = 0.48)	–
+C_gap21 vs D	−0.4 [−5.1, 4.2], n.s. (P = 0.49, q = 0.61)	–	n.s. (P = 0.59, q = 0.72)	−0.044 (P = 0.004, q = 0.008)	Picking n.s., ranking worse
+C_gap21 vs B	−2.4 [−6.4, 1.7], n.s. (P = 0.23, q = 0.32)	–	−0.0088, n.s. (P = 0.046, q = 0.076)	–	No significant difference
+No struct.: B vs D	+2.4 [−1.9, 6.8], n.s. (P = 0.29, q = 0.39)	–	n.s. (P = 0.71, q = 0.80)	−0.040 (P < 0.001, q = 0.001)	–
+No struct.: C_gap21 vs D	−1.0 [−6.0, 4.0], n.s. (P = 0.79, q = 0.85)	–	n.s. (P = 0.80, q = 0.85)	−0.082 (P < 0.001, q < 0.001)	–
+D vs D_nostruct	+10.2 [4.6, 15.0] (P = 0.014, q = 0.027)	−0.0053 (P < 0.001, q < 0.001)	–	+0.144 (P < 0.001, q < 0.001)	Largest effect
+D + cons. vs D	−0.2, n.s. (P = 0.94, q = 0.96)	n.s. (P = 0.98, q = 0.99)	–	+0.026 (P < 0.001, q < 0.001)	Ranking only
+D_nostruct + cons. vs D_nostruct	+4.5 [−0.4, 9.3], n.s. (P = 0.065, q = 0.10)	−0.0014, n.s. (P = 0.13, q = 0.19)	+0.0154 (P < 0.001, q < 0.001)	+0.083 (P < 0.001, q < 0.001)	Recovers part of the ranking
+D_nostruct + cons. vs D	−5.5 [−10.5, −0.2] (P = 0.027, q = 0.047)	+0.0039 (P < 0.001, q < 0.001)	n.s. (P = 0.94, q = 0.96)	−0.062 (P < 0.001, q < 0.001)	Not a replacement
+D_nostruct + cons. vs D + cons.	−6.1 [−10.4, −1.7] (P = 0.008, q = 0.016)	+0.0040 (P = 0.002, q = 0.004)	−0.0067 (P = 0.003, q = 0.008)	−0.088 (P < 0.001, q < 0.001)	Structure still appears needed

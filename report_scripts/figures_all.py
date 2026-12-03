@@ -12,6 +12,6 @@ from _run import *
 FIGS = HERE / "figures"
 OUTD = HERE / "results" / "figures"
 OUTD.mkdir(parents=True, exist_ok=True)
-for script in ["make_figures.py", "make_fig01_named.py", "make_fig01b.py", "make_fig_v3.py"]:
+for script in ["make_figures.py", "make_fig01_named.py", "make_fig01b.py", "make_fig_v3.py", "make_fig13_all_aligners.py", "make_fig09_feature_sets.py"]:
     run([FIGS / script], cwd=OUTD)
 print("figures in", OUTD)

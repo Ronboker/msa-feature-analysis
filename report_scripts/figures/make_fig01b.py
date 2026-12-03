@@ -1,4 +1,4 @@
-"""Figure 1b: correlation heatmaps for all four views (simulated / empirical, all MSAs / within families).
+"""Figure 1b: correlation heatmaps for all four views (simulated / empirical, all MSAs / within MSA-batches).
 
 Reads the cluster_check.py outputs.
 Usage: python make_fig01b.py   (writes fig01b_correlation_all_views.png into the current folder)
@@ -11,9 +11,9 @@ from scipy.spatial.distance import squareform
 from style import CLUSTER_CHECK, plt
 
 panels = [("orthomam_opt1_pooled_model1", "a. Simulated, all MSAs (Model 1 view)"),
-          ("orthomam_opt2_withinfamily_model2", "b. Simulated, within families (Model 2 view)"),
+          ("orthomam_opt2_withinfamily_model2", "b. Simulated, within MSA-batches (Model 2 view)"),
           ("balibase_opt1_pooled_model1", "c. Empirical, all MSAs (Model 1 view)"),
-          ("balibase_opt2_withinfamily_model2", "d. Empirical, within families (Model 2 view)")]
+          ("balibase_opt2_withinfamily_model2", "d. Empirical, within MSA-batches (Model 2 view)")]
 fig, axs = plt.subplots(2, 2, figsize=(11, 11))
 for ax, (tag, title) in zip(axs.flat, panels):
     C = pd.read_csv(CLUSTER_CHECK / f"corr_{tag}.csv", index_col=0)

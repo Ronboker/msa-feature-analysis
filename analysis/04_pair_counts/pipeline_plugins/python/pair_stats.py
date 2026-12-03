@@ -1,3 +1,9 @@
+"""Plug-in for the MSAStats feature pipeline of Serok et al.: the 231 aligned symbol-pair counts of one MSA.
+
+PairStats counts, over all pairs of sequences and all columns, how often each unordered pair of symbols
+(20 amino acids and the gap '-') is aligned; it follows the pattern of classes/gaps_stats.py.
+Used by the feature pipeline, not run on its own.
+"""
 # my new_feature(Ron)
 # Wraps the column-pair counting logic from lab/my_new_feature.py so it plugs
 # into the MSAStats pipeline (see classes/gaps_stats.py for the same pattern).

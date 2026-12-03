@@ -1,3 +1,9 @@
+"""Adds the pair-count features (combined.csv) to the OrthoMaM feature table, matched on (code1, code).
+
+Checks how many (code1, code) keys are shared with the production OrthoMaM and BAliBASE tables, removes duplicate
+keys, and writes orthomam_features_with_pair_counts.csv. Paths are relative to the folder it is run from.
+Usage: python merge_ksenia_features.py
+"""
 import pandas as pd
 COMBINED_PATH = "combined.csv"
 PRODUCTION_PATH = "orthomam_features_w_aligner_090426.csv"

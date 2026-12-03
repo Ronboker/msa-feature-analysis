@@ -1,0 +1,32 @@
+23765: 400 MSAs, 60 sequences, 5000 residues sampled, could not compare with the true alignment file ('Acomys_russatus')
+   PERMANOVA by aligner: R2 = 0.52, pseudo-F = 144.0, p = 0.001; PCoA axes 1-2 keep 31% and 18%
+26086: 400 MSAs, 50 sequences, 5000 residues sampled, could not compare with the true alignment file ('Aotus_nancymaae')
+   PERMANOVA by aligner: R2 = 0.37, pseudo-F = 76.6, p = 0.001; PCoA axes 1-2 keep 21% and 11%
+BBA0016: 400 MSAs, 42 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0007
+   PERMANOVA by aligner: R2 = 0.29, pseudo-F = 52.9, p = 0.001; PCoA axes 1-2 keep 29% and 6%
+BBS30030: 400 MSAs, 62 sequences, 5000 residues sampled, could not compare with the true alignment file ('1a06_')
+   PERMANOVA by aligner: R2 = 0.41, pseudo-F = 90.6, p = 0.001; PCoA axes 1-2 keep 39% and 4%
+23765: 400 MSAs, 60 sequences, 5000 residues sampled, could not compare with the true alignment file ("60 MSA sequences not in the true file, e.g. 'Acomys_russatus'")
+   PERMANOVA by aligner: R2 = 0.52, pseudo-F = 144.0, p = 0.001; PCoA axes 1-2 keep 31% and 18%
+26086: 400 MSAs, 50 sequences, 5000 residues sampled, could not compare with the true alignment file ("50 MSA sequences not in the true file, e.g. 'Aotus_nancymaae'")
+   PERMANOVA by aligner: R2 = 0.37, pseudo-F = 76.6, p = 0.001; PCoA axes 1-2 keep 21% and 11%
+BBA0016: 400 MSAs, 42 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0007
+   PERMANOVA by aligner: R2 = 0.29, pseudo-F = 52.9, p = 0.001; PCoA axes 1-2 keep 29% and 6%
+BBS30030: 400 MSAs, 62 sequences, 5000 residues sampled, could not compare with the true alignment file ("62 MSA sequences not in the true file, e.g. '1a06_'")
+   PERMANOVA by aligner: R2 = 0.41, pseudo-F = 90.6, p = 0.001; PCoA axes 1-2 keep 39% and 4%
+23765: 400 MSAs, 60 sequences, 5000 residues sampled, could not compare with the true alignment file ("60 MSA sequences not in the true file, e.g. 'Acomys_russatus'"); file=23765_true_tree.txt, sequences read=0, first line='(Mastomys_coucha:0.09878,(((((((((((((((((((Bison_bison_biso'
+   PERMANOVA by aligner: R2 = 0.52, pseudo-F = 144.0, p = 0.001; PCoA axes 1-2 keep 31% and 18%
+26086: 400 MSAs, 50 sequences, 5000 residues sampled, could not compare with the true alignment file ("50 MSA sequences not in the true file, e.g. 'Aotus_nancymaae'"); file=26086_true_tree.txt, sequences read=0, first line='(Phyllostomus_discolor:0.17315,(((((((((((((((Callithrix_jac'
+   PERMANOVA by aligner: R2 = 0.37, pseudo-F = 76.6, p = 0.001; PCoA axes 1-2 keep 21% and 11%
+BBA0016: 400 MSAs, 42 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0007
+   PERMANOVA by aligner: R2 = 0.29, pseudo-F = 52.9, p = 0.001; PCoA axes 1-2 keep 29% and 6%
+BBS30030: 400 MSAs, 62 sequences, 5000 residues sampled, could not compare with the true alignment file ("62 MSA sequences not in the true file, e.g. '1a06_'"); file=BBS30030_true_tree.txt, sequences read=0, first line='(((((((1a06_:0.689264,KMLC_DICDI:0.365896):0.623468,CDS1_SCH'
+   PERMANOVA by aligner: R2 = 0.41, pseudo-F = 90.6, p = 0.001; PCoA axes 1-2 keep 39% and 4%
+23765: 400 MSAs, 60 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0012
+   PERMANOVA by aligner: R2 = 0.52, pseudo-F = 144.0, p = 0.001; PCoA axes 1-2 keep 31% and 18%
+26086: 400 MSAs, 50 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0013
+   PERMANOVA by aligner: R2 = 0.37, pseudo-F = 76.6, p = 0.001; PCoA axes 1-2 keep 21% and 11%
+BBA0016: 400 MSAs, 42 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0007
+   PERMANOVA by aligner: R2 = 0.29, pseudo-F = 52.9, p = 0.001; PCoA axes 1-2 keep 29% and 6%
+BBS30030: 400 MSAs, 62 sequences, 5000 residues sampled, our d_seq vs the table: mean abs difference 0.0018
+   PERMANOVA by aligner: R2 = 0.41, pseudo-F = 90.6, p = 0.001; PCoA axes 1-2 keep 39% and 4%

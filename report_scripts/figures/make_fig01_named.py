@@ -33,7 +33,7 @@ for i in range(1, len(cl) + 1):           # a box around every cluster of 4 or m
             ax.add_patch(plt.Rectangle((s - .5, s - .5), i - s, i - s, fill=False, ec="black", lw=1.0))
         s = i
 cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01)
-cb.set_label("Pearson r (within families)")
+cb.set_label("Pearson r (within MSA-batches)")
 fig.tight_layout()
 fig.savefig("fig01_correlation_heatmap_named.png", dpi=220, bbox_inches="tight", facecolor="white")
 print("saved fig01_correlation_heatmap_named.png", len(names), "features")

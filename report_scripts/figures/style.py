@@ -16,7 +16,7 @@ SBFE = ROOT / "results" / "02_feature_selection" / "sbfe_full" / "seed_1234"
 THE_DATA = LAB1 / "csv" / "the data"
 
 GREY, BLUE, LIGHT, DARK = "#9AA0A6", "#2E5F99", "#D5DAE1", "#3C4043"
-AL = ["MAFFT", "PRANK", "Muscle", "BAli-Phy"]
+AL = ["MAFFT", "PRANK", "Muscle5", "BAli-Phy"]
 
 
 def use_report_style():

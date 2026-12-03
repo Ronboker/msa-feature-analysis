@@ -1,0 +1,15 @@
+figure,comparison,X,Y,x_closer,same,y_closer,diff,ci_lo,ci_hi,P,q_table3,success_diff
+fig09,D-noSubSoP vs D,model_d_nosubst,model_d,22.9412,45.4412,31.6176,-8.6765,-14.9386,-2.4144,0.012,0.0413,0.2941
+fig09,E vs D,model_d_subst2pairs,model_d,29.5588,41.0294,29.4118,0.1471,-6.9957,7.2898,0.9639,0.9784,0.5882
+fig09,E-LearnedSoP vs D,model_e_learned_hist,model_d_hist,25.8824,47.6471,26.4706,-0.5882,-9.8819,8.7054,0.8893,0.9784,1.9118
+fig09,A vs D,model_a,model_d,33.9706,32.3529,33.6765,0.2941,-6.8028,7.3911,0.9274,0.9784,0.2941
+fig09,D-noSubSoP vs D,balibase_d_m12_hist,balibase_d_hist,28.1356,46.7797,25.0847,3.0508,-4.5059,10.6076,0.3849,0.561,0.5085
+fig09,E vs D,balibase_e_hist,balibase_d_hist,34.0678,25.5932,40.339,-6.2712,-13.3653,0.8229,0.0766,0.1792,-1.8644
+fig09,A vs D,balibase_a_hist,balibase_d_hist,32.2034,24.7458,43.0508,-10.8475,-19.4627,-2.2322,0.0191,0.0574,-4.2373
+fig09,B vs D,balibase_b_hist,balibase_d_hist,33.8983,30.0,36.1017,-2.2034,-12.8818,8.4751,0.6518,0.869,0.678
+fig09,E_gap21 vs D,balibase_e_gap21_hist,balibase_d_hist,30.678,38.9831,30.339,0.339,-8.3066,8.9845,0.9313,0.9784,0.8475
+fig09,C_gap21 vs D,balibase_c_gap21_hist,balibase_d_hist,35.2542,26.9492,37.7966,-2.5424,-8.862,3.7772,0.3865,0.561,-1.5254
+fig09b,A vs D,balibase_a_hist,balibase_d_hist,32.2034,24.7458,43.0508,-10.8475,-19.4627,-2.2322,0.0191,0.0574,-4.2373
+fig09b,B vs A,balibase_b_hist,balibase_a_hist,41.3559,28.1356,30.5085,10.8475,1.934,19.7609,0.0224,0.0596,4.9153
+fig09b,B vs D,balibase_b_hist,balibase_d_hist,33.8983,30.0,36.1017,-2.2034,-12.8818,8.4751,0.6518,0.869,0.678
+fig09b,C_gap21 vs D,balibase_c_gap21_hist,balibase_d_hist,35.2542,26.9492,37.7966,-2.5424,-8.862,3.7772,0.3865,0.561,-1.5254

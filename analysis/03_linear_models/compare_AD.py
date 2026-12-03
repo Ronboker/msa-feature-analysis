@@ -1,3 +1,10 @@
+"""Report Section 3.4: Ridge models that rank MSAs within MSA-batches, with different descriptions of the
+substitutions (A: 231 pairs, D: all 88 SoP, E: BLOSUM62/PAM250 SoP, I: identical/different counts, N: none).
+
+Reads ../csv/Model_A.csv, Model_D.csv (headers) and merged_features_ordered.csv; prints the within-MSA-batch
+Spearman correlation of each feature set (5-fold MSA-batch cross-validation).
+Usage (in this folder): python compare_AD.py
+"""
 import time, numpy as np, pandas as pd
 t0 = time.time()
 CSV = "../csv/"

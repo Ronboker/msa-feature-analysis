@@ -1,4 +1,12 @@
+"""Backward feature elimination with retraining for Model 2 (the single run behind report Section 3.2 / Fig. 3).
 
+Each round retrains Model 2 on the remaining features, computes the permutation importance of every feature on the
+test MSA-batches and removes the least important one; the within-MSA-batch Spearman correlation is recorded per round.
+One train/test split (seed 1234); features and the best round are chosen on the test set, so the result may be
+optimistic. The repeated, validated version (5 seeds, per aligner, added features) is cluster_sbfe/sbfe_multi.py.
+Writes results/02_feature_selection/sbfe_full/seed_1234/<dataset>/ (history, removed features, curve).
+Usage: python sequential_elimination_full.py --help
+"""
 from __future__ import annotations
 import sys
 import gc

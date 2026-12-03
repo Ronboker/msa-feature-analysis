@@ -1,0 +1,289 @@
+section,test,statistic,p,n,note,q_BH,significant_FDR5
+T3 sim,T3 sim: D-12 vs D | success,"81.7647 -> 82.0588 (diff +0.2941), t=0.32",0.7577400727729557,10,paired t over seeds,0.8271513771491044,False
+T3 sim,T3 sim: D-12 vs D | pick_dseq,"0.0322 -> 0.0327 (diff +0.0005), t=4.98",0.0007552756097221,10,paired t over seeds,0.0018581592440104222,True
+T3 sim,T3 sim: D-12 vs D | pearson,"0.8005 -> 0.8009 (diff +0.0004), t=0.25",0.8085838527223528,10,paired t over seeds,0.8564999328836774,False
+T3 sim,T3 sim: D-12 vs D | pearson_fair,"0.9521 -> 0.9502 (diff -0.0019), t=-1.61",0.1423256775758878,10,paired t over seeds,0.20662509536397922,False
+T3 sim,T3 sim: E vs D | success,"81.7647 -> 82.3529 (diff +0.5882), t=0.50",0.6313989589706275,10,paired t over seeds,0.737061641900406,False
+T3 sim,T3 sim: E vs D | pick_dseq,"0.0322 -> 0.0322 (diff +0.0001), t=0.54",0.5990045466737055,10,paired t over seeds,0.716800419868953,False
+T3 sim,T3 sim: E vs D | pearson,"0.8005 -> 0.8042 (diff +0.0037), t=2.24",0.0519992711278866,10,paired t over seeds,0.0852725225169277,False
+T3 sim,T3 sim: E vs D | pearson_fair,"0.9521 -> 0.9514 (diff -0.0007), t=-0.53",0.6081241562934806,10,paired t over seeds,0.7216743099582383,False
+T3 sim,T3 sim: E-4 vs E | success,"82.3529 -> 82.0588 (diff -0.2941), t=-0.33",0.7509058687700353,10,paired t over seeds,0.8271513771491044,False
+T3 sim,T3 sim: E-4 vs E | pick_dseq,"0.0322 -> 0.0321 (diff -0.0001), t=-0.52",0.614069270590825,10,paired t over seeds,0.7257182288800658,False
+T3 sim,T3 sim: E-4 vs E | pearson,"0.8042 -> 0.8038 (diff -0.0005), t=-0.30",0.772513233112727,10,paired t over seeds,0.8368893358721209,False
+T3 sim,T3 sim: E-4 vs E | pearson_fair,"0.9514 -> 0.9484 (diff -0.0029), t=-4.78",0.0010052708657765,10,paired t over seeds,0.0023566185869842537,True
+T3 sim,T3 sim: A vs D | success,"81.7647 -> 82.0588 (diff +0.2941), t=0.26",0.8013417218378218,10,paired t over seeds,0.8519841354855652,False
+T3 sim,T3 sim: A vs D | pick_dseq,"0.0322 -> 0.0326 (diff +0.0004), t=1.14",0.2819079299190626,10,paired t over seeds,0.37675545774229857,False
+T3 sim,T3 sim: A vs D | pearson,"0.8005 -> 0.7981 (diff -0.0024), t=-1.20",0.2612841950324732,10,paired t over seeds,0.35584418942517776,False
+T3 sim,T3 sim: A vs D | pearson_fair,"0.9521 -> 0.9384 (diff -0.0137), t=-6.99",6.39945301860267e-05,10,paired t over seeds,0.00019893951775221342,True
+T3 sim,T3 sim: E-LearnedSoP vs D | success,"82.5000 -> 84.4118 (diff +1.9118), t=1.78",0.1090777159303158,10,paired t over seeds,0.16682474201107123,False
+T3 sim,T3 sim: E-LearnedSoP vs D | pick_dseq,"0.0320 -> 0.0319 (diff -0.0001), t=-0.27",0.794439422552623,10,paired t over seeds,0.8509725649814613,False
+T3 sim,T3 sim: E-LearnedSoP vs D | pearson,"0.8039 -> 0.8016 (diff -0.0023), t=-1.55",0.1560328309119547,10,paired t over seeds,0.22424818914984446,False
+T3 sim,T3 sim: Model1 E raw vs D | success,"70.5882 -> 71.0294 (diff +0.4412), t=0.54",0.6043569787796101,10,paired t over seeds,0.7201920663790353,False
+T3 sim,T3 sim: Model1 E raw vs D | pick_dseq,"0.0382 -> 0.0389 (diff +0.0007), t=4.01",0.003070253154781,10,paired t over seeds,0.006702995437155465,True
+T3 sim,T3 sim: Model1 E raw vs D | pearson,"0.9174 -> 0.9034 (diff -0.0139), t=-3.38",0.0080751348940934,10,paired t over seeds,0.0161502697881868,True
+T3 sim,T3 sim: Model1 E norm vs D | success,"70.5882 -> 69.8529 (diff -0.7353), t=-0.55",0.5959939908531489,10,paired t over seeds,0.7161944595966411,False
+T3 sim,T3 sim: Model1 E norm vs D | pick_dseq,"0.0382 -> 0.0386 (diff +0.0004), t=1.34",0.2120135527811374,10,paired t over seeds,0.3004517321056755,False
+T3 sim,T3 sim: Model1 E norm vs D | pearson,"0.9174 -> 0.9123 (diff -0.0051), t=-0.76",0.4690560172498297,10,paired t over seeds,0.5935841634223509,False
+T3 sim,T3 sim: D+cons vs D | success,"82.5000 -> 86.0294 (diff +3.5294), t=3.27",0.009640616412506,10,paired t over seeds,0.018756573428413033,True
+T3 sim,T3 sim: D+cons vs D | pick_dseq,"0.0320 -> 0.0308 (diff -0.0012), t=-7.43",3.981198833872548e-05,10,paired t over seeds,0.0001293889621008578,True
+T3 sim,T3 sim: D+cons vs D | pearson,"0.8039 -> 0.8073 (diff +0.0034), t=1.74",0.1164884783646316,10,paired t over seeds,0.174427773886307,False
+T3 sim,T3 sim: D+cons vs D | rho_mafft,"0.8878 -> 0.9098 (diff +0.0220), t=11.96",7.946127685242225e-07,10,paired t over seeds,3.2936123448975017e-06,True
+T3 sim,T3 sim: D+cons vs D | rho_prank,"0.9206 -> 0.9414 (diff +0.0208), t=10.81",1.871082560494878e-06,10,paired t over seeds,7.231481247318042e-06,True
+T3 sim,T3 sim: D+cons vs D | rho_muscle,"0.7860 -> 0.7798 (diff -0.0062), t=-2.47",0.0354633168591916,10,paired t over seeds,0.06073358456125028,False
+T3 sim,T3 sim: D+cons vs D | rho_baliphy,"0.5007 -> 0.6146 (diff +0.1140), t=16.76",4.2884504346670975e-08,10,paired t over seeds,2.1901729005621247e-07,True
+T3 sim,T3 sim: E+cons vs D+cons | success,"86.0294 -> 82.7941 (diff -3.2353), t=-2.54",0.0317909281043584,10,paired t over seeds,0.05544027706003965,False
+T3 sim,T3 sim: E+cons vs D+cons | pick_dseq,"0.0308 -> 0.0313 (diff +0.0006), t=2.58",0.0297065078829419,10,paired t over seeds,0.052123075181112775,False
+T3 sim,T3 sim: E+cons vs D+cons | pearson,"0.8073 -> 0.8063 (diff -0.0010), t=-0.49",0.6368084124857823,10,paired t over seeds,0.7403544958168038,False
+T6 sim,T6 sim: B vs B_total (network) | success,"80.2941 -> 78.8235 (diff -1.4706), t=-2.24",0.0521772427988194,10,paired t over seeds,0.0852725225169277,False
+T6 sim,T6 sim: B vs B_total (network) | pick_dseq,"0.0347 -> 0.0348 (diff +0.0001), t=0.81",0.4378063128482147,10,paired t over seeds,0.5589848458687027,False
+T6 sim,T6 sim: B vs B_total (network) | pearson,"0.7837 -> 0.7841 (diff +0.0004), t=0.33",0.7504617933212164,10,paired t over seeds,0.8271513771491044,False
+T6 sim,T6 sim: B vs B_total (network) | rho_mafft,"0.7082 -> 0.7135 (diff +0.0053), t=1.17",0.2711221487322005,10,paired t over seeds,0.3640419461850204,False
+T6 sim,T6 sim: B vs B_total (network) | rho_prank,"0.8640 -> 0.8639 (diff -0.0002), t=-0.18",0.8617567889301035,10,paired t over seeds,0.8994979621679183,False
+T6 sim,T6 sim: B vs B_total (network) | rho_muscle,"0.5544 -> 0.5584 (diff +0.0040), t=0.62",0.5525715476153437,10,paired t over seeds,0.6753652248631978,False
+T6 sim,T6 sim: B vs B_total (network) | rho_baliphy,"0.3294 -> 0.3257 (diff -0.0038), t=-0.43",0.6776987818605289,10,paired t over seeds,0.7721986120004433,False
+T3 emp,T3 emp: D-12 vs D | success,"64.7458 -> 65.2542 (diff +0.5085), t=0.32",0.7547728426071028,10,paired t over seeds,0.8271513771491044,False
+T3 emp,T3 emp: D-12 vs D | pick_dseq,"0.1983 -> 0.1982 (diff -0.0001), t=-0.08",0.9367682205813296,10,paired t over seeds,0.9611355482104659,False
+T3 emp,T3 emp: D-12 vs D | pearson,"0.8795 -> 0.8806 (diff +0.0011), t=0.35",0.7347548063794114,10,paired t over seeds,0.8176648818074383,False
+T3 emp,T3 emp: D-12 vs D | rho_mafft,"0.7987 -> 0.7993 (diff +0.0006), t=0.21",0.8389110410920266,10,paired t over seeds,0.885345231558375,False
+T3 emp,T3 emp: D-12 vs D | rho_prank,"0.9296 -> 0.9338 (diff +0.0042), t=1.72",0.1191559289688066,10,paired t over seeds,0.17657303463771343,False
+T3 emp,T3 emp: D-12 vs D | rho_muscle,"0.4153 -> 0.4113 (diff -0.0039), t=-0.68",0.516485053211087,10,paired t over seeds,0.6367014018033227,False
+T3 emp,T3 emp: D-12 vs D | rho_baliphy,"0.6080 -> 0.5999 (diff -0.0081), t=-1.75",0.1132559719384558,10,paired t over seeds,0.17048004197051767,False
+T3 emp,T3 emp: E vs D | success,"64.7458 -> 62.8814 (diff -1.8644), t=-1.04",0.3259614455185246,10,paired t over seeds,0.4276374927444864,False
+T3 emp,T3 emp: E vs D | pick_dseq,"0.1983 -> 0.1986 (diff +0.0004), t=0.36",0.7265744181248841,10,paired t over seeds,0.811719857748894,False
+T3 emp,T3 emp: E vs D | pearson,"0.8795 -> 0.8753 (diff -0.0042), t=-1.25",0.2440047071532948,10,paired t over seeds,0.3371272765499629,False
+T3 emp,T3 emp: E vs D | rho_mafft,"0.7987 -> 0.7901 (diff -0.0087), t=-1.97",0.0804905434947519,10,paired t over seeds,0.12648513977746728,False
+T3 emp,T3 emp: E vs D | rho_prank,"0.9296 -> 0.9209 (diff -0.0087), t=-1.77",0.110538945021819,10,paired t over seeds,0.16727057289015998,False
+T3 emp,T3 emp: E vs D | rho_muscle,"0.4153 -> 0.3883 (diff -0.0270), t=-3.79",0.0042560915220527,10,paired t over seeds,0.009016608705978313,True
+T3 emp,T3 emp: E vs D | rho_baliphy,"0.6080 -> 0.5849 (diff -0.0231), t=-5.10",0.0006486348054748,10,paired t over seeds,0.001613126559702546,True
+T3 emp,T3 emp: A vs D | success,"64.7458 -> 60.5085 (diff -4.2373), t=-2.44",0.0373799506057845,10,paired t over seeds,0.06325837794825069,False
+T3 emp,T3 emp: A vs D | pick_dseq,"0.1983 -> 0.1998 (diff +0.0016), t=1.78",0.1083512590791022,10,paired t over seeds,0.1666046241753937,False
+T3 emp,T3 emp: A vs D | pearson,"0.8795 -> 0.8734 (diff -0.0061), t=-1.31",0.2232874854228577,10,paired t over seeds,0.31304029819086915,False
+T3 emp,T3 emp: A vs D | rho_mafft,"0.7987 -> 0.7731 (diff -0.0256), t=-3.76",0.0044770016427988,10,paired t over seeds,0.009346149414893845,True
+T3 emp,T3 emp: A vs D | rho_prank,"0.9296 -> 0.9233 (diff -0.0063), t=-1.64",0.1359794595766535,10,paired t over seeds,0.19841900734144338,False
+T3 emp,T3 emp: A vs D | rho_muscle,"0.4153 -> 0.3831 (diff -0.0321), t=-3.04",0.014074204686593,10,paired t over seeds,0.02658699534549611,True
+T3 emp,T3 emp: A vs D | rho_baliphy,"0.6080 -> 0.5715 (diff -0.0365), t=-6.28",0.0001442678367792,10,paired t over seeds,0.000412606013188512,True
+T3 emp,T3 emp: B vs A | success,"60.5085 -> 65.4237 (diff +4.9153), t=2.29",0.0481260237771942,10,paired t over seeds,0.07956094104206672,False
+T3 emp,T3 emp: B vs A | pick_dseq,"0.1998 -> 0.1991 (diff -0.0008), t=-0.90",0.3940378792561848,10,paired t over seeds,0.5099313731550627,False
+T3 emp,T3 emp: B vs A | pearson,"0.8734 -> 0.8855 (diff +0.0121), t=2.13",0.0618982411895661,10,paired t over seeds,0.09945447741694328,False
+T3 emp,T3 emp: B vs A | rho_mafft,"0.7731 -> 0.7862 (diff +0.0131), t=3.35",0.0084579237616795,10,paired t over seeds,0.016682525488554048,True
+T3 emp,T3 emp: B vs A | rho_prank,"0.9233 -> 0.9345 (diff +0.0112), t=5.92",0.0002243852425527,10,paired t over seeds,0.000623050285146332,True
+T3 emp,T3 emp: B vs A | rho_muscle,"0.3831 -> 0.4109 (diff +0.0278), t=2.73",0.0230364659623158,10,paired t over seeds,0.041698919400141254,True
+T3 emp,T3 emp: B vs A | rho_baliphy,"0.5715 -> 0.5856 (diff +0.0140), t=1.87",0.0945757336123905,10,paired t over seeds,0.14700358594099827,False
+T3 emp,T3 emp: B vs D | success,"64.7458 -> 65.4237 (diff +0.6780), t=0.37",0.7214631725769569,10,paired t over seeds,0.8091704602235673,False
+T3 emp,T3 emp: B vs D | pick_dseq,"0.1983 -> 0.1991 (diff +0.0008), t=0.82",0.4337711095841436,10,paired t over seeds,0.5563163109464802,False
+T3 emp,T3 emp: B vs D | pearson,"0.8795 -> 0.8855 (diff +0.0060), t=1.95",0.0829278501928646,10,paired t over seeds,0.12960308827955888,False
+T3 emp,T3 emp: B vs D | rho_mafft,"0.7987 -> 0.7862 (diff -0.0125), t=-2.68",0.0252574428530616,10,paired t over seeds,0.04514767909984761,True
+T3 emp,T3 emp: B vs D | rho_prank,"0.9296 -> 0.9345 (diff +0.0049), t=1.99",0.0772562912810327,10,paired t over seeds,0.12207347683080305,False
+T3 emp,T3 emp: B vs D | rho_muscle,"0.4153 -> 0.4109 (diff -0.0043), t=-0.99",0.3483196563132268,10,paired t over seeds,0.4548832041350816,False
+T3 emp,T3 emp: B vs D | rho_baliphy,"0.6080 -> 0.5856 (diff -0.0224), t=-4.14",0.0025162165738568,10,paired t over seeds,0.005578588683124379,True
+T3 emp,T3 emp: E_gap21 vs D | success,"64.7458 -> 65.5932 (diff +0.8475), t=0.51",0.6223122409941502,10,paired t over seeds,0.7324333371371479,False
+T3 emp,T3 emp: E_gap21 vs D | pick_dseq,"0.1983 -> 0.1985 (diff +0.0002), t=0.27",0.7943532649125846,10,paired t over seeds,0.8509725649814613,False
+T3 emp,T3 emp: E_gap21 vs D | pearson,"0.8795 -> 0.8796 (diff +0.0001), t=0.04",0.9684579520992898,10,paired t over seeds,0.9787242908141233,False
+T3 emp,T3 emp: E_gap21 vs D | rho_mafft,"0.7987 -> 0.7977 (diff -0.0011), t=-0.32",0.7549636120127757,10,paired t over seeds,0.8271513771491044,False
+T3 emp,T3 emp: E_gap21 vs D | rho_prank,"0.9296 -> 0.9372 (diff +0.0076), t=5.82",0.0002543598977779,10,paired t over seeds,0.0006928279120426609,True
+T3 emp,T3 emp: E_gap21 vs D | rho_muscle,"0.4153 -> 0.4043 (diff -0.0109), t=-1.79",0.1062577861259043,10,paired t over seeds,0.16426879368653313,False
+T3 emp,T3 emp: E_gap21 vs D | rho_baliphy,"0.6080 -> 0.6115 (diff +0.0035), t=0.94",0.3718809616721933,10,paired t over seeds,0.48344525017385126,False
+T3 emp,T3 emp: C_gap21 vs D | success,"64.7458 -> 63.2203 (diff -1.5254), t=-0.72",0.487190105250971,10,paired t over seeds,0.6111244302709549,False
+T3 emp,T3 emp: C_gap21 vs D | pick_dseq,"0.1983 -> 0.1991 (diff +0.0009), t=0.88",0.3995026367730823,10,paired t over seeds,0.514674568095052,False
+T3 emp,T3 emp: C_gap21 vs D | pearson,"0.8795 -> 0.8769 (diff -0.0026), t=-0.55",0.5934038650044148,10,paired t over seeds,0.7160907400475216,False
+T3 emp,T3 emp: C_gap21 vs D | rho_mafft,"0.7987 -> 0.7872 (diff -0.0115), t=-2.86",0.0189201140454569,10,paired t over seeds,0.034686875750004315,True
+T3 emp,T3 emp: C_gap21 vs D | rho_prank,"0.9296 -> 0.9311 (diff +0.0015), t=0.45",0.6600054293491122,10,paired t over seeds,0.764216812930551,False
+T3 emp,T3 emp: C_gap21 vs D | rho_muscle,"0.4153 -> 0.4007 (diff -0.0146), t=-2.80",0.0206924179571662,10,paired t over seeds,0.03769446838057028,True
+T3 emp,T3 emp: C_gap21 vs D | rho_baliphy,"0.6080 -> 0.5640 (diff -0.0440), t=-3.91",0.0035800793669923,10,paired t over seeds,0.007698516533532315,True
+T3 emp,T3 emp: C_gap21 vs B | success,"65.4237 -> 63.2203 (diff -2.2034), t=-1.29",0.2308440964563437,10,paired t over seeds,0.32205566627567955,False
+T3 emp,T3 emp: C_gap21 vs B | pick_dseq,"0.1991 -> 0.1991 (diff +0.0000), t=0.05",0.9646678192257576,10,paired t over seeds,0.9783510507041372,False
+T3 emp,T3 emp: C_gap21 vs B | pearson,"0.8855 -> 0.8769 (diff -0.0086), t=-2.32",0.0457611850453255,10,paired t over seeds,0.07609127280792496,False
+T3 emp,T3 emp: C_gap21 vs B | rho_mafft,"0.7862 -> 0.7872 (diff +0.0010), t=0.44",0.6672293727181844,10,paired t over seeds,0.7663759060136576,False
+T3 emp,T3 emp: C_gap21 vs B | rho_prank,"0.9345 -> 0.9311 (diff -0.0034), t=-1.19",0.2636349462302753,10,paired t over seeds,0.35734405034056266,False
+T3 emp,T3 emp: C_gap21 vs B | rho_muscle,"0.4109 -> 0.4007 (diff -0.0102), t=-2.43",0.0378210159466744,10,paired t over seeds,0.06362829741616988,False
+T3 emp,T3 emp: C_gap21 vs B | rho_baliphy,"0.5856 -> 0.5640 (diff -0.0215), t=-2.21",0.0541800372934731,10,paired t over seeds,0.08804256060189379,False
+T3 emp,T3 emp: nostruct B vs D | success,"54.5763 -> 56.7797 (diff +2.2034), t=1.13",0.2895491693961458,10,paired t over seeds,0.3851677323130125,False
+T3 emp,T3 emp: nostruct B vs D | pick_dseq,"0.2041 -> 0.2040 (diff -0.0001), t=-0.07",0.9464517784002946,10,paired t over seeds,0.9632925573753888,False
+T3 emp,T3 emp: nostruct B vs D | pearson,"0.8646 -> 0.8664 (diff +0.0018), t=0.38",0.7094724433391499,10,paired t over seeds,0.7988547984054996,False
+T3 emp,T3 emp: nostruct B vs D | rho_mafft,"0.7141 -> 0.6364 (diff -0.0777), t=-20.75",6.570252635910701e-09,10,paired t over seeds,3.684494615432275e-08,True
+T3 emp,T3 emp: nostruct B vs D | rho_prank,"0.9052 -> 0.9062 (diff +0.0010), t=0.17",0.8691780899877737,10,paired t over seeds,0.9039452135872846,False
+T3 emp,T3 emp: nostruct B vs D | rho_muscle,"0.2330 -> 0.2262 (diff -0.0069), t=-0.56",0.5874155783124637,10,paired t over seeds,0.7118680313447654,False
+T3 emp,T3 emp: nostruct B vs D | rho_baliphy,"0.4637 -> 0.4235 (diff -0.0402), t=-5.44",0.0004099143743422,10,paired t over seeds,0.001046745634480975,True
+T3 emp,T3 emp: nostruct C_gap21 vs D | success,"54.5763 -> 53.7288 (diff -0.8475), t=-0.28",0.7863519438460302,10,paired t over seeds,0.8486666261885459,False
+T3 emp,T3 emp: nostruct C_gap21 vs D | pick_dseq,"0.2041 -> 0.2055 (diff +0.0014), t=1.09",0.3036673437596342,10,paired t over seeds,0.40022516274311243,False
+T3 emp,T3 emp: nostruct C_gap21 vs D | pearson,"0.8646 -> 0.8659 (diff +0.0012), t=0.26",0.7987848625391953,10,paired t over seeds,0.8519841354855652,False
+T3 emp,T3 emp: nostruct C_gap21 vs D | rho_mafft,"0.7141 -> 0.6277 (diff -0.0864), t=-24.18",1.6917178139514955e-09,10,paired t over seeds,1.0294282867875058e-08,True
+T3 emp,T3 emp: nostruct C_gap21 vs D | rho_prank,"0.9052 -> 0.9026 (diff -0.0027), t=-0.45",0.6633263454781575,10,paired t over seeds,0.7649650597046495,False
+T3 emp,T3 emp: nostruct C_gap21 vs D | rho_muscle,"0.2330 -> 0.1879 (diff -0.0451), t=-4.45",0.001611058786086,10,paired t over seeds,0.003686102502564768,True
+T3 emp,T3 emp: nostruct C_gap21 vs D | rho_baliphy,"0.4637 -> 0.3815 (diff -0.0822), t=-13.25",3.287767184561981e-07,10,paired t over seeds,1.3827961982128332e-06,True
+T3 emp,T3 emp: D vs D_nostruct | success,"54.5763 -> 64.7458 (diff +10.1695), t=3.03",0.0143551469876524,10,paired t over seeds,0.026833804172997296,True
+T3 emp,T3 emp: D vs D_nostruct | pick_dseq,"0.2041 -> 0.1983 (diff -0.0058), t=-5.83",0.0002509792586772,10,paired t over seeds,0.0006901929613622999,True
+T3 emp,T3 emp: D vs D_nostruct | pearson,"0.8646 -> 0.8795 (diff +0.0149), t=4.92",0.0008235237689366,10,paired t over seeds,0.0019959982874226067,True
+T3 emp,T3 emp: D vs D_nostruct | rho_mafft,"0.7141 -> 0.7987 (diff +0.0846), t=15.44",8.785507244362536e-08,10,paired t over seeds,4.187758453146142e-07,True
+T3 emp,T3 emp: D vs D_nostruct | rho_prank,"0.9052 -> 0.9296 (diff +0.0244), t=5.65",0.0003137897809608,10,paired t over seeds,0.0008387278257456898,True
+T3 emp,T3 emp: D vs D_nostruct | rho_muscle,"0.2330 -> 0.4153 (diff +0.1822), t=11.30",1.2821968188969622e-06,10,paired t over seeds,5.093170697285155e-06,True
+T3 emp,T3 emp: D vs D_nostruct | rho_baliphy,"0.4637 -> 0.6080 (diff +0.1443), t=33.23",9.973999480458149e-11,10,paired t over seeds,6.957472808319586e-10,True
+T3 emp,T3 emp: D+cons vs D | success,"64.7458 -> 64.5763 (diff -0.1695), t=-0.07",0.9420178337678196,10,paired t over seeds,0.9622039302057015,False
+T3 emp,T3 emp: D+cons vs D | pick_dseq,"0.1983 -> 0.1983 (diff +0.0000), t=0.02",0.9818705660078072,10,paired t over seeds,0.9887851474585664,False
+T3 emp,T3 emp: D+cons vs D | pearson,"0.8795 -> 0.8869 (diff +0.0074), t=2.36",0.0426970750322049,10,paired t over seeds,0.07141148221760585,False
+T3 emp,T3 emp: D+cons vs D | rho_mafft,"0.7987 -> 0.8189 (diff +0.0202), t=6.32",0.0001384321059528,10,paired t over seeds,0.0003999149727525333,True
+T3 emp,T3 emp: D+cons vs D | rho_prank,"0.9296 -> 0.9354 (diff +0.0058), t=3.13",0.0120736809989309,10,paired t over seeds,0.02302048510462825,True
+T3 emp,T3 emp: D+cons vs D | rho_muscle,"0.4153 -> 0.4165 (diff +0.0012), t=0.14",0.8932552154158027,10,paired t over seeds,0.9256195348149259,False
+T3 emp,T3 emp: D+cons vs D | rho_baliphy,"0.6080 -> 0.6341 (diff +0.0261), t=7.21",5.001990561703218e-05,10,paired t over seeds,0.00015895214451634672,True
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | success,"54.5763 -> 58.9831 (diff +4.4068), t=2.10",0.0654729038676717,10,paired t over seeds,0.10461033802320728,False
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | pick_dseq,"0.2041 -> 0.2024 (diff -0.0017), t=-1.68",0.1270249221495305,10,paired t over seeds,0.18630321915264475,False
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | pearson,"0.8646 -> 0.8797 (diff +0.0151), t=5.54",0.0003629365375831,10,paired t over seeds,0.00094363499771606,True
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | rho_mafft,"0.7141 -> 0.7823 (diff +0.0682), t=15.73",7.457496126996095e-08,10,paired t over seeds,3.67731705572566e-07,True
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | rho_prank,"0.9052 -> 0.9146 (diff +0.0094), t=1.68",0.1264885801277782,10,paired t over seeds,0.18630321915264475,False
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | rho_muscle,"0.2330 -> 0.2893 (diff +0.0563), t=4.76",0.0010294429693716,10,paired t over seeds,0.0023936641401648587,True
+T3 emp,T3 emp: D_nostruct+cons vs D_nostruct | rho_baliphy,"0.4637 -> 0.5465 (diff +0.0829), t=29.50",2.8816054531975547e-10,10,paired t over seeds,1.8314203546988902e-09,True
+T3 emp,T3 emp: D_nostruct+cons vs D | success,"64.7458 -> 58.9831 (diff -5.7627), t=-2.65",0.0265723656989474,10,paired t over seeds,0.04691170734505529,True
+T3 emp,T3 emp: D_nostruct+cons vs D | pick_dseq,"0.1983 -> 0.2024 (diff +0.0042), t=6.56",0.0001044212185155,10,paired t over seeds,0.00031108821349409377,True
+T3 emp,T3 emp: D_nostruct+cons vs D | pearson,"0.8795 -> 0.8797 (diff +0.0002), t=0.08",0.937611251575944,10,paired t over seeds,0.9611355482104659,False
+T3 emp,T3 emp: D_nostruct+cons vs D | rho_mafft,"0.7987 -> 0.7823 (diff -0.0164), t=-4.80",0.0009671652497344,10,paired t over seeds,0.0023244475749919194,True
+T3 emp,T3 emp: D_nostruct+cons vs D | rho_prank,"0.9296 -> 0.9146 (diff -0.0150), t=-4.08",0.0027760802435614,10,paired t over seeds,0.00610737653583508,True
+T3 emp,T3 emp: D_nostruct+cons vs D | rho_muscle,"0.4153 -> 0.2893 (diff -0.1259), t=-11.38",1.2047788642412274e-06,10,paired t over seeds,4.853052889760437e-06,True
+T3 emp,T3 emp: D_nostruct+cons vs D | rho_baliphy,"0.6080 -> 0.5465 (diff -0.0615), t=-15.56",8.19383887884923e-08,10,paired t over seeds,3.9719286768658976e-07,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | success,"64.5763 -> 58.9831 (diff -5.5932), t=-3.37",0.0082058812321053,10,paired t over seeds,0.01629779189154247,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | pick_dseq,"0.1983 -> 0.2024 (diff +0.0041), t=4.37",0.0017928247183538,10,paired t over seeds,0.004069427535311007,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | pearson,"0.8869 -> 0.8797 (diff -0.0071), t=-3.93",0.0034747023142292,10,paired t over seeds,0.007528521680829934,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | rho_mafft,"0.8189 -> 0.7823 (diff -0.0366), t=-8.76",1.0666537453600615e-05,10,paired t over seeds,3.81328713966222e-05,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | rho_prank,"0.9354 -> 0.9146 (diff -0.0208), t=-5.19",0.0005685727133422,10,paired t over seeds,0.0014390424426183115,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | rho_muscle,"0.4165 -> 0.2893 (diff -0.1272), t=-14.71",1.337073927396388e-07,10,paired t over seeds,5.793987018717681e-07,True
+T3 emp,T3 emp: D_nostruct+cons vs D+cons | rho_baliphy,"0.6341 -> 0.5465 (diff -0.0876), t=-15.05",1.092804518054699e-07,10,paired t over seeds,4.960985589899111e-07,True
+T6 emp,T6 emp: B vs B_total (network) | success,"65.5932 -> 65.4237 (diff -0.1695), t=-0.18",0.8589202285529974,10,paired t over seeds,0.8994979621679183,False
+T6 emp,T6 emp: B vs B_total (network) | pick_dseq,"0.1985 -> 0.1991 (diff +0.0005), t=0.65",0.533193124382997,10,paired t over seeds,0.6544773973113183,False
+T6 emp,T6 emp: B vs B_total (network) | pearson,"0.8744 -> 0.8855 (diff +0.0111), t=2.67",0.025735110689958,10,paired t over seeds,0.04571578669147819,True
+T6 emp,T6 emp: B vs B_total (network) | rho_mafft,"0.7879 -> 0.7862 (diff -0.0017), t=-0.69",0.5075151183982636,10,paired t over seeds,0.6283520513502311,False
+T6 emp,T6 emp: B vs B_total (network) | rho_prank,"0.9333 -> 0.9345 (diff +0.0013), t=0.61",0.5568468929428574,10,paired t over seeds,0.6776945165176903,False
+T6 emp,T6 emp: B vs B_total (network) | rho_muscle,"0.4262 -> 0.4109 (diff -0.0153), t=-3.39",0.0079613641090116,10,paired t over seeds,0.016034860106882518,True
+T6 emp,T6 emp: B vs B_total (network) | rho_baliphy,"0.5913 -> 0.5856 (diff -0.0058), t=-1.35",0.2110444022056828,10,paired t over seeds,0.3004517321056755,False
+T4 step1,T4 step1: single-aligner minibatches | success,"82.5000 -> 45.0000 (diff -37.5000), t=-18.64",1.6910519849457305e-08,10,paired t over seeds,8.956312364712574e-08,True
+T4 step1,T4 step1: single-aligner minibatches | pick_dseq,"0.0320 -> 0.0661 (diff +0.0341), t=49.65",2.737244744771605e-12,10,paired t over seeds,2.525329022595739e-11,True
+T4 step1,T4 step1: single-aligner minibatches | pearson,"0.8039 -> 0.3072 (diff -0.4967), t=-122.47",8.197159982071333e-16,10,paired t over seeds,1.1163751213678102e-14,True
+T4 step1,T4 step1: single-aligner minibatches | rho_mafft,"0.8878 -> 0.9017 (diff +0.0139), t=6.92",6.890030328912168e-05,10,paired t over seeds,0.00021188695420095485,True
+T4 step1,T4 step1: single-aligner minibatches | rho_prank,"0.9206 -> 0.9309 (diff +0.0103), t=9.14",7.502064591606076e-06,10,paired t over seeds,2.786481134025114e-05,True
+T4 step1,T4 step1: single-aligner minibatches | rho_muscle,"0.7860 -> 0.8053 (diff +0.0193), t=7.84",2.5874751858873347e-05,10,paired t over seeds,8.809736942425926e-05,True
+T4 step1,T4 step1: single-aligner minibatches | rho_baliphy,"0.5007 -> 0.5140 (diff +0.0133), t=3.04",0.0141301513724315,10,paired t over seeds,0.02658699534549611,True
+T4 step2,T4 step2: four models | rho_mafft,"0.9017 -> 0.9060 (diff +0.0043), t=6.00",0.0002033885151082,10,paired t over seeds,0.0005702854443229922,True
+T4 step2,T4 step2: four models | rho_prank,"0.9309 -> 0.9347 (diff +0.0038), t=3.76",0.0044528413256493,10,paired t over seeds,0.009346149414893845,True
+T4 step2,T4 step2: four models | rho_muscle,"0.8053 -> 0.8205 (diff +0.0152), t=11.15",1.4338300801001248e-06,10,paired t over seeds,5.617471272721037e-06,True
+T4 step2,T4 step2: four models | rho_baliphy,"0.5140 -> 0.5272 (diff +0.0132), t=4.98",0.0007601560543679,10,paired t over seeds,0.0018581592440104222,True
+T4 step3,T4 step3: + consistency | rho_mafft,"0.9060 -> 0.9287 (diff +0.0226), t=33.76",8.664084408880547e-11,10,paired t over seeds,6.194820352349591e-10,True
+T4 step3,T4 step3: + consistency | rho_prank,"0.9347 -> 0.9565 (diff +0.0218), t=15.07",1.083009399148677e-07,10,paired t over seeds,4.960985589899111e-07,True
+T4 step3,T4 step3: + consistency | rho_muscle,"0.8205 -> 0.8210 (diff +0.0004), t=0.50",0.6275974323433293,10,paired t over seeds,0.7356264985663614,False
+T4 step3,T4 step3: + consistency | rho_baliphy,"0.5272 -> 0.6633 (diff +0.1360), t=34.49",7.157463236568218e-11,10,paired t over seeds,5.38693285699608e-10,True
+T4 step4,T4 step4: Kendall | success,"44.5588 -> 45.2941 (diff +0.7353), t=0.44",0.6732861302398145,10,paired t over seeds,0.7702393329943478,False
+T4 step4,T4 step4: Kendall | pick_dseq,"0.0663 -> 0.0649 (diff -0.0014), t=-2.02",0.0736006884580158,10,paired t over seeds,0.11694331610551399,False
+T4 step4,T4 step4: Kendall | pearson,"0.3248 -> 0.3115 (diff -0.0133), t=-5.46",0.0004012632978294,10,paired t over seeds,0.0010338856142271026,True
+T4 step4,T4 step4: Kendall | rho_mafft,"0.9250 -> 0.9281 (diff +0.0032), t=5.13",0.0006195094452001,10,paired t over seeds,0.001554207906379198,True
+T4 step4,T4 step4: Kendall | rho_prank,"0.9519 -> 0.9558 (diff +0.0039), t=4.35",0.0018476370456405,10,paired t over seeds,0.00416082043348963,True
+T4 step4,T4 step4: Kendall | rho_muscle,"0.7846 -> 0.7790 (diff -0.0056), t=-1.77",0.1096882332859633,10,paired t over seeds,0.16686614212651865,False
+T4 step4,T4 step4: Kendall | rho_baliphy,"0.6176 -> 0.6330 (diff +0.0154), t=5.63",0.0003220650519535,10,paired t over seeds,0.0008528759709138981,True
+T4 step4,T4 step4: approx NDCG | success,"44.5588 -> 44.5588 (diff -0.0000), t=-0.00",0.9999999999999992,10,paired t over seeds,1.0,False
+T4 step4,T4 step4: approx NDCG | pick_dseq,"0.0663 -> 0.0655 (diff -0.0007), t=-0.78",0.4573923825003821,10,paired t over seeds,0.5813965395338191,False
+T4 step4,T4 step4: approx NDCG | pearson,"0.3248 -> 0.1864 (diff -0.1385), t=-32.50",1.2172443426071888e-10,10,paired t over seeds,8.28885433299181e-10,True
+T4 step4,T4 step4: approx NDCG | rho_mafft,"0.9250 -> 0.9230 (diff -0.0020), t=-2.20",0.0556102617548944,10,paired t over seeds,0.08985612916327569,False
+T4 step4,T4 step4: approx NDCG | rho_prank,"0.9519 -> 0.9534 (diff +0.0015), t=1.27",0.2373200973939949,10,paired t over seeds,0.32948324201302204,False
+T4 step4,T4 step4: approx NDCG | rho_muscle,"0.7846 -> 0.7864 (diff +0.0018), t=0.72",0.4914836712567363,10,paired t over seeds,0.6138180348446576,False
+T4 step4,T4 step4: approx NDCG | rho_baliphy,"0.6176 -> 0.6180 (diff +0.0004), t=0.08",0.9359704686687154,10,paired t over seeds,0.9611355482104659,False
+T4 emp step1,T4 emp step1 | success,"64.7458 -> 8.6441 (diff -56.1017), t=-38.98",2.392957879045731e-11,10,paired t over seeds,1.9757995663624495e-10,True
+T4 emp step1,T4 emp step1 | pick_dseq,"0.1983 -> 0.2722 (diff +0.0739), t=21.54",4.7130571989350924e-09,10,paired t over seeds,2.695868717790873e-08,True
+T4 emp step1,T4 emp step1 | pearson,"0.8795 -> 0.3943 (diff -0.4852), t=-108.97",2.3430928432015386e-15,10,paired t over seeds,3.046020696162e-14,True
+T4 emp step1,T4 emp step1 | rho_mafft,"0.7987 -> 0.8312 (diff +0.0325), t=9.04",8.199156416309239e-06,10,paired t over seeds,2.968302196284104e-05,True
+T4 emp step1,T4 emp step1 | rho_prank,"0.9296 -> 0.9541 (diff +0.0245), t=13.70",2.472413971357967e-07,10,paired t over seeds,1.0553886504602665e-06,True
+T4 emp step1,T4 emp step1 | rho_muscle,"0.4153 -> 0.4363 (diff +0.0210), t=7.26",4.73923118831044e-05,10,paired t over seeds,0.0001522943954895265,True
+T4 emp step1,T4 emp step1 | rho_baliphy,"0.6080 -> 0.6681 (diff +0.0601), t=15.13",1.0438757785801777e-07,10,paired t over seeds,4.894237256949685e-07,True
+T5 sim D,T5 sim D | pick_dseq,"0.0320 -> 0.0314 (diff -0.0006), t=-2.97",0.0156011168479552,10,paired t over seeds,0.028973502717631088,True
+T5 sim E,T5 sim E | pick_dseq,"0.0320 -> 0.0312 (diff -0.0008), t=-4.34",0.0018656676999465,10,paired t over seeds,0.004168601267067961,True
+T5 sim D+cons one model,T5 sim D+cons one model | pick_dseq,"0.0298 -> 0.0298 (diff -0.0000), t=-0.19",0.8561484350972741,5,paired t over seeds,0.8994979621679183,False
+T5 sim full combination,T5 sim full combination | pick_dseq,"0.0308 -> 0.0299 (diff -0.0009), t=-5.56",0.0003517914430732,10,paired t over seeds,0.0009230491075131669,True
+T5 emp D,T5 emp D | pick_dseq,"0.1983 -> 0.1975 (diff -0.0008), t=-1.72",0.1190780523710594,10,paired t over seeds,0.17657303463771343,False
+T5 emp E,T5 emp E | pick_dseq,"0.1986 -> 0.1968 (diff -0.0018), t=-2.93",0.0168520734347677,10,paired t over seeds,0.03109479356350685,True
+T5 emp full combination,T5 emp full combination | pick_dseq,"0.1983 -> 0.1973 (diff -0.0010), t=-1.18",0.2681709740046337,10,paired t over seeds,0.36177782342134546,False
+T4 step4,T4 step4: Kendall regret | regret,"0.3979 -> 0.3863 (diff -0.0116), t=-1.31",0.2226436348387108,10,paired t over seeds,0.31304029819086915,False
+T4 step4,T4 step4: approx NDCG regret | regret,"0.3979 -> 0.3765 (diff -0.0214), t=-2.44",0.0373646363412766,10,paired t over seeds,0.06325837794825069,False
+T4 step4,T4 step4: weighted RankNet regret | regret,"0.3859 -> 0.3236 (diff -0.0623), t=-3.16",0.0115502187271614,10,paired t over seeds,0.022170218496430607,True
+T4 step4,T4 step4: hybrid weighted RankNet regret | regret,"0.3859 -> 0.3114 (diff -0.0745), t=-3.49",0.0068301509762897,10,paired t over seeds,0.014155240429122133,True
+T4 step4,T4 step4: weighted RankNet BAli-Phy rho | rho_baliphy,"0.6633 -> 0.6547 (diff -0.0086), t=-7.07",5.856037238050153e-05,10,paired t over seeds,0.0001840468846244334,True
+T4 step4,T4 step4: hybrid weighted RankNet BAli-Phy rho | rho_baliphy,"0.6633 -> 0.6551 (diff -0.0082), t=-6.51",0.0001101628529379,10,paired t over seeds,0.00032481006123958147,True
+4.1 eta2,Model 2: eta2 predictions vs eta2 true,"0.813 vs 0.543, t=60.10",4.92497252576833e-13,10,paired t over seeds,4.857041870240491e-12,True
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within mafft","0.885 vs 0.682, t=37.35",3.5021725225231425e-11,10,paired t over seeds,2.70708470659897e-10,True
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within prank","0.918 vs 0.875, t=23.11",2.5276644826253576e-09,10,paired t over seeds,1.506066754230942e-08,True
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within muscle","0.783 vs 0.586, t=32.24",1.3050089349642878e-10,10,paired t over seeds,8.679826869762472e-10,True
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within baliphy","0.489 vs 0.403, t=16.44",5.0641679136961904e-08,10,paired t over seeds,2.540968461959843e-07,True
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within mafft","0.638 vs 0.689, t=-5.07",0.0071316177216478,5,paired t over seeds,0.014673688261807705,True
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within prank","0.831 vs 0.875, t=-30.44",6.939831793429724e-06,5,paired t over seeds,2.61156828015908e-05,True
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within muscle","0.334 vs 0.595, t=-29.41",7.96119925409788e-06,5,paired t over seeds,2.9191063931692225e-05,True
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within baliphy","0.132 vs 0.410, t=-21.01",3.032549585850325e-05,5,paired t over seeds,0.00010084990483176662,True
+4.4 gap enrichment,E_A differs from 1 (median 0.91),96/294 families >1,2.693675799265744e-09,294,two-sided sign test over families,1.572227099163271e-08,True
+4.4 gap enrichment,E_C differs from 1 (median 0.63),74/294 families >1,5.4963870734764296e-18,294,two-sided sign test over families,9.246862958907405e-17,True
+4.4 gap enrichment,E_D differs from 1 (median 1.25),237/294 families >1,3.0143546498932812e-27,294,two-sided sign test over families,1.2315791855278265e-25,True
+4.4 gap enrichment,E_E differs from 1 (median 1.19),210/294 families >1,1.305072405899614e-13,294,two-sided sign test over families,1.4355796464895756e-12,True
+4.4 gap enrichment,E_F differs from 1 (median 0.77),69/294 families >1,1.8465087113021712e-20,294,two-sided sign test over families,3.5206766095494727e-19,True
+4.4 gap enrichment,E_G differs from 1 (median 1.24),228/294 families >1,4.8455371887045145e-22,294,two-sided sign test over families,1.0660181815149932e-20,True
+4.4 gap enrichment,E_H differs from 1 (median 0.88),109/294 families >1,1.0969840158170285e-05,294,two-sided sign test over families,3.873301586711977e-05,True
+4.4 gap enrichment,E_I differs from 1 (median 0.62),14/294 families >1,1.9963727588132303e-65,294,two-sided sign test over families,5.709626090205839e-63,True
+4.4 gap enrichment,E_K differs from 1 (median 1.16),209/294 families >1,3.2592733224347777e-13,294,two-sided sign test over families,3.3291148936298083e-12,True
+4.4 gap enrichment,E_L differs from 1 (median 0.70),35/294 families >1,2.104316099372557e-43,294,two-sided sign test over families,1.5045860110513782e-41,True
+4.4 gap enrichment,E_M differs from 1 (median 0.67),61/294 families >1,7.611604940080549e-25,294,two-sided sign test over families,2.418798903181152e-23,True
+4.4 gap enrichment,E_N differs from 1 (median 1.28),227/294 families >1,1.6618938626855526e-21,294,two-sided sign test over families,3.395011748057629e-20,True
+4.4 gap enrichment,E_P differs from 1 (median 1.31),232/294 families >1,2.881260955697772e-24,294,two-sided sign test over families,8.240406333295628e-23,True
+4.4 gap enrichment,E_Q differs from 1 (median 1.09),181/294 families >1,8.722576778013506e-05,294,two-sided sign test over families,0.0002625954693170382,True
+4.4 gap enrichment,E_R differs from 1 (median 0.94),113/294 families >1,8.722576778013506e-05,294,two-sided sign test over families,0.0002625954693170382,True
+4.4 gap enrichment,E_S differs from 1 (median 1.16),216/294 families >1,3.796606024124821e-16,294,two-sided sign test over families,5.4291466144984936e-15,True
+4.4 gap enrichment,E_T differs from 1 (median 1.01),151/294 families >1,0.6831626080051906,294,two-sided sign test over families,0.7753353408312877,False
+4.4 gap enrichment,E_V differs from 1 (median 0.71),40/294 families >1,3.0658457783260115e-39,294,two-sided sign test over families,1.461386487668732e-37,True
+4.4 gap enrichment,E_W differs from 1 (median 0.71),105/294 families >1,1.1027271128514178e-06,294,two-sided sign test over families,4.505427918221507e-06,True
+4.4 gap enrichment,E_Y differs from 1 (median 0.79),89/294 families >1,1.0789078855239275e-11,294,two-sided sign test over families,9.350535007874038e-11,True
+4.4 gap enrichment,loop vs core enrichment (per family),median 1.29 vs 0.77,3.1427437827784305e-45,294,Wilcoxon signed-rank,2.9960824062487706e-43,True
+4.4 gap share vs d_seq,empirical (BAliBASE): A (hydrophobic) mean rho +0.135,195/294 families rho>0,2.2836945725002506e-08,294,two-sided sign test,1.1875211777001303e-07,True
+4.4 gap share vs d_seq,empirical (BAliBASE): C (hydrophobic) mean rho +0.225,209/294 families rho>0,3.2592733224347777e-13,294,two-sided sign test,3.3291148936298083e-12,True
+4.4 gap share vs d_seq,empirical (BAliBASE): D (loop) mean rho -0.239,75/294 families rho>0,1.626790343273135e-17,294,two-sided sign test,2.584789100978426e-16,True
+4.4 gap share vs d_seq,empirical (BAliBASE): E (other) mean rho -0.264,78/294 families rho>0,3.796606024124821e-16,294,two-sided sign test,5.4291466144984936e-15,True
+4.4 gap share vs d_seq,empirical (BAliBASE): F (hydrophobic) mean rho +0.279,214/294 families rho>0,2.844547273466669e-15,294,two-sided sign test,3.537132696571597e-14,True
+4.4 gap share vs d_seq,empirical (BAliBASE): G (loop) mean rho -0.139,106/294 families rho>0,2.000507416781519e-06,294,two-sided sign test,7.628601615993526e-06,True
+4.4 gap share vs d_seq,empirical (BAliBASE): H (other) mean rho +0.157,196/294 families rho>0,1.1368258841587736e-08,294,two-sided sign test,6.134569865460551e-08,True
+4.4 gap share vs d_seq,empirical (BAliBASE): I (hydrophobic) mean rho +0.344,235/294 families rho>0,4.9949653534378595e-26,294,two-sided sign test,1.7857001138540348e-24,True
+4.4 gap share vs d_seq,empirical (BAliBASE): K (other) mean rho -0.226,95/294 families rho>0,1.2819211955966327e-09,294,two-sided sign test,7.970205694361673e-09,True
+4.4 gap share vs d_seq,empirical (BAliBASE): L (hydrophobic) mean rho +0.245,204/294 families rho>0,2.4870204331835027e-11,294,two-sided sign test,1.9757995663624495e-10,True
+4.4 gap share vs d_seq,empirical (BAliBASE): M (hydrophobic) mean rho +0.168,207/294 families rho>0,1.93627560154282e-12,294,two-sided sign test,1.8459160734708218e-11,True
+4.4 gap share vs d_seq,empirical (BAliBASE): N (loop) mean rho -0.226,88/294 families rho>0,4.607121328929311e-12,294,two-sided sign test,4.117614687730572e-11,True
+4.4 gap share vs d_seq,empirical (BAliBASE): P (loop) mean rho -0.214,90/294 families rho>0,2.4870204331835027e-11,294,two-sided sign test,1.9757995663624495e-10,True
+4.4 gap share vs d_seq,empirical (BAliBASE): Q (other) mean rho -0.067,134/294 families rho>0,0.144704300479579,294,two-sided sign test,0.20901732291494743,False
+4.4 gap share vs d_seq,empirical (BAliBASE): R (other) mean rho +0.018,150/294 families rho>0,0.7706460868062112,294,two-sided sign test,0.8368893358721209,False
+4.4 gap share vs d_seq,empirical (BAliBASE): S (loop) mean rho -0.210,98/294 families rho>0,1.1368258841587736e-08,294,two-sided sign test,6.134569865460551e-08,True
+4.4 gap share vs d_seq,empirical (BAliBASE): T (other) mean rho +0.066,170/294 families rho>0,0.0085669384540103,294,two-sided sign test,0.01678181094415716,True
+4.4 gap share vs d_seq,empirical (BAliBASE): V (hydrophobic) mean rho +0.332,230/294 families rho>0,3.886828367346737e-23,294,two-sided sign test,1.0105753755101517e-21,True
+4.4 gap share vs d_seq,empirical (BAliBASE): W (hydrophobic) mean rho +0.236,213/294 families rho>0,7.590704868578977e-15,294,two-sided sign test,9.045589968389948e-14,True
+4.4 gap share vs d_seq,empirical (BAliBASE): Y (hydrophobic) mean rho +0.325,229/294 families rho>0,1.3858095731075798e-22,294,two-sided sign test,3.302846149239732e-21,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): A (hydrophobic) mean rho +0.081,206/340 families rho>0,0.0001116484603908,340,two-sided sign test,0.000325831221140498,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): C (hydrophobic) mean rho +0.205,253/340 families rho>0,6.327488974872332e-20,340,two-sided sign test,1.1310386542584294e-18,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): D (loop) mean rho -0.073,145/340 families rho>0,0.0077822253820346,340,two-sided sign test,0.015785223115332595,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): E (other) mean rho -0.163,101/340 families rho>0,4.8877641970683377e-14,340,two-sided sign test,5.591602241446178e-13,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): F (hydrophobic) mean rho +0.022,181/340 families rho>0,0.2547169610858343,340,two-sided sign test,0.3485600520121943,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): G (loop) mean rho +0.085,219/340 families rho>0,1.183601157448048e-07,340,two-sided sign test,5.207845092771411e-07,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): H (other) mean rho +0.051,204/340 families rho>0,0.0002677999030808,340,two-sided sign test,0.0007225544554821585,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): I (hydrophobic) mean rho -0.014,166/340 families rho>0,0.7042807681981147,340,two-sided sign test,0.796143477093521,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): K (other) mean rho -0.097,121/340 families rho>0,1.183601157448048e-07,340,two-sided sign test,5.207845092771411e-07,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): L (hydrophobic) mean rho -0.053,143/340 families rho>0,0.0039832060418226,340,two-sided sign test,0.00850146961165122,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): M (hydrophobic) mean rho -0.007,177/340 families rho>0,0.4808498530002621,340,two-sided sign test,0.6058284491545153,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): N (loop) mean rho -0.038,158/340 families rho>0,0.2122071674312813,340,two-sided sign test,0.3004517321056755,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): P (loop) mean rho -0.085,135/340 families rho>0,0.0001739258686191,340,two-sided sign test,0.0004925029547035901,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): Q (other) mean rho -0.036,159/340 families rho>0,0.2547169610858343,340,two-sided sign test,0.3485600520121943,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): R (other) mean rho -0.116,111/340 families rho>0,1.4642496433423904e-10,340,two-sided sign test,9.517622681725537e-10,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): S (loop) mean rho +0.068,194/340 families rho>0,0.0106986781836838,340,two-sided sign test,0.020674472706307883,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): T (other) mean rho +0.045,195/340 families rho>0,0.0077822253820346,340,two-sided sign test,0.015785223115332595,True
+4.4 gap share vs d_seq,simulated (OrthoMaM): V (hydrophobic) mean rho +0.052,190/340 families rho>0,0.0342700465332937,340,two-sided sign test,0.05904357414772288,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): W (hydrophobic) mean rho -0.002,170/340 families rho>0,1.0,340,two-sided sign test,1.0,False
+4.4 gap share vs d_seq,simulated (OrthoMaM): Y (hydrophobic) mean rho -0.020,160/340 families rho>0,0.302806165157545,340,two-sided sign test,0.40022516274311243,False
+4.4 B vs B_total,"Ridge emp: B - B_total within-family rho +0.0021 [+0.0012, +0.0032]",,3.8550430351893067e-05,294,from family-bootstrap CI,0.00012672900092691283,True
+4.4 B vs B_total,"Ridge sim: B - B_total within-family rho -0.0004 [-0.0007, -0.0000]",,0.0250909228718931,340,from family-bootstrap CI,0.04513210026013476,True
+4.2 Boruta,orthomam: features confirmed with BH q<0.05,141/153 (Bonferroni: 139),,153,"binomial per feature, BH over features",,False
+4.2 Boruta,balibase: features confirmed with BH q<0.05,147/153 (Bonferroni: 146),,153,"binomial per feature, BH over features",,False
+4.1 PERMANOVA,PERMANOVA aligner effect: families with BH q<0.05,60/60,0.001,60,max BH q over families (999 permutations),0.0023566185869842537,True
+4.1 PERMANOVA,PERMDISP dispersion differs: families with BH q<0.05,60/60,0.001,60,max BH q over families (999 permutations),0.0023566185869842537,True
+4.3 overfitting gap,E vs D: gap 0.0086 vs 0.0012,t=7.83,2.624347293427041e-05,10,paired t over seeds,8.830156775530984e-05,True
+4.3 overfitting gap,E-LearnedSoP vs E: gap 0.0017 vs 0.0086,t=-8.07,2.0741297186719163e-05,10,paired t over seeds,7.234159750489855e-05,True
+4.3 overfitting gap,E-LearnedSoP vs D: gap 0.0017 vs 0.0012,t=0.71,0.4979646983069205,10,paired t over seeds,0.6192082770251273,False
+4.3 overfitting gap,C vs D: gap 0.0153 vs 0.0031,t=5.30,0.0337839873668366,3,paired t over seeds,0.058558911435850104,False
+4.3 Ridge,Ridge learned210 vs BLOSUM62,0.8623 -> 0.8609 (diff -0.0014),0.0012201389507915,340,Wilcoxon over families,0.0028141914510191046,True
+4.3 Ridge,Ridge learned210 vs identity,0.8484 -> 0.8609 (diff +0.0125),7.618014896512982e-11,340,Wilcoxon over families,5.586544257442853e-10,True
+4.3 Ridge,Ridge BLOSUM62 vs identity,0.8484 -> 0.8623 (diff +0.0139),2.2875245291897305e-05,340,Wilcoxon over families,7.882313437930879e-05,True
+4.3 Ridge,Ridge identity vs none,0.7953 -> 0.8484 (diff +0.0531),1.2379154045137134e-40,340,Wilcoxon over families,7.08087611381844e-39,True
+4.3 Ridge,Ridge learned210 vs none,0.7953 -> 0.8609 (diff +0.0656),7.406699845048323e-48,340,Wilcoxon over families,1.0591580778419102e-45,True

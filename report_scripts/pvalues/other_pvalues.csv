@@ -1,0 +1,81 @@
+section,test,statistic,p,n,note
+4.1 eta2,Model 2: eta2 predictions vs eta2 true,"0.813 vs 0.543, t=60.10",4.92497252576833e-13,10,paired t over seeds
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within mafft","0.885 vs 0.682, t=37.35",3.502172522523143e-11,10,paired t over seeds
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within prank","0.918 vs 0.875, t=23.11",2.5276644826253576e-09,10,paired t over seeds
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within muscle","0.783 vs 0.586, t=32.24",1.305008934964288e-10,10,paired t over seeds
+4.1 within-aligner vs SoP,"Model 2 vs SoP, Spearman within baliphy","0.489 vs 0.403, t=16.44",5.0641679136961904e-08,10,paired t over seeds
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within mafft","0.638 vs 0.689, t=-5.07",0.007131617721647826,5,paired t over seeds
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within prank","0.831 vs 0.875, t=-30.44",6.939831793429724e-06,5,paired t over seeds
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within muscle","0.334 vs 0.595, t=-29.41",7.96119925409788e-06,5,paired t over seeds
+4.1 within-aligner vs SoP,"Model 1 vs SoP, Spearman within baliphy","0.132 vs 0.410, t=-21.01",3.032549585850325e-05,5,paired t over seeds
+4.4 gap enrichment,E_A differs from 1 (median 0.91),96/294 families >1,2.693675799265744e-09,294,two-sided sign test over families
+4.4 gap enrichment,E_C differs from 1 (median 0.63),74/294 families >1,5.496387073476429e-18,294,two-sided sign test over families
+4.4 gap enrichment,E_D differs from 1 (median 1.25),237/294 families >1,3.0143546498932815e-27,294,two-sided sign test over families
+4.4 gap enrichment,E_E differs from 1 (median 1.19),210/294 families >1,1.305072405899614e-13,294,two-sided sign test over families
+4.4 gap enrichment,E_F differs from 1 (median 0.77),69/294 families >1,1.846508711302171e-20,294,two-sided sign test over families
+4.4 gap enrichment,E_G differs from 1 (median 1.24),228/294 families >1,4.845537188704514e-22,294,two-sided sign test over families
+4.4 gap enrichment,E_H differs from 1 (median 0.88),109/294 families >1,1.0969840158170283e-05,294,two-sided sign test over families
+4.4 gap enrichment,E_I differs from 1 (median 0.62),14/294 families >1,1.99637275881323e-65,294,two-sided sign test over families
+4.4 gap enrichment,E_K differs from 1 (median 1.16),209/294 families >1,3.2592733224347777e-13,294,two-sided sign test over families
+4.4 gap enrichment,E_L differs from 1 (median 0.70),35/294 families >1,2.1043160993725572e-43,294,two-sided sign test over families
+4.4 gap enrichment,E_M differs from 1 (median 0.67),61/294 families >1,7.611604940080549e-25,294,two-sided sign test over families
+4.4 gap enrichment,E_N differs from 1 (median 1.28),227/294 families >1,1.6618938626855526e-21,294,two-sided sign test over families
+4.4 gap enrichment,E_P differs from 1 (median 1.31),232/294 families >1,2.8812609556977725e-24,294,two-sided sign test over families
+4.4 gap enrichment,E_Q differs from 1 (median 1.09),181/294 families >1,8.722576778013506e-05,294,two-sided sign test over families
+4.4 gap enrichment,E_R differs from 1 (median 0.94),113/294 families >1,8.722576778013506e-05,294,two-sided sign test over families
+4.4 gap enrichment,E_S differs from 1 (median 1.16),216/294 families >1,3.7966060241248212e-16,294,two-sided sign test over families
+4.4 gap enrichment,E_T differs from 1 (median 1.01),151/294 families >1,0.6831626080051906,294,two-sided sign test over families
+4.4 gap enrichment,E_V differs from 1 (median 0.71),40/294 families >1,3.0658457783260115e-39,294,two-sided sign test over families
+4.4 gap enrichment,E_W differs from 1 (median 0.71),105/294 families >1,1.1027271128514178e-06,294,two-sided sign test over families
+4.4 gap enrichment,E_Y differs from 1 (median 0.79),89/294 families >1,1.0789078855239277e-11,294,two-sided sign test over families
+4.4 gap enrichment,loop vs core enrichment (per family),median 1.29 vs 0.77,3.1427437827784305e-45,294,Wilcoxon signed-rank
+4.4 gap share vs d_seq,empirical (BAliBASE): A (hydrophobic) mean rho +0.135,195/294 families rho>0,2.2836945725002502e-08,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): C (hydrophobic) mean rho +0.225,209/294 families rho>0,3.2592733224347777e-13,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): D (loop) mean rho -0.239,75/294 families rho>0,1.6267903432731347e-17,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): E (other) mean rho -0.264,78/294 families rho>0,3.7966060241248212e-16,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): F (hydrophobic) mean rho +0.279,214/294 families rho>0,2.844547273466669e-15,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): G (loop) mean rho -0.139,106/294 families rho>0,2.000507416781519e-06,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): H (other) mean rho +0.157,196/294 families rho>0,1.1368258841587737e-08,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): I (hydrophobic) mean rho +0.344,235/294 families rho>0,4.9949653534378595e-26,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): K (other) mean rho -0.226,95/294 families rho>0,1.2819211955966329e-09,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): L (hydrophobic) mean rho +0.245,204/294 families rho>0,2.4870204331835027e-11,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): M (hydrophobic) mean rho +0.168,207/294 families rho>0,1.93627560154282e-12,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): N (loop) mean rho -0.226,88/294 families rho>0,4.6071213289293105e-12,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): P (loop) mean rho -0.214,90/294 families rho>0,2.4870204331835027e-11,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): Q (other) mean rho -0.067,134/294 families rho>0,0.14470430047957905,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): R (other) mean rho +0.018,150/294 families rho>0,0.7706460868062112,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): S (loop) mean rho -0.210,98/294 families rho>0,1.1368258841587737e-08,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): T (other) mean rho +0.066,170/294 families rho>0,0.008566938454010327,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): V (hydrophobic) mean rho +0.332,230/294 families rho>0,3.8868283673467366e-23,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): W (hydrophobic) mean rho +0.236,213/294 families rho>0,7.590704868578977e-15,294,two-sided sign test
+4.4 gap share vs d_seq,empirical (BAliBASE): Y (hydrophobic) mean rho +0.325,229/294 families rho>0,1.3858095731075798e-22,294,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): A (hydrophobic) mean rho +0.081,206/340 families rho>0,0.00011164846039089286,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): C (hydrophobic) mean rho +0.205,253/340 families rho>0,6.327488974872332e-20,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): D (loop) mean rho -0.073,145/340 families rho>0,0.007782225382034621,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): E (other) mean rho -0.163,101/340 families rho>0,4.8877641970683377e-14,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): F (hydrophobic) mean rho +0.022,181/340 families rho>0,0.2547169610858343,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): G (loop) mean rho +0.085,219/340 families rho>0,1.1836011574480478e-07,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): H (other) mean rho +0.051,204/340 families rho>0,0.00026779990308087466,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): I (hydrophobic) mean rho -0.014,166/340 families rho>0,0.7042807681981147,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): K (other) mean rho -0.097,121/340 families rho>0,1.1836011574480478e-07,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): L (hydrophobic) mean rho -0.053,143/340 families rho>0,0.003983206041822605,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): M (hydrophobic) mean rho -0.007,177/340 families rho>0,0.4808498530002621,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): N (loop) mean rho -0.038,158/340 families rho>0,0.2122071674312813,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): P (loop) mean rho -0.085,135/340 families rho>0,0.0001739258686191569,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): Q (other) mean rho -0.036,159/340 families rho>0,0.2547169610858343,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): R (other) mean rho -0.116,111/340 families rho>0,1.4642496433423904e-10,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): S (loop) mean rho +0.068,194/340 families rho>0,0.010698678183683853,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): T (other) mean rho +0.045,195/340 families rho>0,0.007782225382034621,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): V (hydrophobic) mean rho +0.052,190/340 families rho>0,0.03427004653329373,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): W (hydrophobic) mean rho -0.002,170/340 families rho>0,1.0,340,two-sided sign test
+4.4 gap share vs d_seq,simulated (OrthoMaM): Y (hydrophobic) mean rho -0.020,160/340 families rho>0,0.30280616515754505,340,two-sided sign test
+4.4 B vs B_total,"Ridge emp: B - B_total within-family rho +0.0021 [+0.0012, +0.0032]",,3.8550430351893067e-05,294,from family-bootstrap CI
+4.4 B vs B_total,"Ridge sim: B - B_total within-family rho -0.0004 [-0.0007, -0.0000]",,0.02509092287189313,340,from family-bootstrap CI
+4.2 Boruta,orthomam: features confirmed with BH q<0.05,141/153 (Bonferroni: 139),,153,"binomial per feature, BH over features"
+4.2 Boruta,balibase: features confirmed with BH q<0.05,147/153 (Bonferroni: 146),,153,"binomial per feature, BH over features"
+4.1 PERMANOVA,PERMANOVA aligner effect: families with BH q<0.05,60/60,0.001,60,max BH q over families (999 permutations)
+4.1 PERMANOVA,PERMDISP dispersion differs: families with BH q<0.05,60/60,0.001,60,max BH q over families (999 permutations)
+4.3 overfitting gap,E vs D: gap 0.0086 vs 0.0012,t=7.83,2.6243472934270406e-05,10,paired t over seeds
+4.3 overfitting gap,E-LearnedSoP vs E: gap 0.0017 vs 0.0086,t=-8.07,2.0741297186719163e-05,10,paired t over seeds
+4.3 overfitting gap,E-LearnedSoP vs D: gap 0.0017 vs 0.0012,t=0.71,0.4979646983069205,10,paired t over seeds
+4.3 overfitting gap,C vs D: gap 0.0153 vs 0.0031,t=5.30,0.03378398736683668,3,paired t over seeds

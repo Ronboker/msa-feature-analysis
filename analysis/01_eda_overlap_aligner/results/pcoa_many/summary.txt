@@ -1,0 +1,45 @@
+60 families (sampled MSAs per family: 400), BH correction over all 60 families
+
+ALL (n = 60 families)
+  aligner R2: median 0.34 (IQR 0.28-0.38, range 0.17-0.51); mean 0.33, 95% CI 0.31-0.35
+  significant aligner effect (BH q < 0.05): 60/60
+  spread differs between aligners (PERMDISP, BH q < 0.05): 60/60; widest cloud: prank 43, mafft 16, baliphy 1
+  aligner closest to the true alignment (mean d_seq, sampled MSAs): muscle 30, baliphy 28, mafft 2
+  true alignment inside the cloud (<= 95% of the cloud's MSAs closer to its centre): mafft 57, prank 41, muscle 1, baliphy 36; inside none: 3
+  check vs the table: 60/60 families, mean abs difference max 0.0042
+
+BAliBASE (n = 30 families)
+  aligner R2: median 0.36 (IQR 0.34-0.40, range 0.30-0.51); mean 0.37, 95% CI 0.35-0.39
+  significant aligner effect (BH q < 0.05): 30/30
+  spread differs between aligners (PERMDISP, BH q < 0.05): 30/30; widest cloud: prank 26, mafft 3, baliphy 1
+  aligner closest to the true alignment (mean d_seq, sampled MSAs): muscle 28, mafft 2
+  true alignment inside the cloud (<= 95% of the cloud's MSAs closer to its centre): mafft 27, prank 11, muscle 0, baliphy 7; inside none: 3
+  check vs the table: 30/30 families, mean abs difference max 0.0042
+
+OrthoMaM (n = 30 families)
+  aligner R2: median 0.28 (IQR 0.24-0.34, range 0.17-0.49); mean 0.29, 95% CI 0.26-0.32
+  significant aligner effect (BH q < 0.05): 30/30
+  spread differs between aligners (PERMDISP, BH q < 0.05): 30/30; widest cloud: prank 17, mafft 13
+  aligner closest to the true alignment (mean d_seq, sampled MSAs): baliphy 28, muscle 2
+  true alignment inside the cloud (<= 95% of the cloud's MSAs closer to its centre): mafft 30, prank 30, muscle 1, baliphy 29; inside none: 0
+  check vs the table: 30/30 families, mean abs difference max 0.0033
+
+BBA (n = 15 families)
+  aligner R2: median 0.36 (IQR 0.34-0.42, range 0.30-0.51); mean 0.38, 95% CI 0.35-0.41
+  significant aligner effect (BH q < 0.05): 15/15
+  spread differs between aligners (PERMDISP, BH q < 0.05): 15/15; widest cloud: prank 13, mafft 2
+  aligner closest to the true alignment (mean d_seq, sampled MSAs): muscle 13, mafft 2
+  true alignment inside the cloud (<= 95% of the cloud's MSAs closer to its centre): mafft 14, prank 6, muscle 0, baliphy 1; inside none: 1
+  check vs the table: 15/15 families, mean abs difference max 0.0042
+
+BBS (n = 15 families)
+  aligner R2: median 0.35 (IQR 0.34-0.38, range 0.30-0.45); mean 0.36, 95% CI 0.34-0.38
+  significant aligner effect (BH q < 0.05): 15/15
+  spread differs between aligners (PERMDISP, BH q < 0.05): 15/15; widest cloud: prank 13, mafft 1, baliphy 1
+  aligner closest to the true alignment (mean d_seq, sampled MSAs): muscle 15
+  true alignment inside the cloud (<= 95% of the cloud's MSAs closer to its centre): mafft 13, prank 5, muscle 0, baliphy 6; inside none: 2
+  check vs the table: 15/15 families, mean abs difference max 0.0034
+
+All families in the feature table (all MSAs, no sampling): aligner closest to the true alignment
+  BAliBASE (n = 294): muscle 272, baliphy 14, mafft 8
+  OrthoMaM (n = 340): baliphy 321, muscle 19

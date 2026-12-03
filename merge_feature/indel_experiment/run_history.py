@@ -112,6 +112,8 @@ VARIANTS = {
     "model_e_lasso": ("model_d_subst2pairs", "lasso"),    # keep only the pairs a Lasso keeps (train families only)
     "model_e_l1input": ("model_d_subst2pairs", "l1input"),# all 372 features, extra L1 on the input layer (Lasso inside the net)
     "model_e_pairnorm": ("model_d_subst2pairs", "pairnorm"),   # each pair count / total pairs of the MSA (shares, report 4.4.3)
+    "model_e_pairlen": ("model_d_subst2pairs", "pairlen"),   # each pair count / msa_length (Ksenia)
+    "model_e_pairseq": ("model_d_subst2pairs", "pairseq"),   # each pair count / C(N,2) sequence pairs
     "model_e_learnedgap": ("model_d_unw2pairs", "learnedgap"),# E without the 4 gap-only SoP + one learned gap score
                                                                # (Ridge on train families over the 25 gap features + 21 gap pairs)
     # the same variants on BAliBASE
@@ -226,10 +228,27 @@ def _pairnorm(df):
     return df
 
 
+def _pairdiv(df, how):
+    """pairlen: each pair count / msa_length; pairseq: each pair count / C(N,2) (number of sequence pairs)"""
+    cols = [c for c in df.columns if PAIR_RE.match(str(c))]
+    if not cols:
+        return df
+    df = df.copy()
+    if how == "pairlen":
+        den = df["msa_length"]
+    else:
+        n = df["taxa_num"]
+        den = n * (n - 1) / 2
+    df[cols] = df[cols].div(den.replace(0, 1), axis=0)
+    return df
+
+
 def fit_transform_X_capture(self, *a, **k):
     """the lab's feature scaling, plus: pair shares (pairnorm), per-aligner groups, and remembering the column names"""
     if VARIANTS.get(NAME, (None, None))[1] == "pairnorm":
         a = tuple(_pairnorm(x) for x in a[:4]) + tuple(a[4:])
+    if VARIANTS.get(NAME, (None, None))[1] in ("pairlen", "pairseq"):
+        a = tuple(_pairdiv(x, VARIANTS[NAME][1]) for x in a[:4]) + tuple(a[4:])
     if WITHIN_ALIGNER:
         a = (_wa(a[0]), _wa(a[1])) + tuple(a[2:])
     out = _orig_fit_transform_X(self, *a, **k)

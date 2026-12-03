@@ -1,3 +1,7 @@
+"""Adds the pair-count features (combined.csv) to the OrthoMaM feature table, matched on (code1, code)
+(same script as analysis/04_pair_counts/merge_ksenia_features.py, kept here next to its inputs).
+Usage: python merge_ksenia_features.py
+"""
 import pandas as pd
 COMBINED_PATH = "combined.csv"
 PRODUCTION_PATH = "orthomam_features_w_aligner_090426.csv"

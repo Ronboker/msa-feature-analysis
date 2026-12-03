@@ -1,8 +1,12 @@
+"""First pair-count experiment: trains Model 1 with or without the pair counts.
+Early experiment, superseded by merge_feature/indel_experiment/run_history.py.
+Usage: python run_ablation.py with_ron | without_ron
+"""
 import sys
 import logging
 from pathlib import Path
 
-PROJECT_ROOT = Path("/Users/ronboker/Desktop/Computer science/cs-programs/lab/sp_alternative")
+PROJECT_ROOT = Path(__file__).resolve().parents[2] / "sp_alternative"   # link made by setup_project.py
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from dl_model.config.config import DataConfig, FeatureConfig, TrainConfig, OutputConfig, ShapExplainConfig
@@ -10,7 +14,7 @@ from dl_model.pipeline.experiment import RegressionExperiment
 
 logging.basicConfig(level=logging.INFO)
 
-BASE = Path("/Users/ronboker/Desktop/Computer science/cs-programs/lab/ron_feature_experiment")
+BASE = Path(__file__).resolve().parent
 
 variant = sys.argv[1]  # "with_ron" or "without_ron"
 features_file = BASE / "features" / f"features_{variant}.csv"
